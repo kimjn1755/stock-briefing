@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>국내 증시 일일 브리핑</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131924'/%3E%3Cpath d='M6 21l6-6 5 4 9-10' stroke='%23ff6b63' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-title-group">
+        <h1 class="site-title">국내 증시 일일 브리핑</h1>
+        <p id="updated-at" class="site-subtitle">데이터 불러오는 중...</p>
+      </div>
+      <div id="preview-badge" class="preview-badge" hidden>샘플 미리보기</div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></section>
+
+    <section id="summary-section" class="summary-grid" aria-label="핵심 요약" hidden>
+      <article class="card summary-card">
+        <div class="card-label">최근 적중률</div>
+        <div class="accuracy-row">
+          <span id="accuracy-pct" class="metric-hero">-</span>
+          <span id="accuracy-ratio" class="metric-sub">-</span>
+        </div>
+        <p id="accuracy-caption" class="card-caption">최근 판정 기준</p>
+      </article>
+
+      <article class="card summary-card">
+        <div class="card-label-row">
+          <span class="card-label">최근 브리핑</span>
+          <span id="latest-date" class="date-chip">-</span>
+        </div>
+        <div class="latest-badges">
+          <div class="badge-pair">
+            <span class="mini-label">예상</span>
+            <span id="latest-forecast" class="dir-badge dir-neutral">-</span>
+            <span id="latest-confidence" class="conf-badge" hidden></span>
+          </div>
+          <span class="arrow-sep" aria-hidden="true">→</span>
+          <div class="badge-pair">
+            <span class="mini-label">결과</span>
+            <span id="latest-actual" class="dir-badge dir-neutral">-</span>
+          </div>
+          <span id="latest-hit" class="hit-badge hit-pending">-</span>
+        </div>
+        <p id="latest-indices" class="card-caption">-</p>
+      </article>
+    </section>
+
+    <section id="chart-section" class="card section-card" aria-label="코스피 등락률 추이" hidden>
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">코스피 등락률 추이</h2>
+          <p class="section-subtitle">일자별 등락률과 예측 적중 여부 (막대/점 탭 시 상세 이동)</p>
+        </div>
+        <div class="chart-legend" aria-label="차트 범례">
+          <span class="legend-item"><span class="legend-dot dot-up"></span>상승</span>
+          <span class="legend-item"><span class="legend-dot dot-down"></span>하락</span>
+          <span class="legend-item"><span class="legend-dot dot-flat"></span>횡보</span>
+          <span class="legend-item"><span class="legend-dot dot-hit"></span>적중</span>
+          <span class="legend-item"><span class="legend-dot dot-miss"></span>빗나감</span>
+          <span class="legend-item"><span class="legend-dot dot-pending"></span>대기</span>
+        </div>
+      </div>
+      <div id="chart-scroll" class="chart-scroll">
+        <div id="chart-container" class="chart-container"></div>
+      </div>
+    </section>
+
+    <div id="content-grid" class="content-grid" hidden>
+      <section id="days-section" class="card section-card" aria-label="일자별 목록">
+        <div class="section-header">
+          <h2 class="section-title">일자별 기록</h2>
+          <span id="days-count" class="count-pill">0일</span>
+        </div>
+        <ul id="days-list" class="days-list"></ul>
+      </section>
+
+      <section id="detail-section" class="card section-card detail-card" aria-label="선택 일자 상세" tabindex="-1">
+        <div id="detail-empty" class="empty-inline" hidden>날짜를 선택하면 상세 브리핑이 표시됩니다.</div>
+        <div id="detail-loading" class="empty-inline" hidden>상세 데이터를 불러오는 중...</div>
+        <div id="detail-error" class="empty-inline error-text" hidden></div>
+
+        <div id="detail-body" hidden>
+          <div class="detail-header">
+            <div>
+              <div class="detail-date-row">
+                <h2 id="detail-date" class="detail-date">-</h2>
+                <span id="detail-hit" class="hit-badge hit-pending">-</span>
+              </div>
+              <div id="detail-market-line" class="detail-market-line">-</div>
+            </div>
+            <div class="detail-flow">
+              <div class="flow-item">
+                <span class="mini-label">아침 예상</span>
+                <div class="flow-value">
+                  <span id="detail-forecast" class="dir-badge dir-neutral">-</span>
+                  <span id="detail-confidence" class="conf-badge" hidden></span>
+                </div>
+              </div>
+              <span class="arrow-sep" aria-hidden="true">→</span>
+              <div class="flow-item">
+                <span class="mini-label">실제 결과</span>
+                <div class="flow-value">
+                  <span id="detail-actual" class="dir-badge dir-neutral">-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="detail-cards-wrap" class="detail-block" hidden>
+            <h3 class="block-title">요약 카드 이미지</h3>
+            <div id="detail-cards" class="cards-grid"></div>
+          </div>
+
+          <div id="detail-reasons-wrap" class="detail-block" hidden>
+            <h3 class="block-title">핵심 예측 근거</h3>
+            <ul id="detail-reasons" class="reasons-list"></ul>
+          </div>
+
+          <div id="detail-texts-wrap" class="detail-block">
+            <h3 class="block-title">브리핑 본문</h3>
+            <div class="briefing-texts">
+              <article id="morning-text-card" class="text-panel" hidden>
+                <div class="text-panel-header">
+                  <span class="text-panel-label">아침 예상 브리핑</span>
+                  <span id="morning-at" class="text-panel-time"></span>
+                </div>
+                <div id="morning-text" class="briefing-body"></div>
+              </article>
+              <article id="evening-text-card" class="text-panel" hidden>
+                <div class="text-panel-header">
+                  <span class="text-panel-label">저녁 결과 브리핑</span>
+                  <span id="evening-at" class="text-panel-time"></span>
+                </div>
+                <div id="evening-text" class="briefing-body"></div>
+              </article>
+              <p id="no-texts-msg" class="muted-note" hidden>등록된 브리핑 본문이 없습니다.</p>
+            </div>
+          </div>
+
+          <div id="detail-snapshots-wrap" class="detail-block" hidden>
+            <div class="snapshot-header">
+              <h3 class="block-title">시장 스냅샷 지표</h3>
+              <div id="snapshot-tabs" class="snapshot-tabs" role="tablist" aria-label="스냅샷 시점 선택"></div>
+            </div>
+            <p id="snapshot-taken-at" class="snapshot-time"></p>
+            <div id="snapshot-groups" class="snapshot-groups"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="disclaimer">투자 참고용이며 투자 권유가 아닙니다</p>
+    </div>
+  </footer>
+
+  <div id="image-modal" class="image-modal" role="dialog" aria-modal="true" aria-label="카드 이미지 확대 보기" hidden>
+    <button id="modal-close" class="modal-close" type="button" aria-label="닫기">✕</button>
+    <img id="modal-img" class="modal-img" alt="브리핑 카드 확대 이미지">
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

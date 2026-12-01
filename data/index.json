@@ -1,0 +1,24 @@
+{
+  "updated_at": "2026-12-01T14:57:02.748262+00:00",
+  "accuracy": {
+    "hits": 0,
+    "total": 0,
+    "last_n": 20
+  },
+  "days": [
+    {
+      "date": "2026-12-01",
+      "direction": null,
+      "confidence": null,
+      "actual": "상승",
+      "hit": null,
+      "kospi_close": 5284.580078125,
+      "kospi_change_pct": 1.214481757897442,
+      "kosdaq_change_pct": -0.6557622931087989,
+      "cards": {
+        "morning": null,
+        "evening": "cards/2026-12-01-evening.png"
+      }
+    }
+  ]
+}
