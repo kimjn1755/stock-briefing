@@ -148,6 +148,20 @@
             <div id="detail-issues-grid" class="issues-grid"></div>
           </div>
 
+          <section id="detail-hot-stocks-wrap" class="detail-block hot-stocks-card" hidden aria-label="이슈 종목">
+            <div class="block-header-row">
+              <h3 class="block-title">🔥 이슈 종목</h3>
+              <span id="hot-stocks-label" class="hot-stocks-label"></span>
+              <div id="hot-stocks-tabs" class="snapshot-tabs" role="tablist" aria-label="이슈 종목 시점 선택" hidden></div>
+            </div>
+            <div class="hot-stocks-table-wrap">
+              <table class="hot-stocks-table">
+                <thead><tr><th scope="col">종목</th><th scope="col" class="hot-change-head">등락</th><th scope="col">이슈</th></tr></thead>
+                <tbody id="hot-stocks-rows"></tbody>
+              </table>
+            </div>
+          </section>
+
           <div id="detail-highlights" class="detail-block highlights-grid" hidden>
             <article id="highlight-morning-card" class="highlight-card highlight-morning" hidden>
               <div class="highlight-header">

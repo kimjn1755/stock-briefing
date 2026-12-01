@@ -55,6 +55,7 @@
       "detail-scenarios-wrap", "hero-scenarios-title", "hero-scenarios-sub", "hero-scenarios-tabs", "hero-scenarios-body",
       "detail-factors-wrap", "detail-factors-title", "detail-factors-badge", "detail-factors-tabs", "detail-factors-body",
       "detail-issues-wrap", "detail-issues-grid", "detail-outlook-wrap", "outlook-direction", "outlook-confidence", "outlook-base-label", "outlook-summary", "outlook-scenarios-box", "outlook-factors-box", "outlook-factors-badge", "outlook-factors-body", "outlook-watch-box", "outlook-watch-list",
+      "detail-hot-stocks-wrap", "hot-stocks-label", "hot-stocks-tabs", "hot-stocks-rows",
       "highlight-morning-card",
       "highlight-morning-badge",
       "highlight-morning-points",
@@ -802,6 +803,8 @@
     const grouped = new Map();
     for (const ind of activeObj.data.indicators) {
       const groupName = ind && ind.group ? String(ind.group) : "기타";
+      const hotStocksPresent = state.selectedRecord && state.selectedRecord.hot_stocks && typeof state.selectedRecord.hot_stocks === "object";
+      if (hotStocksPresent && groupName === "관심종목") continue;
       if (!grouped.has(groupName)) {
         grouped.set(groupName, []);
       }
@@ -810,13 +813,20 @@
 
     const barsEl = els["snapshot-bars"];
     barsEl.replaceChildren();
-    const validChanges = activeObj.data.indicators.filter((ind) => Number.isFinite(Number(ind && ind.change_pct)));
+    const hasHotStocks = state.selectedRecord && state.selectedRecord.hot_stocks && typeof state.selectedRecord.hot_stocks === "object";
+    const validChanges = activeObj.data.indicators.filter((ind) => ind && !(hasHotStocks && ind.group === "관심종목") && ind.change_pct !== null && ind.change_pct !== undefined && Number.isFinite(Number(ind.change_pct)));
     const maxChange = Math.max(0, ...validChanges.map((ind) => Math.abs(Number(ind.change_pct))));
     for (const [groupName, indicators] of grouped.entries()) {
       const section = document.createElement("section"); section.className = "indicator-bar-group";
       const heading = document.createElement("h4"); heading.textContent = groupName; section.appendChild(heading);
       indicators.forEach((ind) => {
-        if (!Number.isFinite(Number(ind && ind.change_pct))) return;
+        if (!ind || ind.change_pct === null || ind.change_pct === undefined || !Number.isFinite(Number(ind.change_pct))) {
+          const row = document.createElement("div"); row.className = "indicator-bar-row indicator-bar-value-only";
+          const name = document.createElement("span"); name.className = "indicator-bar-name"; name.textContent = ind && ind.name || "-";
+          const spacer = document.createElement("span"); spacer.className = "indicator-bar-no-track";
+          const label = document.createElement("b"); label.textContent = ind && ind.value != null ? formatPrice(ind.value, ind.unit || "") : "-";
+          row.append(name, spacer, label); section.appendChild(row); return;
+        }
         const value = Number(ind.change_pct); const row = document.createElement("div"); row.className = `indicator-bar-row ${value > 0 ? "factor-up" : value < 0 ? "factor-down" : "factor-flat"}`;
         const name = document.createElement("span"); name.className = "indicator-bar-name"; name.textContent = ind.name || "-";
         const track = document.createElement("span"); track.className = "indicator-bar-track";
@@ -896,6 +906,107 @@
     wrap.hidden = false;
   }
 
+  function formatHotStockPrice(stock) {
+    if (stock.price === null || stock.price === undefined || !Number.isFinite(Number(stock.price))) return "-";
+    const value = Number(stock.price);
+    if (stock.market === "US") {
+      return "$" + value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    return value.toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "원";
+  }
+
+  function renderHotStocks(record) {
+    const wrap = els["detail-hot-stocks-wrap"];
+    const tabs = els["hot-stocks-tabs"];
+    const rows = els["hot-stocks-rows"];
+    const data = record && record.hot_stocks;
+    const hasData = data && typeof data === "object" &&
+      (Array.isArray(data.morning) || Array.isArray(data.evening));
+    const preferred = record && record.evening_text ? "evening" : "morning";
+    const sessions = [];
+    if (hasData && Array.isArray(data[preferred])) sessions.push(preferred);
+    if (preferred === "evening" && hasData && Array.isArray(data.morning) && !sessions.includes("morning")) sessions.push("morning");
+    tabs.replaceChildren();
+    rows.replaceChildren();
+    if (!sessions.length) {
+      wrap.hidden = true;
+      return;
+    }
+
+    const active = sessions[0];
+    tabs.hidden = sessions.length < 2;
+    for (const session of sessions) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.role = "tab";
+      button.className = "tab-btn" + (session === active ? " is-active" : "");
+      button.setAttribute("aria-selected", String(session === active));
+      button.textContent = session === "morning" ? "아침" : "저녁";
+      button.addEventListener("click", () => {
+        renderHotStockRows(record, session);
+        tabs.querySelectorAll(".tab-btn").forEach((tab) => {
+          const selected = tab.textContent === button.textContent;
+          tab.classList.toggle("is-active", selected);
+          tab.setAttribute("aria-selected", String(selected));
+        });
+      });
+      tabs.appendChild(button);
+    }
+    els["hot-stocks-label"].textContent = active === "morning" ? "오늘 주목" : "오늘의 이슈";
+    renderHotStockRows(record, active);
+    wrap.hidden = false;
+  }
+
+  function renderHotStockRows(record, session) {
+    const rows = els["hot-stocks-rows"];
+    rows.replaceChildren();
+    els["hot-stocks-label"].textContent = session === "morning" ? "오늘 주목" : "오늘의 이슈";
+    const stocks = record.hot_stocks && Array.isArray(record.hot_stocks[session]) ? record.hot_stocks[session] : [];
+    for (const stock of stocks) {
+      if (!stock || typeof stock !== "object") continue;
+      const tr = document.createElement("tr");
+      const nameCell = document.createElement("td");
+      nameCell.className = "hot-stock-name-cell";
+      const link = document.createElement("a");
+      link.className = "hot-stock-name";
+      const code = String(stock.code || "");
+      link.href = stock.market === "US"
+        ? `https://finance.yahoo.com/quote/${encodeURIComponent(code)}`
+        : `https://finance.naver.com/item/main.naver?code=${encodeURIComponent(code)}`;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = stock.name || code || "-";
+      const codeLabel = document.createElement("small");
+      codeLabel.className = "hot-stock-code";
+      codeLabel.textContent = code;
+      nameCell.append(link, codeLabel);
+
+      const changeCell = document.createElement("td");
+      const change = stock.change_pct === null || stock.change_pct === undefined ? null : Number(stock.change_pct);
+      changeCell.className = "hot-stock-change " + getSignClass(change);
+      changeCell.textContent = change === null || !Number.isFinite(change) ? "-" : formatPct(change);
+      const price = document.createElement("small");
+      price.className = "hot-stock-price";
+      price.textContent = formatHotStockPrice(stock);
+      changeCell.appendChild(price);
+
+      const reasonCell = document.createElement("td");
+      reasonCell.className = "hot-stock-reason";
+      const reason = String(stock.reason || "").trim();
+      const marker = reason.match(/^([▲▼•])\s*/);
+      if (marker) {
+        const mark = document.createElement("span");
+        mark.className = "direction-marker marker-" + (marker[1] === "▲" ? "up" : marker[1] === "▼" ? "down" : "flat");
+        mark.textContent = marker[1];
+        reasonCell.append(mark, document.createTextNode(reason.slice(marker[0].length)));
+      } else {
+        reasonCell.textContent = reason || "-";
+      }
+      tr.append(nameCell, changeCell, reasonCell);
+      rows.appendChild(tr);
+    }
+  }
+
   function renderHighlights(record) {
     const wrap = els["detail-highlights"];
     const morningCard = els["highlight-morning-card"];
@@ -924,7 +1035,7 @@
       for (const pt of morningPoints) {
         const li = document.createElement("li");
         li.className = "highlight-chip";
-        li.textContent = pt;
+        setMarkedText(li, pt);
         morningList.appendChild(li);
       }
       if (cardPoints.length === 0) {
@@ -968,7 +1079,7 @@
         for (const pt of reviewPoints) {
           const li = document.createElement("li");
           li.className = "highlight-chip";
-          li.textContent = pt;
+          setMarkedText(li, pt);
           eveningList.appendChild(li);
         }
         eveningList.hidden = false;
@@ -1011,6 +1122,13 @@
 
   function renderTableCellContent(td, rawText) {
     const text = String(rawText || "").trim();
+    const marker = text.match(/^(▲|▼|•)\s*/);
+    if (marker) {
+      const mark = document.createElement("span"); mark.className = `direction-marker marker-${marker[1] === "▲" ? "up" : marker[1] === "▼" ? "down" : "flat"}`; mark.textContent = marker[1];
+      td.append(mark, document.createTextNode(text.slice(marker[0].length)));
+      if (isNumericCellText(text.slice(marker[0].length))) td.classList.add("cell-num");
+      return;
+    }
     const signedMatch = text.match(/^([+-])\s*(\d[\d,.]*(?:\s*(?:%|%p|pt|p|bp|원|달러|엔|위안|\$))?)$/i);
     if (signedMatch) {
       td.classList.add("cell-num", signedMatch[1] === "+" ? "val-up" : "val-down");
@@ -1034,6 +1152,20 @@
       td.classList.add("cell-num");
     }
     td.textContent = text;
+  }
+
+  function setMarkedText(element, value) {
+    const text = String(value || "").trimStart();
+    const match = text.match(/^(▲|▼|•)\s*/);
+    if (match) {
+      element.replaceChildren();
+      const marker = document.createElement("span"); marker.className = `direction-marker marker-${match[1] === "▲" ? "up" : match[1] === "▼" ? "down" : "flat"}`; marker.textContent = match[1];
+      element.append(marker, document.createTextNode(text.slice(match[0].length)));
+    } else {
+      const emoji = text.match(/^(?:\p{Regional_Indicator}{2}|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?)*)\s*/u);
+      if (emoji) { element.replaceChildren(); const marker = document.createElement("span"); marker.className = "direction-marker marker-flat"; marker.textContent = "•"; element.append(marker, document.createTextNode(text.slice(emoji[0].length))); }
+      else element.textContent = text;
+    }
   }
 
   function parseBriefingText(rawText) {
@@ -1175,7 +1307,7 @@
       p.className = "briefing-para";
       block.lines.forEach((line, idx) => {
         if (idx > 0) p.appendChild(document.createElement("br"));
-        p.appendChild(document.createTextNode(line));
+        const lineSpan = document.createElement("span"); setMarkedText(lineSpan, line); p.appendChild(lineSpan);
       });
       return p;
     }
@@ -1193,7 +1325,7 @@
 
         const textSpan = document.createElement("span");
         textSpan.className = "briefing-item-text";
-        textSpan.textContent = item.text;
+        setMarkedText(textSpan, item.text);
 
         li.appendChild(badge);
         li.appendChild(textSpan);
@@ -1207,7 +1339,7 @@
       ul.className = "briefing-bullet-list";
       for (const text of block.items) {
         const li = document.createElement("li");
-        li.textContent = text;
+        setMarkedText(li, text);
         ul.appendChild(li);
       }
       return ul;
@@ -1268,9 +1400,27 @@
     btn.hidden = false;
   }
 
-  function renderBriefingBody(container, rawText) {
+  function renderBriefingBody(container, rawText, record, session) {
     container.replaceChildren();
     const parsed = parseBriefingText(rawText);
+    const hasOutlook = record && record.outlook && typeof record.outlook === "object";
+    const hasHotStocks = record && record.hot_stocks && typeof record.hot_stocks === "object" &&
+      (Array.isArray(record.hot_stocks.morning) || Array.isArray(record.hot_stocks.evening));
+    if (hasHotStocks) parsed.sections = parsed.sections.filter((sec) => !/관심종목/.test(sec.title));
+    const isOutlookText = (title) => /내일\s*(예상|관전)/.test(title || "");
+    if (session === "evening" && hasOutlook) parsed.sections = parsed.sections.filter((sec) => {
+      if (isOutlookText(sec.title)) return false;
+      if ((record.forecast && record.forecast.scenarios && /시나리오별\s*확률/.test(sec.title)) || (record.outlook.scenarios && /시나리오별\s*확률/.test(sec.title))) return false;
+      if (record.outlook.factors && /요인/.test(sec.title)) return false;
+      if (record.review && Array.isArray(record.review.points) && record.review.points.length && /해명/.test(sec.title)) return false;
+      return true;
+    });
+    if (session === "morning" && record && record.forecast && record.forecast.scenarios) parsed.sections = parsed.sections.filter((sec) => {
+      if (/시나리오별\s*확률/.test(sec.title)) return false;
+      if (record.forecast.factors && /요인/.test(sec.title)) return false;
+      if ((record.forecast.card_points && record.forecast.card_points.length || record.forecast.key_reasons && record.forecast.key_reasons.length) && /근거|왜/.test(sec.title)) return false;
+      return true;
+    });
 
     if (parsed.introBlocks.length > 0) {
       const introDiv = document.createElement("div");
@@ -1391,7 +1541,7 @@
 
     els["briefing-panel-label"].textContent = active.panelLabel;
     els["briefing-panel-time"].textContent = active.time ? formatTimestamp(active.time) : "";
-    renderBriefingBody(els["briefing-panel-body"], active.text);
+    renderBriefingBody(els["briefing-panel-body"], active.text, record, active.key);
     panel.hidden = false;
   }
 
@@ -1427,6 +1577,7 @@
     renderScenarioHero(record);
     renderDetailFactors(record);
     renderIssues(record);
+    renderHotStocks(record);
     renderOutlook(record);
 
     // Briefing texts (v2 parser + tabs + collapsible sections, strictly textContent/createElement)
@@ -1477,31 +1628,24 @@
     });
     const best = rows.reduce((a, b) => b.prob > a.prob ? b : a, rows[0]);
     const headline = document.createElement("div"); headline.className = "scenario-best";
-    headline.textContent = `${directionIcon(best.direction)} ${best.direction} ${formatPoints(best.points)} (${formatPct(best.change_pct)}) · ${best.prob}%`;
+    headline.append(document.createTextNode(`최고 확률: ${best.direction} `));
+    const bestProb = document.createElement("strong"); bestProb.textContent = `${best.prob}%`;
+    headline.append(bestProb, document.createTextNode(` ${formatPoints(best.points)} (${formatPct(best.change_pct)})`));
     container.appendChild(headline);
     const bars = document.createElement("div"); bars.className = "scenario-bars";
     rows.forEach((s) => {
+      const group = document.createElement("div"); group.className = "scenario-item";
       const row = document.createElement("div"); row.className = `scenario-row prob-${directionKey(s.direction)}${s === best ? " is-best" : ""}`;
-      const name = document.createElement("span"); name.className = "scenario-name"; name.textContent = `${directionIcon(s.direction)} ${s.direction}`;
+      const name = document.createElement("span"); name.className = "scenario-name"; name.textContent = s.direction;
       const move = document.createElement("span"); move.className = "scenario-move"; move.textContent = `${formatPoints(s.points)} (${formatPct(s.change_pct)})`;
       const track = document.createElement("span"); track.className = "scenario-track";
       const fill = document.createElement("span"); fill.className = "scenario-fill"; fill.style.width = `${s.prob}%`; track.appendChild(fill);
       const pct = document.createElement("span"); pct.className = "scenario-prob"; pct.textContent = `${s.prob}%`;
-      row.append(name, move, track, pct); bars.appendChild(row);
+      row.append(name, move, track, pct); group.appendChild(row);
+      if (s.condition) { const condition = document.createElement("div"); condition.className = "scenario-condition"; condition.textContent = s.condition; group.appendChild(condition); }
+      bars.appendChild(group);
     });
     container.appendChild(bars);
-    const gauge = document.createElement("div"); gauge.className = "scenario-gauge"; gauge.setAttribute("role", "img"); gauge.setAttribute("aria-label", "시나리오 확률 분포");
-    let start = 0; const stops = rows.map((s) => { const end = start + s.prob; const stop = `${scenarioColor(s.direction)} ${start}% ${end}%`; start = end; return stop; }); gauge.style.background = `conic-gradient(${stops.join(", ")})`;
-    const gaugeWrap = document.createElement("div"); gaugeWrap.className = "scenario-gauge-wrap"; gaugeWrap.append(gauge); container.appendChild(gaugeWrap);
-    const axis = document.createElement("div"); axis.className = "scenario-axis";
-    const baseNum = Number(base); const finiteBase = Number.isFinite(baseNum);
-    const labels = document.createElement("div"); labels.className = "scenario-axis-labels"; labels.append(document.createTextNode(finiteBase ? `기준 ${formatPrice(baseNum, "pt")}` : "예상 지수"), document.createTextNode(" · 각 점 크기 = 확률")); axis.appendChild(labels);
-    const line = document.createElement("div"); line.className = "scenario-axis-line"; const zero = document.createElement("i"); zero.className = "scenario-zero"; line.appendChild(zero);
-    rows.forEach((s) => { const target = Number(s.target); if (!Number.isFinite(target)) return; const marker = document.createElement("i"); marker.className = "scenario-marker"; const position = finiteBase ? Math.max(3, Math.min(97, 50 + (target - baseNum) / Math.max(baseNum * .02, 1) * 45)) : 50; marker.style.left = `${position}%`; marker.style.width = `${7 + s.prob * .12}px`; marker.style.height = marker.style.width; marker.style.background = scenarioColor(s.direction); marker.title = `${s.direction} ${formatPrice(target, "pt")} (${s.prob}%)`; line.appendChild(marker); });
-    axis.appendChild(line); container.appendChild(axis);
-    const tableWrap = document.createElement("div"); tableWrap.className = "scenario-table-wrap"; const table = document.createElement("table"); table.className = "scenario-table";
-    const head = document.createElement("tr"); ["시나리오", "예상 등락", "예상 지수", "확률"].forEach((t) => { const th = document.createElement("th"); th.textContent = t; head.appendChild(th); }); const thead = document.createElement("thead"); thead.appendChild(head); table.appendChild(thead);
-    const tbody = document.createElement("tbody"); rows.forEach((s) => { const tr = document.createElement("tr"); [`${directionIcon(s.direction)} ${s.direction}`, `${formatPoints(s.points)} (${formatPct(s.change_pct)})`, formatPrice(s.target, "pt"), `${s.prob}%`].forEach((t) => { const td = document.createElement("td"); td.textContent = t; tr.appendChild(td); }); tbody.appendChild(tr); }); table.appendChild(tbody); tableWrap.appendChild(table); container.appendChild(tableWrap);
     if (label) container.setAttribute("aria-label", label);
     return true;
   }
@@ -1509,7 +1653,6 @@
     const wrap = els["detail-scenarios-wrap"], forecast = record.forecast || {}, outlook = record.outlook || null;
     const options = [];
     if (forecast.scenarios) options.push({ key: "morning", label: "☀️ 오늘 예상", rows: forecast.scenarios, base: record.kospi_prev_close });
-    if (outlook && outlook.scenarios) options.push({ key: "evening", label: "🌙 내일 예상", rows: outlook.scenarios, base: record.kospi_close });
     if (!options.length) { wrap.hidden = true; return; }
     const tabs = els["hero-scenarios-tabs"]; tabs.replaceChildren();
     const active = options.find((x) => x.key === state.activeScenarioSession) || options[options.length - 1]; state.activeScenarioSession = active.key;
@@ -1523,12 +1666,12 @@
     if (!valid.length) { badge.hidden = true; return false; }
     const total = valid.reduce((a, f) => a + Number(f.impact), 0); badge.textContent = total > 0 ? `상승 우위 +${total}` : total < 0 ? `하락 우위 ${total}` : "균형"; badge.hidden = false;
     const max = Math.max(3, ...valid.map((f) => Math.abs(Number(f.impact))));
-    const axis = document.createElement("div"); axis.className = "factor-axis"; axis.innerHTML = "<span>📉 하락</span><span>📈 상승</span>"; container.appendChild(axis);
-    valid.forEach((f) => { const impact = Number(f.impact); const row = document.createElement("div"); row.className = `factor-row ${impact > 0 ? "factor-up" : "factor-down"}`; const label = document.createElement("span"); label.className = "factor-label"; label.textContent = f.label || "요인"; const track = document.createElement("span"); track.className = "factor-track"; const bar = document.createElement("i"); const width = Math.min(50, Math.max(2, Math.abs(impact) / max * 50)); bar.style.width = `${width}%`; bar.style.left = impact > 0 ? "50%" : `${50 - width}%`; track.appendChild(bar); const score = document.createElement("b"); score.textContent = impact > 0 ? `+${impact}` : String(impact); row.append(label, track, score); container.appendChild(row); }); return true;
+    const axis = document.createElement("div"); axis.className = "factor-axis"; for (const [t, c] of [["▼ 하락", "marker-down"], ["▲ 상승", "marker-up"]]) { const sp = document.createElement("span"); sp.className = c; sp.textContent = t; axis.appendChild(sp); } container.appendChild(axis);
+    valid.forEach((f) => { const impact = Number(f.impact); const row = document.createElement("div"); row.className = `factor-row ${impact > 0 ? "factor-up" : "factor-down"}`; const label = document.createElement("span"); label.className = "factor-label"; setMarkedText(label, f.label || "요인"); const track = document.createElement("span"); track.className = "factor-track"; const bar = document.createElement("i"); const width = Math.min(50, Math.max(2, Math.abs(impact) / max * 50)); bar.style.width = `${width}%`; bar.style.left = impact > 0 ? "50%" : `${50 - width}%`; track.appendChild(bar); const score = document.createElement("b"); score.textContent = impact > 0 ? `+${impact}` : String(impact); row.append(label, track, score); container.appendChild(row); }); return true;
   }
   function renderDetailFactors(record) {
     const forecast = record.forecast || {}, outlook = record.outlook || null, wrap = els["detail-factors-wrap"], tabs = els["detail-factors-tabs"];
-    const options = []; if (forecast.factors && forecast.factors.length) options.push({ key: "morning", label: "아침", factors: forecast.factors }); if (outlook && outlook.factors && outlook.factors.length) options.push({ key: "evening", label: "내일", factors: outlook.factors });
+    const options = []; if (forecast.factors && forecast.factors.length && !(record.evening_text && outlook && outlook.factors && outlook.factors.length)) options.push({ key: "morning", label: "아침", factors: forecast.factors });
     if (!options.length) { wrap.hidden = true; return; }
     const active = options.find((x) => x.key === state.activeFactorSession) || options[options.length - 1]; state.activeFactorSession = active.key; els["detail-factors-title"].textContent = `⚖️ 요인 줄다리기 · ${active.label}`;
     tabs.replaceChildren(); if (options.length > 1) { options.forEach((o) => { const b = document.createElement("button"); b.type = "button"; b.className = `tab-btn${o.key === active.key ? " is-active" : ""}`; b.textContent = o.label; b.addEventListener("click", () => { state.activeFactorSession = o.key; renderDetailFactors(record); }); tabs.appendChild(b); }); tabs.hidden = false; } else tabs.hidden = true;
@@ -1537,16 +1680,23 @@
   function renderIssues(record) {
     const issues = record.forecast && record.forecast.issues, wrap = els["detail-issues-wrap"], grid = els["detail-issues-grid"]; grid.replaceChildren();
     if (!issues || !["domestic", "global", "special"].some((k) => Array.isArray(issues[k]) && issues[k].length)) { wrap.hidden = true; return; }
-    [["domestic", "🇰🇷 국내"], ["global", "🌍 해외"], ["special", "🚨 특별"]].forEach(([key, title]) => { const card = document.createElement("article"); card.className = `issue-card${key === "special" && issues.special && issues.special.length ? " issue-special" : ""}`; const h = document.createElement("h4"); h.textContent = title; card.appendChild(h); const list = document.createElement("ul"); const values = Array.isArray(issues[key]) ? issues[key] : []; if (!values.length && key === "special") { const li = document.createElement("li"); li.className = "issue-none"; li.textContent = "🟢 특이 이슈 없음"; list.appendChild(li); } else values.forEach((v) => { const li = document.createElement("li"); li.textContent = v; list.appendChild(li); }); card.appendChild(list); grid.appendChild(card); }); wrap.hidden = false;
+    [["domestic", "🇰🇷 국내"], ["global", "🌍 해외"], ["special", "🚨 특별"]].forEach(([key, title]) => { const card = document.createElement("article"); card.className = `issue-card${key === "special" && issues.special && issues.special.length ? " issue-special" : ""}`; const h = document.createElement("h4"); h.textContent = title; card.appendChild(h); const list = document.createElement("ul"); const values = Array.isArray(issues[key]) ? issues[key] : []; if (!values.length && key === "special") { const li = document.createElement("li"); li.className = "issue-none"; setMarkedText(li, "🟢 특이 이슈 없음"); list.appendChild(li); } else values.forEach((v) => { const li = document.createElement("li"); setMarkedText(li, v); list.appendChild(li); }); card.appendChild(list); grid.appendChild(card); }); wrap.hidden = false;
   }
   function renderOutlook(record) {
     const o = record.outlook, wrap = els["detail-outlook-wrap"]; if (!o || typeof o !== "object") { wrap.hidden = true; return; }
     applyDirectionBadge(els["outlook-direction"], o.direction, "미정"); const conf = els["outlook-confidence"]; conf.hidden = !o.confidence; conf.textContent = o.confidence ? `확신도 ${o.confidence}` : "";
     const base = record.kospi_close; els["outlook-base-label"].hidden = base == null; els["outlook-base-label"].textContent = base == null ? "" : `기준 종가 ${formatPrice(base, "pt")}`;
     const summary = els["outlook-summary"]; summary.textContent = o.summary || ""; summary.hidden = !o.summary;
-    const scenarios = els["outlook-scenarios-box"]; scenarios.replaceChildren(); const scenarioContent = document.createElement("div"); scenarioContent.className = "outlook-scenario-content"; scenarios.appendChild(scenarioContent); scenarios.hidden = !createScenarioMarkup(scenarioContent, o.scenarios, base, "내일 예상 시나리오");
+    const scenarios = els["outlook-scenarios-box"]; scenarios.replaceChildren(); scenarios.classList.remove("outlook-subblock"); scenarios.hidden = !createScenarioMarkup(scenarios, o.scenarios, base, "내일 예상 시나리오");
     const factorOk = renderTug(els["outlook-factors-body"], o.factors, els["outlook-factors-badge"]); els["outlook-factors-box"].hidden = !factorOk;
-    const watchBox = els["outlook-watch-box"], watch = els["outlook-watch-list"]; watch.replaceChildren(); (Array.isArray(o.watch) ? o.watch : []).forEach((v) => { const li = document.createElement("li"); li.textContent = `🕘 ${v}`; watch.appendChild(li); }); watchBox.hidden = watch.children.length === 0;
+    const watchBox = els["outlook-watch-box"], watch = els["outlook-watch-list"]; watch.replaceChildren();
+    const watchItems = [...(Array.isArray(o.watch) ? o.watch : [])];
+    const parsedEvening = parseBriefingText(record.evening_text || "");
+    parsedEvening.sections.filter((sec) => /내일\s*(예상|관전)/.test(sec.title)).forEach((sec) => sec.blocks.forEach((block) => {
+      if (block.type === "para") watchItems.push(...block.lines);
+      if (block.type === "num_list" || block.type === "bullet_list") watchItems.push(...block.items.map((item) => typeof item === "string" ? item : item.text));
+    }));
+    watchItems.slice(0, 4).forEach((v) => { const li = document.createElement("li"); setMarkedText(li, v); watch.appendChild(li); }); watchBox.hidden = watch.children.length === 0;
     wrap.hidden = !o.direction && !o.confidence && !o.summary && !o.scenarios && !factorOk && !o.watch;
   }
 
