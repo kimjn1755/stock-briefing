@@ -12,6 +12,7 @@
     index: null,
     selectedDate: null,
     selectedRecord: null,
+    activeBriefingSession: "evening",
     activeSnapshotSession: "evening",
     detailCache: new Map(),
     detailRequestId: 0,
@@ -50,20 +51,30 @@
       "detail-forecast",
       "detail-confidence",
       "detail-actual",
+      "detail-highlights",
+      "detail-scenarios-wrap", "hero-scenarios-title", "hero-scenarios-sub", "hero-scenarios-tabs", "hero-scenarios-body",
+      "detail-factors-wrap", "detail-factors-title", "detail-factors-badge", "detail-factors-tabs", "detail-factors-body",
+      "detail-issues-wrap", "detail-issues-grid", "detail-outlook-wrap", "outlook-direction", "outlook-confidence", "outlook-base-label", "outlook-summary", "outlook-scenarios-box", "outlook-factors-box", "outlook-factors-badge", "outlook-factors-body", "outlook-watch-box", "outlook-watch-list",
+      "highlight-morning-card",
+      "highlight-morning-badge",
+      "highlight-morning-points",
+      "highlight-evening-card",
+      "highlight-evening-hit",
+      "highlight-evening-points",
+      "highlight-evening-empty",
+      "briefing-tabs",
+      "briefing-toggle-all",
+      "briefing-panel",
+      "briefing-panel-label",
+      "briefing-panel-time",
+      "briefing-panel-body",
+      "no-texts-msg",
       "detail-cards-wrap",
       "detail-cards",
-      "detail-reasons-wrap",
-      "detail-reasons",
-      "morning-text-card",
-      "morning-at",
-      "morning-text",
-      "evening-text-card",
-      "evening-at",
-      "evening-text",
-      "no-texts-msg",
       "detail-snapshots-wrap",
       "snapshot-tabs",
       "snapshot-taken-at",
+      "snapshot-bars", "snapshot-table-details",
       "snapshot-groups",
       "image-modal",
       "modal-close",
@@ -222,6 +233,12 @@
     } else {
       els["accuracy-pct"].textContent = "-";
       els["accuracy-ratio"].textContent = "(0/0)";
+    }
+    const accuracyGauge = document.getElementById("accuracy-gauge");
+    if (accuracyGauge) {
+      const ratio = total > 0 ? Math.max(0, Math.min(100, hits / total * 100)) : 0;
+      accuracyGauge.style.background = `conic-gradient(var(--accent) ${ratio}%, var(--border) ${ratio}% 100%)`;
+      accuracyGauge.textContent = total > 0 ? `${Math.round(ratio)}%` : "-";
     }
     els["accuracy-caption"].textContent = `최근 ${lastN}일 내 판정 완료 기준`;
 
@@ -417,6 +434,16 @@
       titleEl.textContent = `${day.date} | 코스피 ${formatPct(pct)} | 예상 ${day.direction || "-"} → 결과 ${day.actual || "대기"}`;
       group.appendChild(titleEl);
 
+      const probs = normalizeScenarios(day.scenarios);
+      const bestScenario = probs && probs.reduce((best, item) => item.prob > best.prob ? item : best, probs[0]);
+      if (bestScenario) {
+        const pY = 30;
+        const dot = svgEl("circle", { cx, cy: pY, r: 3.5, fill: scenarioColor(bestScenario.direction) });
+        const probText = svgEl("text", { x: cx + 6, y: pY + 3, "font-size": "8", fill: "var(--text-secondary)" });
+        probText.textContent = `${bestScenario.prob}%`;
+        group.appendChild(dot); group.appendChild(probText);
+      }
+
       // Selected / clickable background area
       group.appendChild(
         svgEl("rect", {
@@ -552,6 +579,20 @@
     els["chart-section"].hidden = false;
   }
 
+  async function hydrateChartScenarios(days) {
+    const recent = (Array.isArray(days) ? days : []).slice(0, 20);
+    await Promise.all(recent.map(async (day) => {
+      if (Array.isArray(day.scenarios) || !DATE_RE.test(day.date || "")) return;
+      try {
+        const record = await fetchJson(`${state.dataBase}/days/${encodeURIComponent(day.date)}.json`);
+        const scenarios = record && record.forecast && record.forecast.scenarios;
+        if (Array.isArray(scenarios)) day.scenarios = scenarios;
+      } catch (_) { /* Older or unavailable detail files simply have no probability marker. */ }
+    }));
+    renderDaysList(days);
+    renderChart(days);
+  }
+
   function renderDaysList(days) {
     const list = els["days-list"];
     list.replaceChildren();
@@ -607,11 +648,21 @@
       indices.appendChild(kospiSpan);
       indices.appendChild(kosdaqSpan);
 
+      const mix = normalizeScenarios(day.scenarios);
+      if (mix) {
+        const mini = document.createElement("div"); mini.className = "day-prob-stack"; mini.setAttribute("aria-label", "상승 횡보 하락 확률");
+        mix.forEach((s) => { const seg = document.createElement("span"); seg.className = `prob-${directionKey(s.direction)}`; seg.style.width = `${s.prob}%`; mini.appendChild(seg); });
+        btn.dataset.hasScenarios = "true";
+        btn.appendChild(mini);
+      }
+
       bottomRow.appendChild(flow);
       bottomRow.appendChild(indices);
 
       btn.appendChild(topRow);
       btn.appendChild(bottomRow);
+      const mini = btn.querySelector(".day-prob-stack");
+      if (mini) btn.appendChild(mini);
       btn.addEventListener("click", () => selectDate(day.date, true));
 
       li.appendChild(btn);
@@ -686,7 +737,6 @@
       img.className = "card-thumb-img";
       img.src = item.src;
       img.alt = item.label;
-      img.loading = "lazy";
       img.addEventListener("error", () => {
         btn.remove();
         if (grid.children.length === 0) {
@@ -758,6 +808,26 @@
       grouped.get(groupName).push(ind);
     }
 
+    const barsEl = els["snapshot-bars"];
+    barsEl.replaceChildren();
+    const validChanges = activeObj.data.indicators.filter((ind) => Number.isFinite(Number(ind && ind.change_pct)));
+    const maxChange = Math.max(0, ...validChanges.map((ind) => Math.abs(Number(ind.change_pct))));
+    for (const [groupName, indicators] of grouped.entries()) {
+      const section = document.createElement("section"); section.className = "indicator-bar-group";
+      const heading = document.createElement("h4"); heading.textContent = groupName; section.appendChild(heading);
+      indicators.forEach((ind) => {
+        if (!Number.isFinite(Number(ind && ind.change_pct))) return;
+        const value = Number(ind.change_pct); const row = document.createElement("div"); row.className = `indicator-bar-row ${value > 0 ? "factor-up" : value < 0 ? "factor-down" : "factor-flat"}`;
+        const name = document.createElement("span"); name.className = "indicator-bar-name"; name.textContent = ind.name || "-";
+        const track = document.createElement("span"); track.className = "indicator-bar-track";
+        const fill = document.createElement("i"); const width = maxChange ? Math.max(2, Math.abs(value) / maxChange * 50) : 0; fill.style.width = `${Math.min(50, width)}%`; fill.style.left = value > 0 ? "50%" : `${50 - Math.min(50, width)}%`; track.appendChild(fill);
+        const label = document.createElement("b"); label.className = getSignClass(value); label.textContent = formatPct(value);
+        row.append(name, track, label); section.appendChild(row);
+      });
+      barsEl.appendChild(section);
+    }
+    els["snapshot-table-details"].open = false;
+
     for (const [groupName, indicators] of grouped.entries()) {
       const groupBox = document.createElement("div");
       groupBox.className = "snapshot-group";
@@ -826,6 +896,505 @@
     wrap.hidden = false;
   }
 
+  function renderHighlights(record) {
+    const wrap = els["detail-highlights"];
+    const morningCard = els["highlight-morning-card"];
+    const morningBadge = els["highlight-morning-badge"];
+    const morningList = els["highlight-morning-points"];
+    const eveningCard = els["highlight-evening-card"];
+    const eveningHit = els["highlight-evening-hit"];
+    const eveningList = els["highlight-evening-points"];
+    const eveningEmpty = els["highlight-evening-empty"];
+
+    morningList.replaceChildren();
+    eveningList.replaceChildren();
+
+    const forecast = record.forecast || null;
+    const cardPoints =
+      forecast && Array.isArray(forecast.card_points)
+        ? forecast.card_points.map((x) => String(x || "").trim()).filter(Boolean)
+        : [];
+    const keyReasons =
+      forecast && Array.isArray(forecast.key_reasons)
+        ? forecast.key_reasons.map((x) => String(x || "").trim()).filter(Boolean)
+        : [];
+    const morningPoints = cardPoints.length > 0 ? cardPoints : keyReasons;
+
+    if (morningPoints.length > 0) {
+      for (const pt of morningPoints) {
+        const li = document.createElement("li");
+        li.className = "highlight-chip";
+        li.textContent = pt;
+        morningList.appendChild(li);
+      }
+      if (cardPoints.length === 0) {
+        morningBadge.textContent = "핵심 근거";
+        morningBadge.hidden = false;
+      } else {
+        morningBadge.hidden = true;
+      }
+      morningCard.hidden = false;
+    } else {
+      morningCard.hidden = true;
+    }
+
+    const reviewPoints =
+      record.review && Array.isArray(record.review.points)
+        ? record.review.points.map((x) => String(x || "").trim()).filter(Boolean)
+        : [];
+    const hasEveningContext =
+      record.hit === true ||
+      record.hit === false ||
+      Boolean(record.actual) ||
+      Boolean(record.evening_text) ||
+      reviewPoints.length > 0;
+
+    if (hasEveningContext) {
+      eveningCard.classList.remove("is-miss", "is-na");
+      if (record.hit === true) {
+        eveningHit.className = "hit-badge hit-true";
+        eveningHit.textContent = "✅ 적중";
+      } else if (record.hit === false) {
+        eveningHit.className = "hit-badge hit-false";
+        eveningHit.textContent = "❌ 빗나감";
+        eveningCard.classList.add("is-miss");
+      } else {
+        eveningHit.className = "hit-badge hit-pending";
+        eveningHit.textContent = "➖ 평가 불가";
+        eveningCard.classList.add("is-na");
+      }
+
+      if (reviewPoints.length > 0) {
+        for (const pt of reviewPoints) {
+          const li = document.createElement("li");
+          li.className = "highlight-chip";
+          li.textContent = pt;
+          eveningList.appendChild(li);
+        }
+        eveningList.hidden = false;
+        eveningEmpty.hidden = true;
+      } else {
+        eveningList.hidden = true;
+        eveningEmpty.hidden = false;
+      }
+      eveningCard.hidden = false;
+    } else {
+      eveningCard.hidden = true;
+    }
+
+    wrap.hidden = morningCard.hidden && eveningCard.hidden;
+  }
+
+  function parsePipeCells(line) {
+    if (!line || !line.includes("|")) return null;
+    let s = line.trim();
+    if (s.startsWith("|")) s = s.slice(1);
+    if (s.endsWith("|")) s = s.slice(0, -1);
+    const cells = s.split("|").map((c) => c.trim());
+    if (cells.length < 2) return null;
+    if (cells.every((c) => c === "")) return null;
+    return cells;
+  }
+
+  function isMarkdownSepRow(cells) {
+    return cells.every((c) => /^:?-{2,}:?$/.test(c));
+  }
+
+  function isNumericCellText(text) {
+    const t = text.trim();
+    if (!t) return false;
+    if (/^[+-]\s*\d[\d,.]*(?:\s*(?:%|%p|pt|p|bp|원|달러|엔|위안|\$))?$/i.test(t)) return true;
+    if (/^.+?\s*\([+-]\d[\d,.]*(?:%|%p|pt|p|bp)?\)$/.test(t)) return true;
+    if (/^(?:[$₩€¥])?\d[\d,.]*(?:\s*(?:%|%p|pt|p|bp|원|달러|엔|위안|조|억|만|건|개))?$/i.test(t)) return true;
+    return false;
+  }
+
+  function renderTableCellContent(td, rawText) {
+    const text = String(rawText || "").trim();
+    const signedMatch = text.match(/^([+-])\s*(\d[\d,.]*(?:\s*(?:%|%p|pt|p|bp|원|달러|엔|위안|\$))?)$/i);
+    if (signedMatch) {
+      td.classList.add("cell-num", signedMatch[1] === "+" ? "val-up" : "val-down");
+      td.textContent = text;
+      return;
+    }
+
+    const parenMatch = text.match(/^(.+?)\s*\(([+-]\d[\d,.]*(?:%|%p|pt|p|bp)?)\)$/);
+    if (parenMatch) {
+      td.classList.add("cell-num");
+      td.appendChild(document.createTextNode(`${parenMatch[1]} (`));
+      const span = document.createElement("span");
+      span.className = parenMatch[2].startsWith("+") ? "val-up" : "val-down";
+      span.textContent = parenMatch[2];
+      td.appendChild(span);
+      td.appendChild(document.createTextNode(")"));
+      return;
+    }
+
+    if (isNumericCellText(text)) {
+      td.classList.add("cell-num");
+    }
+    td.textContent = text;
+  }
+
+  function parseBriefingText(rawText) {
+    const lines = String(rawText || "").replace(/\r\n?/g, "\n").split("\n");
+    const introBlocks = [];
+    const sections = [];
+    const notices = [];
+
+    let currentSection = null;
+    let activeList = null;
+    let activeParaLines = [];
+
+    const getTargetBlocks = () => (currentSection ? currentSection.blocks : introBlocks);
+
+    const flushPara = () => {
+      if (activeParaLines.length > 0) {
+        getTargetBlocks().push({ type: "para", lines: activeParaLines });
+        activeParaLines = [];
+      }
+    };
+
+    const flushList = () => {
+      if (activeList) {
+        getTargetBlocks().push(activeList);
+        activeList = null;
+      }
+    };
+
+    const flushAll = () => {
+      flushPara();
+      flushList();
+    };
+
+    let i = 0;
+    while (i < lines.length) {
+      const trimmed = lines[i].trim();
+
+      if (trimmed === "") {
+        flushAll();
+        i += 1;
+        continue;
+      }
+
+      // Footer notice line
+      if (trimmed.startsWith("※")) {
+        flushAll();
+        notices.push(trimmed);
+        i += 1;
+        continue;
+      }
+
+      // Section header: [emoji title] or legacy [title]
+      const secMatch = trimmed.match(/^\[([^\[\]]+)\]$/);
+      if (secMatch) {
+        flushAll();
+        currentSection = { title: secMatch[1].trim(), blocks: [] };
+        sections.push(currentSection);
+        i += 1;
+        continue;
+      }
+
+      // Legacy inline header: [오늘의 예상] ... / [오늘의 결과] ...
+      const legacySecMatch = trimmed.match(/^\[(오늘의 예상|오늘의 결과)\]\s+(.+)$/);
+      if (legacySecMatch) {
+        flushAll();
+        currentSection = { title: legacySecMatch[1].trim(), blocks: [] };
+        sections.push(currentSection);
+        activeParaLines.push(legacySecMatch[2].trim());
+        i += 1;
+        continue;
+      }
+
+      // Consecutive pipe-delimited rows => table (2+ consecutive lines with 2+ cells)
+      const firstCells = parsePipeCells(trimmed);
+      const nextCells = i + 1 < lines.length ? parsePipeCells(lines[i + 1].trim()) : null;
+      if (firstCells && nextCells) {
+        flushAll();
+        const tableRows = [firstCells];
+        let j = i + 1;
+        while (j < lines.length) {
+          const rowCells = parsePipeCells(lines[j].trim());
+          if (!rowCells) break;
+          tableRows.push(rowCells);
+          j += 1;
+        }
+        const headers = tableRows[0];
+        const bodyRows = tableRows
+          .slice(1)
+          .filter((r) => !isMarkdownSepRow(r))
+          .map((r) => {
+            const norm = r.slice(0, headers.length);
+            while (norm.length < headers.length) norm.push("");
+            return norm;
+          });
+        getTargetBlocks().push({ type: "table", headers, rows: bodyRows });
+        i = j;
+        continue;
+      }
+
+      // Numbered list item: "1. ..."
+      const numMatch = trimmed.match(/^(\d+)\.\s+(.+)$/);
+      if (numMatch) {
+        flushPara();
+        if (!activeList || activeList.type !== "num_list") {
+          flushList();
+          activeList = { type: "num_list", items: [] };
+        }
+        activeList.items.push({ num: numMatch[1], text: numMatch[2].trim() });
+        i += 1;
+        continue;
+      }
+
+      // Bullet list item: "- ..."
+      const bulletMatch = trimmed.match(/^[-•]\s+(.+)$/);
+      if (bulletMatch) {
+        flushPara();
+        if (!activeList || activeList.type !== "bullet_list") {
+          flushList();
+          activeList = { type: "bullet_list", items: [] };
+        }
+        activeList.items.push(bulletMatch[1].trim());
+        i += 1;
+        continue;
+      }
+
+      // Normal paragraph line
+      flushList();
+      activeParaLines.push(trimmed);
+      i += 1;
+    }
+
+    flushAll();
+    return { introBlocks, sections, notices };
+  }
+
+  function renderBlockElement(block) {
+    if (block.type === "para") {
+      const p = document.createElement("p");
+      p.className = "briefing-para";
+      block.lines.forEach((line, idx) => {
+        if (idx > 0) p.appendChild(document.createElement("br"));
+        p.appendChild(document.createTextNode(line));
+      });
+      return p;
+    }
+
+    if (block.type === "num_list") {
+      const ol = document.createElement("ol");
+      ol.className = "briefing-num-list";
+      for (const item of block.items) {
+        const li = document.createElement("li");
+        li.className = "briefing-num-item";
+
+        const badge = document.createElement("span");
+        badge.className = "briefing-num-badge";
+        badge.textContent = item.num;
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "briefing-item-text";
+        textSpan.textContent = item.text;
+
+        li.appendChild(badge);
+        li.appendChild(textSpan);
+        ol.appendChild(li);
+      }
+      return ol;
+    }
+
+    if (block.type === "bullet_list") {
+      const ul = document.createElement("ul");
+      ul.className = "briefing-bullet-list";
+      for (const text of block.items) {
+        const li = document.createElement("li");
+        li.textContent = text;
+        ul.appendChild(li);
+      }
+      return ul;
+    }
+
+    if (block.type === "table") {
+      const wrap = document.createElement("div");
+      wrap.className = "briefing-table-wrap";
+
+      const table = document.createElement("table");
+      table.className = "briefing-table";
+
+      const colIsNum = block.headers.map((_, colIdx) => {
+        if (block.rows.length === 0) return false;
+        const nonEmpty = block.rows.map((r) => r[colIdx]).filter((v) => v && v.trim() !== "");
+        return nonEmpty.length > 0 && nonEmpty.every((v) => isNumericCellText(v));
+      });
+
+      const thead = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      block.headers.forEach((h, colIdx) => {
+        const th = document.createElement("th");
+        th.scope = "col";
+        if (colIsNum[colIdx]) th.className = "cell-num";
+        th.textContent = h;
+        headRow.appendChild(th);
+      });
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      for (const row of block.rows) {
+        const tr = document.createElement("tr");
+        row.forEach((cell) => {
+          const td = document.createElement("td");
+          renderTableCellContent(td, cell);
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      }
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      return wrap;
+    }
+
+    return null;
+  }
+
+  function updateToggleAllButton() {
+    const btn = els["briefing-toggle-all"];
+    const sections = Array.from(els["briefing-panel-body"].querySelectorAll("details.briefing-section"));
+    if (sections.length < 2) {
+      btn.hidden = true;
+      return;
+    }
+    const anyOpen = sections.some((d) => d.open);
+    btn.textContent = anyOpen ? "모두 접기" : "모두 펼치기";
+    btn.hidden = false;
+  }
+
+  function renderBriefingBody(container, rawText) {
+    container.replaceChildren();
+    const parsed = parseBriefingText(rawText);
+
+    if (parsed.introBlocks.length > 0) {
+      const introDiv = document.createElement("div");
+      introDiv.className = "briefing-intro";
+      for (const block of parsed.introBlocks) {
+        const node = renderBlockElement(block);
+        if (node) introDiv.appendChild(node);
+      }
+      container.appendChild(introDiv);
+    }
+
+    if (parsed.sections.length > 0) {
+      const secWrap = document.createElement("div");
+      secWrap.className = "briefing-sections";
+
+      for (const sec of parsed.sections) {
+        const details = document.createElement("details");
+        details.className = "briefing-section";
+        details.open = true;
+        details.addEventListener("toggle", updateToggleAllButton);
+
+        const summary = document.createElement("summary");
+        summary.className = "briefing-section-summary";
+
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "briefing-section-title";
+        titleSpan.textContent = sec.title;
+
+        const chev = document.createElement("span");
+        chev.className = "briefing-chevron";
+        chev.setAttribute("aria-hidden", "true");
+
+        summary.appendChild(titleSpan);
+        summary.appendChild(chev);
+        details.appendChild(summary);
+
+        if (sec.blocks.length > 0) {
+          const bodyDiv = document.createElement("div");
+          bodyDiv.className = "briefing-section-body";
+          for (const block of sec.blocks) {
+            const node = renderBlockElement(block);
+            if (node) bodyDiv.appendChild(node);
+          }
+          details.appendChild(bodyDiv);
+        }
+
+        secWrap.appendChild(details);
+      }
+
+      container.appendChild(secWrap);
+    }
+
+    for (const notice of parsed.notices) {
+      const p = document.createElement("p");
+      p.className = "briefing-notice";
+      p.textContent = notice;
+      container.appendChild(p);
+    }
+
+    updateToggleAllButton();
+  }
+
+  function renderBriefingTabs(record) {
+    const tabsEl = els["briefing-tabs"];
+    const panel = els["briefing-panel"];
+    const noTextsMsg = els["no-texts-msg"];
+    tabsEl.replaceChildren();
+
+    const sessions = [];
+    if (record.evening_text) {
+      sessions.push({
+        key: "evening",
+        tabLabel: "🌙 저녁 결과",
+        panelLabel: "🌙 저녁 결과 브리핑",
+        time: record.evening_at,
+        text: record.evening_text,
+      });
+    }
+    if (record.morning_text) {
+      sessions.push({
+        key: "morning",
+        tabLabel: "☀️ 아침 예상",
+        panelLabel: "☀️ 아침 예상 브리핑",
+        time: record.morning_at,
+        text: record.morning_text,
+      });
+    }
+
+    if (sessions.length === 0) {
+      panel.hidden = true;
+      els["briefing-toggle-all"].hidden = true;
+      noTextsMsg.hidden = false;
+      return;
+    }
+
+    noTextsMsg.hidden = true;
+    const active = sessions.find((s) => s.key === state.activeBriefingSession) || sessions[0];
+    state.activeBriefingSession = active.key;
+
+    if (sessions.length > 1) {
+      for (const item of sessions) {
+        const tabBtn = document.createElement("button");
+        tabBtn.type = "button";
+        tabBtn.role = "tab";
+        tabBtn.className = "tab-btn" + (item.key === active.key ? " is-active" : "");
+        tabBtn.setAttribute("aria-selected", String(item.key === active.key));
+        tabBtn.textContent = item.tabLabel;
+        tabBtn.addEventListener("click", () => {
+          state.activeBriefingSession = item.key;
+          renderBriefingTabs(record);
+        });
+        tabsEl.appendChild(tabBtn);
+      }
+      tabsEl.hidden = false;
+    } else {
+      tabsEl.hidden = true;
+    }
+
+    els["briefing-panel-label"].textContent = active.panelLabel;
+    els["briefing-panel-time"].textContent = active.time ? formatTimestamp(active.time) : "";
+    renderBriefingBody(els["briefing-panel-body"], active.text);
+    panel.hidden = false;
+  }
+
   function renderDetail(record) {
     state.selectedRecord = record;
 
@@ -852,44 +1421,20 @@
     }
     applyDirectionBadge(els["detail-actual"], record.actual, "대기");
 
+    // Top Highlights (morning card_points/key_reasons + evening hit/review.points)
+    renderHighlights(record);
+
+    renderScenarioHero(record);
+    renderDetailFactors(record);
+    renderIssues(record);
+    renderOutlook(record);
+
+    // Briefing texts (v2 parser + tabs + collapsible sections, strictly textContent/createElement)
+    state.activeBriefingSession = record.evening_text ? "evening" : "morning";
+    renderBriefingTabs(record);
+
+    // Card images
     renderCards(record.cards || null);
-
-    // key_reasons
-    const reasons = forecast && Array.isArray(forecast.key_reasons) ? forecast.key_reasons : [];
-    els["detail-reasons"].replaceChildren();
-    if (reasons.length > 0) {
-      for (const r of reasons) {
-        const li = document.createElement("li");
-        li.textContent = String(r);
-        els["detail-reasons"].appendChild(li);
-      }
-      els["detail-reasons-wrap"].hidden = false;
-    } else {
-      els["detail-reasons-wrap"].hidden = true;
-    }
-
-    // Briefing texts (strictly textContent, never innerHTML)
-    let hasText = false;
-    if (record.morning_text) {
-      els["morning-text"].textContent = String(record.morning_text);
-      els["morning-at"].textContent = record.morning_at ? formatTimestamp(record.morning_at) : "";
-      els["morning-text-card"].hidden = false;
-      hasText = true;
-    } else {
-      els["morning-text"].textContent = "";
-      els["morning-text-card"].hidden = true;
-    }
-
-    if (record.evening_text) {
-      els["evening-text"].textContent = String(record.evening_text);
-      els["evening-at"].textContent = record.evening_at ? formatTimestamp(record.evening_at) : "";
-      els["evening-text-card"].hidden = false;
-      hasText = true;
-    } else {
-      els["evening-text"].textContent = "";
-      els["evening-text-card"].hidden = true;
-    }
-    els["no-texts-msg"].hidden = hasText;
 
     // Default snapshot tab to evening if present, otherwise morning
     const snaps = record.snapshots || {};
@@ -900,6 +1445,109 @@
     renderSnapshots(snaps);
 
     showDetailState("ready");
+  }
+
+  const DIRS = ["상승", "횡보", "하락"];
+  function directionKey(direction) { return direction === "상승" ? "up" : direction === "하락" ? "down" : "flat"; }
+  function scenarioColor(direction) { return direction === "상승" ? "var(--up)" : direction === "하락" ? "var(--down)" : "var(--flat)"; }
+  function directionIcon(direction) { return direction === "상승" ? "📈" : direction === "하락" ? "📉" : "➖"; }
+  function normalizeScenarios(input) {
+    if (!Array.isArray(input) || !input.length) return null;
+    const byDir = new Map(input.map((s) => [s.direction, s]));
+    const rows = DIRS.map((direction) => byDir.get(direction)).filter(Boolean).map((s) => ({ ...s, prob: Math.max(0, Number(s.prob) || 0) }));
+    if (!rows.length) return null;
+    const total = rows.reduce((sum, s) => sum + s.prob, 0);
+    if (total > 0 && total !== 100) rows.forEach((s) => { s.prob = Math.round(s.prob / total * 100); });
+    if (rows.length > 1 && total > 0) rows[0].prob += 100 - rows.reduce((sum, s) => sum + s.prob, 0);
+    return rows;
+  }
+  function formatPoints(value) {
+    if (!Number.isFinite(Number(value))) return "-";
+    const n = Number(value); return `${n > 0 ? "+" : ""}${n.toFixed(0)}pt`;
+  }
+  function createScenarioMarkup(container, scenarios, base, label) {
+    container.replaceChildren();
+    const rows = normalizeScenarios(scenarios); if (!rows) return false;
+    const baseValue = Number(base);
+    rows.forEach((s) => {
+      if (Number.isFinite(baseValue)) {
+        if (!Number.isFinite(Number(s.points))) s.points = baseValue * Number(s.change_pct || 0) / 100;
+        if (!Number.isFinite(Number(s.target))) s.target = baseValue + Number(s.points);
+      }
+    });
+    const best = rows.reduce((a, b) => b.prob > a.prob ? b : a, rows[0]);
+    const headline = document.createElement("div"); headline.className = "scenario-best";
+    headline.textContent = `${directionIcon(best.direction)} ${best.direction} ${formatPoints(best.points)} (${formatPct(best.change_pct)}) · ${best.prob}%`;
+    container.appendChild(headline);
+    const bars = document.createElement("div"); bars.className = "scenario-bars";
+    rows.forEach((s) => {
+      const row = document.createElement("div"); row.className = `scenario-row prob-${directionKey(s.direction)}${s === best ? " is-best" : ""}`;
+      const name = document.createElement("span"); name.className = "scenario-name"; name.textContent = `${directionIcon(s.direction)} ${s.direction}`;
+      const move = document.createElement("span"); move.className = "scenario-move"; move.textContent = `${formatPoints(s.points)} (${formatPct(s.change_pct)})`;
+      const track = document.createElement("span"); track.className = "scenario-track";
+      const fill = document.createElement("span"); fill.className = "scenario-fill"; fill.style.width = `${s.prob}%`; track.appendChild(fill);
+      const pct = document.createElement("span"); pct.className = "scenario-prob"; pct.textContent = `${s.prob}%`;
+      row.append(name, move, track, pct); bars.appendChild(row);
+    });
+    container.appendChild(bars);
+    const gauge = document.createElement("div"); gauge.className = "scenario-gauge"; gauge.setAttribute("role", "img"); gauge.setAttribute("aria-label", "시나리오 확률 분포");
+    let start = 0; const stops = rows.map((s) => { const end = start + s.prob; const stop = `${scenarioColor(s.direction)} ${start}% ${end}%`; start = end; return stop; }); gauge.style.background = `conic-gradient(${stops.join(", ")})`;
+    const gaugeWrap = document.createElement("div"); gaugeWrap.className = "scenario-gauge-wrap"; gaugeWrap.append(gauge); container.appendChild(gaugeWrap);
+    const axis = document.createElement("div"); axis.className = "scenario-axis";
+    const baseNum = Number(base); const finiteBase = Number.isFinite(baseNum);
+    const labels = document.createElement("div"); labels.className = "scenario-axis-labels"; labels.append(document.createTextNode(finiteBase ? `기준 ${formatPrice(baseNum, "pt")}` : "예상 지수"), document.createTextNode(" · 각 점 크기 = 확률")); axis.appendChild(labels);
+    const line = document.createElement("div"); line.className = "scenario-axis-line"; const zero = document.createElement("i"); zero.className = "scenario-zero"; line.appendChild(zero);
+    rows.forEach((s) => { const target = Number(s.target); if (!Number.isFinite(target)) return; const marker = document.createElement("i"); marker.className = "scenario-marker"; const position = finiteBase ? Math.max(3, Math.min(97, 50 + (target - baseNum) / Math.max(baseNum * .02, 1) * 45)) : 50; marker.style.left = `${position}%`; marker.style.width = `${7 + s.prob * .12}px`; marker.style.height = marker.style.width; marker.style.background = scenarioColor(s.direction); marker.title = `${s.direction} ${formatPrice(target, "pt")} (${s.prob}%)`; line.appendChild(marker); });
+    axis.appendChild(line); container.appendChild(axis);
+    const tableWrap = document.createElement("div"); tableWrap.className = "scenario-table-wrap"; const table = document.createElement("table"); table.className = "scenario-table";
+    const head = document.createElement("tr"); ["시나리오", "예상 등락", "예상 지수", "확률"].forEach((t) => { const th = document.createElement("th"); th.textContent = t; head.appendChild(th); }); const thead = document.createElement("thead"); thead.appendChild(head); table.appendChild(thead);
+    const tbody = document.createElement("tbody"); rows.forEach((s) => { const tr = document.createElement("tr"); [`${directionIcon(s.direction)} ${s.direction}`, `${formatPoints(s.points)} (${formatPct(s.change_pct)})`, formatPrice(s.target, "pt"), `${s.prob}%`].forEach((t) => { const td = document.createElement("td"); td.textContent = t; tr.appendChild(td); }); tbody.appendChild(tr); }); table.appendChild(tbody); tableWrap.appendChild(table); container.appendChild(tableWrap);
+    if (label) container.setAttribute("aria-label", label);
+    return true;
+  }
+  function renderScenarioHero(record) {
+    const wrap = els["detail-scenarios-wrap"], forecast = record.forecast || {}, outlook = record.outlook || null;
+    const options = [];
+    if (forecast.scenarios) options.push({ key: "morning", label: "☀️ 오늘 예상", rows: forecast.scenarios, base: record.kospi_prev_close });
+    if (outlook && outlook.scenarios) options.push({ key: "evening", label: "🌙 내일 예상", rows: outlook.scenarios, base: record.kospi_close });
+    if (!options.length) { wrap.hidden = true; return; }
+    const tabs = els["hero-scenarios-tabs"]; tabs.replaceChildren();
+    const active = options.find((x) => x.key === state.activeScenarioSession) || options[options.length - 1]; state.activeScenarioSession = active.key;
+    els["hero-scenarios-title"].textContent = `🎲 확률 시나리오 · ${active.label}`;
+    els["hero-scenarios-sub"].hidden = false; els["hero-scenarios-sub"].textContent = active.base != null ? `기준 종가 ${formatPrice(active.base, "pt")}` : "";
+    if (options.length > 1) { options.forEach((o) => { const b = document.createElement("button"); b.type = "button"; b.className = `tab-btn${o.key === active.key ? " is-active" : ""}`; b.textContent = o.label; b.addEventListener("click", () => { state.activeScenarioSession = o.key; renderScenarioHero(record); }); tabs.appendChild(b); }); tabs.hidden = false; } else tabs.hidden = true;
+    createScenarioMarkup(els["hero-scenarios-body"], active.rows, active.base, active.label); wrap.hidden = false;
+  }
+  function renderTug(container, factors, badge) {
+    container.replaceChildren(); const valid = Array.isArray(factors) ? factors.filter((f) => Number(f.impact) && Number.isFinite(Number(f.impact))) : [];
+    if (!valid.length) { badge.hidden = true; return false; }
+    const total = valid.reduce((a, f) => a + Number(f.impact), 0); badge.textContent = total > 0 ? `상승 우위 +${total}` : total < 0 ? `하락 우위 ${total}` : "균형"; badge.hidden = false;
+    const max = Math.max(3, ...valid.map((f) => Math.abs(Number(f.impact))));
+    const axis = document.createElement("div"); axis.className = "factor-axis"; axis.innerHTML = "<span>📉 하락</span><span>📈 상승</span>"; container.appendChild(axis);
+    valid.forEach((f) => { const impact = Number(f.impact); const row = document.createElement("div"); row.className = `factor-row ${impact > 0 ? "factor-up" : "factor-down"}`; const label = document.createElement("span"); label.className = "factor-label"; label.textContent = f.label || "요인"; const track = document.createElement("span"); track.className = "factor-track"; const bar = document.createElement("i"); const width = Math.min(50, Math.max(2, Math.abs(impact) / max * 50)); bar.style.width = `${width}%`; bar.style.left = impact > 0 ? "50%" : `${50 - width}%`; track.appendChild(bar); const score = document.createElement("b"); score.textContent = impact > 0 ? `+${impact}` : String(impact); row.append(label, track, score); container.appendChild(row); }); return true;
+  }
+  function renderDetailFactors(record) {
+    const forecast = record.forecast || {}, outlook = record.outlook || null, wrap = els["detail-factors-wrap"], tabs = els["detail-factors-tabs"];
+    const options = []; if (forecast.factors && forecast.factors.length) options.push({ key: "morning", label: "아침", factors: forecast.factors }); if (outlook && outlook.factors && outlook.factors.length) options.push({ key: "evening", label: "내일", factors: outlook.factors });
+    if (!options.length) { wrap.hidden = true; return; }
+    const active = options.find((x) => x.key === state.activeFactorSession) || options[options.length - 1]; state.activeFactorSession = active.key; els["detail-factors-title"].textContent = `⚖️ 요인 줄다리기 · ${active.label}`;
+    tabs.replaceChildren(); if (options.length > 1) { options.forEach((o) => { const b = document.createElement("button"); b.type = "button"; b.className = `tab-btn${o.key === active.key ? " is-active" : ""}`; b.textContent = o.label; b.addEventListener("click", () => { state.activeFactorSession = o.key; renderDetailFactors(record); }); tabs.appendChild(b); }); tabs.hidden = false; } else tabs.hidden = true;
+    renderTug(els["detail-factors-body"], active.factors, els["detail-factors-badge"]); wrap.hidden = false;
+  }
+  function renderIssues(record) {
+    const issues = record.forecast && record.forecast.issues, wrap = els["detail-issues-wrap"], grid = els["detail-issues-grid"]; grid.replaceChildren();
+    if (!issues || !["domestic", "global", "special"].some((k) => Array.isArray(issues[k]) && issues[k].length)) { wrap.hidden = true; return; }
+    [["domestic", "🇰🇷 국내"], ["global", "🌍 해외"], ["special", "🚨 특별"]].forEach(([key, title]) => { const card = document.createElement("article"); card.className = `issue-card${key === "special" && issues.special && issues.special.length ? " issue-special" : ""}`; const h = document.createElement("h4"); h.textContent = title; card.appendChild(h); const list = document.createElement("ul"); const values = Array.isArray(issues[key]) ? issues[key] : []; if (!values.length && key === "special") { const li = document.createElement("li"); li.className = "issue-none"; li.textContent = "🟢 특이 이슈 없음"; list.appendChild(li); } else values.forEach((v) => { const li = document.createElement("li"); li.textContent = v; list.appendChild(li); }); card.appendChild(list); grid.appendChild(card); }); wrap.hidden = false;
+  }
+  function renderOutlook(record) {
+    const o = record.outlook, wrap = els["detail-outlook-wrap"]; if (!o || typeof o !== "object") { wrap.hidden = true; return; }
+    applyDirectionBadge(els["outlook-direction"], o.direction, "미정"); const conf = els["outlook-confidence"]; conf.hidden = !o.confidence; conf.textContent = o.confidence ? `확신도 ${o.confidence}` : "";
+    const base = record.kospi_close; els["outlook-base-label"].hidden = base == null; els["outlook-base-label"].textContent = base == null ? "" : `기준 종가 ${formatPrice(base, "pt")}`;
+    const summary = els["outlook-summary"]; summary.textContent = o.summary || ""; summary.hidden = !o.summary;
+    const scenarios = els["outlook-scenarios-box"]; scenarios.replaceChildren(); const scenarioContent = document.createElement("div"); scenarioContent.className = "outlook-scenario-content"; scenarios.appendChild(scenarioContent); scenarios.hidden = !createScenarioMarkup(scenarioContent, o.scenarios, base, "내일 예상 시나리오");
+    const factorOk = renderTug(els["outlook-factors-body"], o.factors, els["outlook-factors-badge"]); els["outlook-factors-box"].hidden = !factorOk;
+    const watchBox = els["outlook-watch-box"], watch = els["outlook-watch-list"]; watch.replaceChildren(); (Array.isArray(o.watch) ? o.watch : []).forEach((v) => { const li = document.createElement("li"); li.textContent = `🕘 ${v}`; watch.appendChild(li); }); watchBox.hidden = watch.children.length === 0;
+    wrap.hidden = !o.direction && !o.confidence && !o.summary && !o.scenarios && !factorOk && !o.watch;
   }
 
   async function loadDayDetail(date, scrollIntoView) {
@@ -974,6 +1622,7 @@
 
       renderDaysList(days);
       renderChart(days);
+      hydrateChartScenarios(days);
       els["content-grid"].hidden = false;
 
       const hashDate = getHashDate();
@@ -1002,6 +1651,17 @@
       if (hashDate && hashDate !== state.selectedDate) {
         loadDayDetail(hashDate, true);
       }
+    });
+
+    els["briefing-toggle-all"].addEventListener("click", () => {
+      const sections = Array.from(els["briefing-panel-body"].querySelectorAll("details.briefing-section"));
+      if (sections.length === 0) return;
+      const anyOpen = sections.some((d) => d.open);
+      const nextOpen = !anyOpen;
+      for (const d of sections) {
+        d.open = nextOpen;
+      }
+      updateToggleAllButton();
     });
 
     els["modal-close"].addEventListener("click", closeImageModal);

@@ -23,13 +23,18 @@
     <section id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></section>
 
     <section id="summary-section" class="summary-grid" aria-label="핵심 요약" hidden>
-      <article class="card summary-card">
-        <div class="card-label">최근 적중률</div>
-        <div class="accuracy-row">
-          <span id="accuracy-pct" class="metric-hero">-</span>
-          <span id="accuracy-ratio" class="metric-sub">-</span>
+      <article class="card summary-card accuracy-card">
+        <div class="accuracy-card-inner">
+          <div id="accuracy-gauge" class="accuracy-gauge" aria-hidden="true"></div>
+          <div class="accuracy-meta">
+            <div class="card-label">최근 적중률</div>
+            <div class="accuracy-row">
+              <span id="accuracy-pct" class="metric-hero">-</span>
+              <span id="accuracy-ratio" class="metric-sub">-</span>
+            </div>
+            <p id="accuracy-caption" class="card-caption">최근 판정 기준</p>
+          </div>
         </div>
-        <p id="accuracy-caption" class="card-caption">최근 판정 기준</p>
       </article>
 
       <article class="card summary-card">
@@ -67,6 +72,7 @@
           <span class="legend-item"><span class="legend-dot dot-hit"></span>적중</span>
           <span class="legend-item"><span class="legend-dot dot-miss"></span>빗나감</span>
           <span class="legend-item"><span class="legend-dot dot-pending"></span>대기</span>
+          <span class="legend-item"><span class="legend-dot dot-prob"></span>아침 최고확률</span>
         </div>
       </div>
       <div id="chart-scroll" class="chart-scroll">
@@ -115,44 +121,115 @@
             </div>
           </div>
 
+          <div id="detail-scenarios-wrap" class="detail-block hero-scenarios-card" hidden>
+            <div class="block-header-row">
+              <div>
+                <h3 id="hero-scenarios-title" class="block-title">🎲 확률 시나리오</h3>
+                <p id="hero-scenarios-sub" class="block-subtitle" hidden></p>
+              </div>
+              <div id="hero-scenarios-tabs" class="snapshot-tabs" role="tablist" aria-label="예상 시점 선택" hidden></div>
+            </div>
+            <div id="hero-scenarios-body"></div>
+          </div>
+
+          <div id="detail-factors-wrap" class="detail-block factors-section-card" hidden>
+            <div class="block-header-row">
+              <div class="title-with-badge">
+                <h3 id="detail-factors-title" class="block-title">⚖️ 요인 줄다리기</h3>
+                <span id="detail-factors-badge" class="tug-summary-badge" hidden></span>
+              </div>
+              <div id="detail-factors-tabs" class="snapshot-tabs" role="tablist" aria-label="요인 시점 선택" hidden></div>
+            </div>
+            <div id="detail-factors-body"></div>
+          </div>
+
+          <div id="detail-issues-wrap" class="detail-block" hidden>
+            <h3 class="block-title">🗞️ 오늘의 이슈</h3>
+            <div id="detail-issues-grid" class="issues-grid"></div>
+          </div>
+
+          <div id="detail-highlights" class="detail-block highlights-grid" hidden>
+            <article id="highlight-morning-card" class="highlight-card highlight-morning" hidden>
+              <div class="highlight-header">
+                <h3 class="highlight-title">📌 예상 근거</h3>
+                <span id="highlight-morning-badge" class="highlight-sub-badge" hidden></span>
+              </div>
+              <ul id="highlight-morning-points" class="highlight-chips"></ul>
+            </article>
+
+            <article id="highlight-evening-card" class="highlight-card highlight-evening" hidden>
+              <div class="highlight-header">
+                <h3 class="highlight-title">🔍 해명</h3>
+                <span id="highlight-evening-hit" class="hit-badge hit-pending">-</span>
+              </div>
+              <ul id="highlight-evening-points" class="highlight-chips"></ul>
+              <p id="highlight-evening-empty" class="highlight-empty" hidden>등록된 해명 요약이 없습니다.</p>
+            </article>
+          </div>
+
+          <section id="detail-outlook-wrap" class="detail-block outlook-card" aria-label="내일 예상" hidden>
+            <div class="outlook-header">
+              <div class="outlook-title-group">
+                <h3 class="outlook-title">🔮 내일 예상</h3>
+                <span id="outlook-direction" class="dir-badge dir-neutral">-</span>
+                <span id="outlook-confidence" class="conf-badge" hidden></span>
+              </div>
+              <span id="outlook-base-label" class="outlook-base-chip" hidden></span>
+            </div>
+            <p id="outlook-summary" class="outlook-summary" hidden></p>
+            <div id="outlook-scenarios-box" class="outlook-subblock" hidden></div>
+            <div id="outlook-factors-box" class="outlook-subblock" hidden>
+              <div class="block-header-row">
+                <div class="title-with-badge">
+                  <h4 class="outlook-subtitle">⚖️ 내일 요인 줄다리기</h4>
+                  <span id="outlook-factors-badge" class="tug-summary-badge" hidden></span>
+                </div>
+              </div>
+              <div id="outlook-factors-body"></div>
+            </div>
+            <div id="outlook-watch-box" class="outlook-subblock" hidden>
+              <h4 class="outlook-subtitle">👀 내일 관전 포인트</h4>
+              <ul id="outlook-watch-list" class="watch-list"></ul>
+            </div>
+          </section>
+
+          <div id="detail-texts-wrap" class="detail-block">
+            <div class="briefing-header-row">
+              <h3 class="block-title">브리핑 본문</h3>
+              <div class="briefing-controls">
+                <div id="briefing-tabs" class="snapshot-tabs" role="tablist" aria-label="브리핑 시점 선택"></div>
+                <button id="briefing-toggle-all" class="toggle-all-btn" type="button" hidden>모두 접기</button>
+              </div>
+            </div>
+            <article id="briefing-panel" class="text-panel" hidden>
+              <div class="text-panel-header">
+                <span id="briefing-panel-label" class="text-panel-label"></span>
+                <span id="briefing-panel-time" class="text-panel-time"></span>
+              </div>
+              <div id="briefing-panel-body" class="briefing-body"></div>
+            </article>
+            <p id="no-texts-msg" class="muted-note" hidden>등록된 브리핑 본문이 없습니다.</p>
+          </div>
+
           <div id="detail-cards-wrap" class="detail-block" hidden>
             <h3 class="block-title">요약 카드 이미지</h3>
             <div id="detail-cards" class="cards-grid"></div>
           </div>
 
-          <div id="detail-reasons-wrap" class="detail-block" hidden>
-            <h3 class="block-title">핵심 예측 근거</h3>
-            <ul id="detail-reasons" class="reasons-list"></ul>
-          </div>
-
-          <div id="detail-texts-wrap" class="detail-block">
-            <h3 class="block-title">브리핑 본문</h3>
-            <div class="briefing-texts">
-              <article id="morning-text-card" class="text-panel" hidden>
-                <div class="text-panel-header">
-                  <span class="text-panel-label">아침 예상 브리핑</span>
-                  <span id="morning-at" class="text-panel-time"></span>
-                </div>
-                <div id="morning-text" class="briefing-body"></div>
-              </article>
-              <article id="evening-text-card" class="text-panel" hidden>
-                <div class="text-panel-header">
-                  <span class="text-panel-label">저녁 결과 브리핑</span>
-                  <span id="evening-at" class="text-panel-time"></span>
-                </div>
-                <div id="evening-text" class="briefing-body"></div>
-              </article>
-              <p id="no-texts-msg" class="muted-note" hidden>등록된 브리핑 본문이 없습니다.</p>
-            </div>
-          </div>
-
           <div id="detail-snapshots-wrap" class="detail-block" hidden>
             <div class="snapshot-header">
-              <h3 class="block-title">시장 스냅샷 지표</h3>
+              <h3 class="block-title">📊 시장 스냅샷 지표</h3>
               <div id="snapshot-tabs" class="snapshot-tabs" role="tablist" aria-label="스냅샷 시점 선택"></div>
             </div>
             <p id="snapshot-taken-at" class="snapshot-time"></p>
-            <div id="snapshot-groups" class="snapshot-groups"></div>
+            <div id="snapshot-bars" class="snapshot-bars"></div>
+            <details id="snapshot-table-details" class="snapshot-table-details">
+              <summary class="snapshot-table-summary">
+                <span>📋 상세 지표 표 보기</span>
+                <span class="briefing-chevron" aria-hidden="true"></span>
+              </summary>
+              <div id="snapshot-groups" class="snapshot-groups"></div>
+            </details>
           </div>
         </div>
       </section>
