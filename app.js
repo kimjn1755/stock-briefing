@@ -53,6 +53,7 @@
       "detail-actual",
       "detail-highlights",
       "detail-scenarios-wrap", "hero-scenarios-title", "hero-scenarios-sub", "hero-scenarios-tabs", "hero-scenarios-body",
+      "detail-horizons-wrap", "detail-horizons-grid",
       "detail-factors-wrap", "detail-factors-title", "detail-factors-badge", "detail-factors-tabs", "detail-factors-body",
       "detail-issues-wrap", "detail-issues-grid", "detail-outlook-wrap", "outlook-direction", "outlook-confidence", "outlook-base-label", "outlook-summary", "outlook-scenarios-box", "outlook-factors-box", "outlook-factors-badge", "outlook-factors-body", "outlook-watch-box", "outlook-watch-list",
       "detail-hot-stocks-wrap", "hot-stocks-label", "hot-stocks-tabs", "hot-stocks-rows",
@@ -1531,6 +1532,7 @@
         tabBtn.addEventListener("click", () => {
           state.activeBriefingSession = item.key;
           renderBriefingTabs(record);
+          renderHorizons(record);
         });
         tabsEl.appendChild(tabBtn);
       }
@@ -1583,6 +1585,7 @@
     // Briefing texts (v2 parser + tabs + collapsible sections, strictly textContent/createElement)
     state.activeBriefingSession = record.evening_text ? "evening" : "morning";
     renderBriefingTabs(record);
+    renderHorizons(record);
 
     // Card images
     renderCards(record.cards || null);
@@ -1656,10 +1659,40 @@
     if (!options.length) { wrap.hidden = true; return; }
     const tabs = els["hero-scenarios-tabs"]; tabs.replaceChildren();
     const active = options.find((x) => x.key === state.activeScenarioSession) || options[options.length - 1]; state.activeScenarioSession = active.key;
-    els["hero-scenarios-title"].textContent = `🎲 확률 시나리오 · ${active.label}`;
+    els["hero-scenarios-title"].textContent = `확률 시나리오 · ${active.label}`;
     els["hero-scenarios-sub"].hidden = false; els["hero-scenarios-sub"].textContent = active.base != null ? `기준 종가 ${formatPrice(active.base, "pt")}` : "";
     if (options.length > 1) { options.forEach((o) => { const b = document.createElement("button"); b.type = "button"; b.className = `tab-btn${o.key === active.key ? " is-active" : ""}`; b.textContent = o.label; b.addEventListener("click", () => { state.activeScenarioSession = o.key; renderScenarioHero(record); }); tabs.appendChild(b); }); tabs.hidden = false; } else tabs.hidden = true;
     createScenarioMarkup(els["hero-scenarios-body"], active.rows, active.base, active.label); wrap.hidden = false;
+  }
+  function renderHorizons(record) {
+    const wrap = els["detail-horizons-wrap"], grid = els["detail-horizons-grid"];
+    grid.replaceChildren();
+    const horizons = record.forecast && record.forecast.horizons;
+    if (state.activeBriefingSession !== "morning" || !Array.isArray(horizons) || !horizons.length) { wrap.hidden = true; return; }
+    horizons.forEach((h) => {
+      if (!h || typeof h !== "object") return;
+      const card = document.createElement("article"); card.className = "horizon-card";
+      const period = document.createElement("div"); period.className = "horizon-period"; period.textContent = `${h.term || "기간"} · ${h.period || ""}`; card.appendChild(period);
+      const heading = document.createElement("div"); heading.className = "horizon-heading";
+      const direction = document.createElement("strong"); direction.className = `horizon-direction ${getDirectionClass(h.direction)}`; direction.textContent = h.direction || "미정"; heading.appendChild(direction);
+      if (h.confidence) { const confidence = document.createElement("span"); confidence.className = "conf-badge horizon-confidence"; confidence.textContent = h.confidence; heading.appendChild(confidence); }
+      card.appendChild(heading);
+      const change = document.createElement("div"); change.className = `horizon-change ${getSignClass(h.change_pct)}`; change.textContent = formatPct(h.change_pct); card.appendChild(change);
+      const target = document.createElement("div"); target.className = "horizon-target"; target.textContent = `목표 ${formatPrice(h.target, "pt")}`; card.appendChild(target);
+      const lowPct = Number(h.low_pct), highPct = Number(h.high_pct), changePct = Number(h.change_pct);
+      const low = Number.isFinite(lowPct) ? lowPct : 0, high = Number.isFinite(highPct) ? highPct : 0;
+      const extent = Math.max(1, Math.abs(low), Math.abs(high)), min = Math.min(-extent, low), max = Math.max(extent, high), span = max - min;
+      const range = document.createElement("div"); range.className = "horizon-range"; range.setAttribute("aria-label", `예상 범위 ${formatPct(h.low_pct)}에서 ${formatPct(h.high_pct)}`);
+      const zero = document.createElement("i"); zero.className = "horizon-zero"; zero.style.left = `${(0 - min) / span * 100}%`; range.appendChild(zero);
+      const band = document.createElement("i"); band.className = "horizon-band"; band.style.left = `${(low - min) / span * 100}%`; band.style.width = `${Math.max(0, (high - low) / span * 100)}%`; band.style.setProperty("--horizon-color", scenarioColor(h.direction)); range.appendChild(band);
+      if (Number.isFinite(changePct)) { const point = document.createElement("i"); point.className = "horizon-point"; point.style.left = `${Math.max(0, Math.min(100, (changePct - min) / span * 100))}%`; point.style.setProperty("--horizon-color", scenarioColor(h.direction)); range.appendChild(point); }
+      card.appendChild(range);
+      const bounds = document.createElement("div"); bounds.className = "horizon-bounds"; bounds.textContent = `${formatPrice(h.low, "pt")}~${formatPrice(h.high, "pt")}`; card.appendChild(bounds);
+      const drivers = Array.isArray(h.drivers) ? h.drivers.slice(0, 2) : [];
+      if (drivers.length) { const list = document.createElement("ul"); list.className = "horizon-drivers"; drivers.forEach((driver) => { const li = document.createElement("li"); setMarkedText(li, driver); list.appendChild(li); }); card.appendChild(list); }
+      grid.appendChild(card);
+    });
+    wrap.hidden = grid.childElementCount === 0;
   }
   function renderTug(container, factors, badge) {
     container.replaceChildren(); const valid = Array.isArray(factors) ? factors.filter((f) => Number(f.impact) && Number.isFinite(Number(f.impact))) : [];

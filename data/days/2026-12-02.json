@@ -82,6 +82,65 @@
         "target": 5247.59,
         "condition": "美 금리 추가 급등"
       }
+    ],
+    "horizons": [
+      {
+        "term": "단기",
+        "period": "5거래일",
+        "days": 5,
+        "direction": "상승",
+        "confidence": "보통",
+        "change_pct": 3.0,
+        "low_pct": -4.5,
+        "high_pct": 9.5,
+        "base": 5284.58,
+        "target": 5443.12,
+        "low": 5046.77,
+        "high": 5786.62,
+        "drivers": [
+          "▲ 외인 순매수·반도체 강세",
+          "▼ 美 10년물 5% 돌파 부담"
+        ],
+        "base_date": "2026-12-01"
+      },
+      {
+        "term": "중기",
+        "period": "1개월",
+        "days": 21,
+        "direction": "상승",
+        "confidence": "낮음",
+        "change_pct": 3.5,
+        "low_pct": -11.0,
+        "high_pct": 16.0,
+        "base": 5284.58,
+        "target": 5469.54,
+        "low": 4703.28,
+        "high": 6130.11,
+        "drivers": [
+          "▲ 60일선까지 반등 여력",
+          "▼ 유가 급등·고금리 압박"
+        ],
+        "base_date": "2026-12-01"
+      },
+      {
+        "term": "장기",
+        "period": "1분기",
+        "days": 63,
+        "direction": "상승",
+        "confidence": "낮음",
+        "change_pct": 6.0,
+        "low_pct": -20.0,
+        "high_pct": 28.0,
+        "base": 5284.58,
+        "target": 5601.65,
+        "low": 4227.66,
+        "high": 6764.26,
+        "drivers": [
+          "▲ 고점 대비 -42% 저평가",
+          "▼ 美 CPI 3.7% 긴축 장기화"
+        ],
+        "base_date": "2026-12-01"
+      }
     ]
   },
   "actual": null,

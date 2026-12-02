@@ -1324,6 +1324,22 @@ textarea {
 .accuracy-gauge { isolation: isolate; }
 .accuracy-gauge::after { z-index: -1; }
 .hero-scenarios-card { border: 1px solid var(--border-strong); background: linear-gradient(145deg, var(--surface), var(--surface-alt)); }
+.horizons-section { padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-alt); }
+.horizons-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.horizon-card { min-width: 0; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.horizon-period { color: var(--text-muted); font-size: .74rem; }
+.horizon-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.horizon-direction { font-size: clamp(1.05rem, 3.7vw, 1.35rem); }
+.horizon-direction.dir-up { color: var(--up); } .horizon-direction.dir-down { color: var(--down); } .horizon-direction.dir-flat { color: var(--text-muted); }
+.horizon-confidence { padding: 3px 7px; font-size: .68rem; }
+.horizon-change { margin-top: 9px; font-size: clamp(1.3rem, 4.5vw, 1.8rem); font-weight: 850; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.horizon-target, .horizon-bounds { color: var(--text-muted); font-size: .73rem; font-variant-numeric: tabular-nums; }
+.horizon-range { position: relative; height: 10px; margin: 17px 3px 8px; border-radius: 99px; background: var(--border); }
+.horizon-zero { position: absolute; z-index: 2; top: -4px; height: 18px; border-left: 1px dashed var(--text-muted); }
+.horizon-band { position: absolute; top: 2px; height: 6px; border-radius: 99px; background: var(--horizon-color); opacity: .6; }
+.horizon-point { position: absolute; z-index: 3; top: 1px; width: 8px; height: 8px; transform: translateX(-50%); border: 2px solid var(--surface); border-radius: 50%; background: var(--horizon-color); box-shadow: 0 0 0 1px var(--horizon-color); }
+.horizon-drivers { display: grid; gap: 4px; margin: 9px 0 0; padding: 0; list-style: none; font-size: .73rem; line-height: 1.35; }
+.horizon-drivers li { overflow-wrap: anywhere; }
 .block-header-row, .title-with-badge, .scenario-axis-labels { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .block-subtitle { margin: 3px 0 0; color: var(--text-muted); font-size: .8rem; }
 .scenario-best { font-size: clamp(1.15rem, 4vw, 1.7rem); font-weight: 850; letter-spacing: -.03em; margin: 10px 0 14px; }
@@ -1407,4 +1423,8 @@ textarea {
   .scenario-best { font-size: 1.2rem; }
   .outlook-card { padding: 16px; }
   .outlook-subblock { padding: 14px; }
+  .horizons-grid { grid-template-columns: 1fr; }
 }
+
+/* 오늘 확률 시나리오 박스: 다른 섹션 카드와 같은 안쪽 여백 */
+.hero-scenarios-card { padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
