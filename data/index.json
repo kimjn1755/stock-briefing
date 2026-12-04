@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-03T22:30:31.239198+00:00",
+  "updated_at": "2026-12-04T07:20:10.615341+00:00",
   "accuracy": {
     "hits": 1,
-    "total": 2,
+    "total": 3,
     "last_n": 20
   },
   "days": [
@@ -10,14 +10,14 @@
       "date": "2026-12-04",
       "direction": "상승",
       "confidence": "보통",
-      "actual": null,
-      "hit": null,
-      "kospi_close": null,
-      "kospi_change_pct": null,
-      "kosdaq_change_pct": null,
+      "actual": "하락",
+      "hit": false,
+      "kospi_close": 5241.5498046875,
+      "kospi_change_pct": -5.014618963268058,
+      "kosdaq_change_pct": -5.916970619531088,
       "cards": {
         "morning": "cards/2026-12-04-morning.png",
-        "evening": null
+        "evening": "cards/2026-12-04-evening.png"
       }
     },
     {
