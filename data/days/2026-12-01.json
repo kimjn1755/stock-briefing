@@ -256,22 +256,32 @@
         "prob": 45,
         "change_pct": 0.8,
         "points": 42.3,
-        "target": 5326.86
+        "target": 5326.86,
+        "condition": null
       },
       {
         "direction": "횡보",
         "prob": 30,
         "change_pct": 0.1,
         "points": 5.3,
-        "target": 5289.86
+        "target": 5289.86,
+        "condition": null
       },
       {
         "direction": "하락",
         "prob": 25,
         "change_pct": -0.9,
         "points": -47.6,
-        "target": 5237.02
+        "target": 5237.02,
+        "condition": null
       }
     ]
+  },
+  "hot_stocks": null,
+  "scoring": {
+    "brier": null,
+    "panel": null,
+    "model": null,
+    "outlook_hit": null
   }
 }

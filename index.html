@@ -59,6 +59,27 @@
       </article>
     </section>
 
+    <section id="scorecard-section" class="card section-card scorecard" aria-label="예측 성적표" hidden>
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">📋 예측 성적표</h2>
+          <p id="scorecard-since" class="section-subtitle">-</p>
+        </div>
+      </div>
+      <div id="score-tiles" class="score-tiles"></div>
+      <div class="score-groups">
+        <div class="score-group">
+          <h3 class="score-group-title">누가 잘 맞히나</h3>
+          <ul id="score-sources" class="score-bars"></ul>
+        </div>
+        <div class="score-group">
+          <h3 class="score-group-title">확신도별 적중</h3>
+          <ul id="score-confidence" class="score-bars"></ul>
+        </div>
+      </div>
+      <p id="score-legend" class="score-legend" hidden><span class="score-legend-tick" aria-hidden="true"></span><span id="score-legend-text"></span></p>
+    </section>
+
     <section id="chart-section" class="card section-card" aria-label="코스피 등락률 추이" hidden>
       <div class="section-header">
         <div>

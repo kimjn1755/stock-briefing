@@ -664,5 +664,11 @@
         "change_pct": 2.7
       }
     ]
+  },
+  "scoring": {
+    "brier": 0.2648,
+    "panel": null,
+    "model": null,
+    "outlook_hit": true
   }
 }

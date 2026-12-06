@@ -35,6 +35,8 @@
       "latest-actual",
       "latest-hit",
       "latest-indices",
+      "scorecard-section", "scorecard-since", "score-tiles", "score-sources", "score-confidence",
+      "score-legend", "score-legend-text",
       "chart-section",
       "chart-container",
       "content-grid",
@@ -273,6 +275,136 @@
     }
 
     els["summary-section"].hidden = false;
+  }
+
+  function tallyOf(t) {
+    const total = t && Number.isFinite(Number(t.total)) ? Math.max(0, Number(t.total)) : 0;
+    const hits = total && Number.isFinite(Number(t.hits)) ? Math.max(0, Math.min(total, Number(t.hits))) : 0;
+    return { hits, total, pct: total ? (hits / total) * 100 : null };
+  }
+
+  function scoreTile(label, value, sub, badge) {
+    const tile = document.createElement("div");
+    tile.className = "score-tile";
+    const l = document.createElement("div");
+    l.className = "card-label";
+    l.textContent = label;
+    const v = document.createElement("div");
+    v.className = "score-tile-value";
+    v.textContent = value;
+    tile.append(l, v);
+    if (sub) {
+      const s = document.createElement("div");
+      s.className = "card-caption";
+      s.textContent = sub;
+      tile.appendChild(s);
+    }
+    if (badge) {
+      const b = document.createElement("span");
+      b.className = "hit-badge " + badge.cls;
+      b.textContent = badge.text;
+      tile.appendChild(b);
+    }
+    return tile;
+  }
+
+  function scoreRow(label, tally, baselinePct) {
+    const t = tallyOf(tally);
+    const li = document.createElement("li");
+    li.className = "score-row";
+    li.title = t.total ? `${label}: ${t.total}일 중 ${t.hits}일 적중` : `${label}: 아직 채점된 날이 없습니다`;
+
+    const name = document.createElement("span");
+    name.className = "score-name";
+    name.textContent = label;
+
+    const track = document.createElement("span");
+    track.className = "score-track";
+    if (t.total) {
+      const fill = document.createElement("span");
+      fill.className = "score-fill";
+      fill.style.width = `${t.pct}%`;
+      track.appendChild(fill);
+    }
+    if (baselinePct !== null) {
+      const tick = document.createElement("span");
+      tick.className = "score-tick";
+      tick.style.left = `${baselinePct}%`;
+      track.appendChild(tick);
+    }
+
+    const value = document.createElement("span");
+    value.className = t.total ? "score-value" : "score-value is-empty";
+    value.textContent = t.total ? `${Math.round(t.pct)}% · ${t.hits}/${t.total}` : "집계 전";
+
+    li.append(name, track, value);
+    return li;
+  }
+
+  function renderScorecard(indexData) {
+    const sc = indexData && indexData.scorecard;
+    const section = els["scorecard-section"];
+    if (!sc || typeof sc !== "object") {
+      section.hidden = true;
+      return;
+    }
+    const briefing = tallyOf(sc.briefing);
+    const up = tallyOf(sc.always_up);
+    const baselinePct = up.total ? up.pct : null;
+
+    els["scorecard-since"].textContent = briefing.total
+      ? `${sc.since || "-"}부터 채점된 ${briefing.total}거래일 누적` +
+        (briefing.total < 20 ? " · 표본이 적어 참고용 (20거래일 이상부터 비교 의미)" : "")
+      : "아직 채점된 예측이 없습니다";
+
+    const tiles = els["score-tiles"];
+    tiles.replaceChildren();
+    let badge = null;
+    if (briefing.total && up.total) {
+      const diff = Math.round(briefing.pct - up.pct);
+      badge = diff > 0
+        ? { cls: "hit-true", text: `기준선보다 +${diff}%p` }
+        : diff < 0
+          ? { cls: "hit-false", text: `기준선보다 ${diff}%p` }
+          : { cls: "hit-pending", text: "기준선과 같음" };
+    }
+    tiles.appendChild(scoreTile("브리핑 적중률",
+      briefing.total ? `${Math.round(briefing.pct)}%` : "-",
+      briefing.total ? `${briefing.total}일 중 ${briefing.hits}일` : "집계 전", badge));
+    tiles.appendChild(scoreTile("기준선: 매일 '상승' 찍기",
+      up.total ? `${Math.round(up.pct)}%` : "-",
+      up.total ? `${up.total}일 중 ${up.hits}일 상승` : "집계 전"));
+    const brier = sc.brier && Number.isFinite(Number(sc.brier.avg)) ? Number(sc.brier.avg) : null;
+    const uniform = sc.brier && Number.isFinite(Number(sc.brier.uniform)) ? Number(sc.brier.uniform) : 0.667;
+    tiles.appendChild(scoreTile("확률 점수 (Brier)",
+      brier === null ? "-" : brier.toFixed(3),
+      `낮을수록 좋음 · 33/33/33 찍기 ${uniform.toFixed(3)}`,
+      brier === null ? null : brier < uniform
+        ? { cls: "hit-true", text: "찍기보다 나음" }
+        : { cls: "hit-false", text: "찍기보다 못함" }));
+
+    const engines = new Map((Array.isArray(sc.engines) ? sc.engines : []).map((e) => [e && e.key, e]));
+    const sources = [
+      ["최종 브리핑", sc.briefing],
+      ["AI 3개 평균", engines.get("consensus")],
+      ["Claude", engines.get("claude")],
+      ["Codex", engines.get("codex")],
+      ["Antigravity", engines.get("antigravity")],
+      ["통계 모델 단독", sc.model],
+      ["전날 밤 전망", sc.outlook],
+    ];
+    els["score-sources"].replaceChildren(...sources.map(([label, t]) => scoreRow(label, t, baselinePct)));
+
+    const confs = Array.isArray(sc.by_confidence) ? sc.by_confidence : [];
+    els["score-confidence"].replaceChildren(
+      ...confs.map((c) => scoreRow(`확신도 ${c && c.label ? c.label : "-"}`, c, baselinePct))
+    );
+
+    els["score-legend"].hidden = baselinePct === null;
+    els["score-legend-text"].textContent = baselinePct === null
+      ? ""
+      : `세로선 = 기준선(매일 '상승'으로 찍었을 때 ${Math.round(baselinePct)}%). 막대가 선을 넘어야 찍기보다 낫다는 뜻입니다.`;
+    section.hidden = false;
   }
 
   function svgEl(tag, attrs) {
@@ -1795,6 +1927,7 @@
         : "업데이트 정보 없음";
 
       renderSummary(indexData);
+      renderScorecard(indexData);
 
       if (days.length === 0) {
         els["chart-section"].hidden = true;
@@ -1818,6 +1951,7 @@
     } catch (err) {
       els["updated-at"].textContent = "불러오기 실패";
       els["summary-section"].hidden = true;
+      els["scorecard-section"].hidden = true;
       els["chart-section"].hidden = true;
       els["content-grid"].hidden = true;
       showStatusBanner(

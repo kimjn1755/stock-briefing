@@ -1,11 +1,88 @@
 {
-  "updated_at": "2026-12-04T07:20:10.615341+00:00",
+  "updated_at": "2026-12-06T22:16:36.174893+00:00",
   "accuracy": {
     "hits": 1,
     "total": 3,
     "last_n": 20
   },
+  "scorecard": {
+    "since": "2026-12-02",
+    "briefing": {
+      "hits": 1,
+      "total": 3
+    },
+    "always_up": {
+      "hits": 2,
+      "total": 3
+    },
+    "brier": {
+      "avg": 0.645,
+      "n": 3,
+      "uniform": 0.6667
+    },
+    "by_confidence": [
+      {
+        "label": "높음",
+        "hits": 0,
+        "total": 0
+      },
+      {
+        "label": "보통",
+        "hits": 1,
+        "total": 2
+      },
+      {
+        "label": "낮음",
+        "hits": 0,
+        "total": 1
+      }
+    ],
+    "engines": [
+      {
+        "key": "claude",
+        "hits": 0,
+        "total": 1
+      },
+      {
+        "key": "codex",
+        "hits": 0,
+        "total": 1
+      },
+      {
+        "key": "antigravity",
+        "hits": 0,
+        "total": 1
+      },
+      {
+        "key": "consensus",
+        "hits": 0,
+        "total": 1
+      }
+    ],
+    "model": {
+      "hits": 0,
+      "total": 0
+    },
+    "outlook": {
+      "hits": 1,
+      "total": 3
+    }
+  },
   "days": [
+    {
+      "date": "2026-12-07",
+      "direction": "하락",
+      "confidence": "보통",
+      "actual": null,
+      "hit": null,
+      "kospi_close": null,
+      "kospi_change_pct": null,
+      "kosdaq_change_pct": null,
+      "cards": {
+        "morning": "cards/2026-12-07-morning.png",
+        "evening": null
+      }
+    },
     {
       "date": "2026-12-04",
       "direction": "상승",
