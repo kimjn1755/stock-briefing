@@ -16,6 +16,10 @@
     activeSnapshotSession: "evening",
     detailCache: new Map(),
     detailRequestId: 0,
+    activeSlideKey: "overview",
+    visibleSlides: [],
+    resetSlideOnNextDetail: false,
+    deckScrollRaf: 0,
   };
 
   const els = {};
@@ -83,6 +87,15 @@
       "image-modal",
       "modal-close",
       "modal-img",
+      "deck-category-nav",
+      "deck-category-tabs",
+      "card-deck-track",
+      "deck-prev-btn",
+      "deck-next-btn",
+      "deck-prev-mobile",
+      "deck-next-mobile",
+      "deck-dots",
+      "deck-counter",
     ];
     for (const id of ids) {
       els[id] = document.getElementById(id);
@@ -697,7 +710,10 @@
       xLabel.textContent = shortDate;
       group.appendChild(xLabel);
 
-      const activate = () => selectDate(day.date, true);
+      const activate = () => {
+        state.resetSlideOnNextDetail = true;
+        selectDate(day.date, true);
+      };
       group.addEventListener("click", activate);
       group.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -806,9 +822,15 @@
 
   function updateActiveSelections() {
     const buttons = els["days-list"].querySelectorAll(".day-btn");
+    let activeBtn = null;
     buttons.forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.date === state.selectedDate);
+      const isActive = btn.dataset.date === state.selectedDate;
+      btn.classList.toggle("is-active", isActive);
+      if (isActive) activeBtn = btn;
     });
+    if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+      activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
     if (state.index && Array.isArray(state.index.days)) {
       renderChart(state.index.days);
     }
@@ -819,6 +841,9 @@
     els["detail-loading"].hidden = mode !== "loading";
     els["detail-error"].hidden = mode !== "error";
     els["detail-body"].hidden = mode !== "ready";
+    if (els["deck-category-nav"]) {
+      els["deck-category-nav"].hidden = mode !== "ready" || state.visibleSlides.length <= 1;
+    }
     if (mode === "error") {
       els["detail-error"].textContent = errorMsg || "상세 데이터를 불러오지 못했습니다.";
     }
@@ -875,6 +900,7 @@
         btn.remove();
         if (grid.children.length === 0) {
           wrap.hidden = true;
+          syncCardDeck();
         }
       });
 
@@ -1665,6 +1691,7 @@
           state.activeBriefingSession = item.key;
           renderBriefingTabs(record);
           renderHorizons(record);
+          syncCardDeck();
         });
         tabsEl.appendChild(tabBtn);
       }
@@ -1731,6 +1758,165 @@
     renderSnapshots(snaps);
 
     showDetailState("ready");
+    const preferred = state.resetSlideOnNextDetail ? "overview" : undefined;
+    state.resetSlideOnNextDetail = false;
+    syncCardDeck(preferred);
+  }
+
+  function isSlideVisible(key) {
+    switch (key) {
+      case "overview":
+        return true;
+      case "scenarios":
+        return Boolean(els["detail-scenarios-wrap"] && !els["detail-scenarios-wrap"].hidden);
+      case "horizons":
+        return Boolean(els["detail-horizons-wrap"] && !els["detail-horizons-wrap"].hidden);
+      case "factors":
+        return Boolean(els["detail-factors-wrap"] && !els["detail-factors-wrap"].hidden);
+      case "issues":
+        return Boolean(els["detail-issues-wrap"] && !els["detail-issues-wrap"].hidden);
+      case "hot-stocks":
+        return Boolean(els["detail-hot-stocks-wrap"] && !els["detail-hot-stocks-wrap"].hidden);
+      case "outlook":
+        return Boolean(els["detail-outlook-wrap"] && !els["detail-outlook-wrap"].hidden);
+      case "briefing":
+        return Boolean(els["briefing-panel"] && !els["briefing-panel"].hidden);
+      case "snapshots":
+        return Boolean(els["detail-snapshots-wrap"] && !els["detail-snapshots-wrap"].hidden);
+      case "cards":
+        return Boolean(els["detail-cards-wrap"] && !els["detail-cards-wrap"].hidden);
+      case "chart":
+        return Boolean(els["chart-section"] && !els["chart-section"].hidden);
+      case "scorecard":
+        return Boolean(
+          (els["summary-section"] && !els["summary-section"].hidden) ||
+          (els["scorecard-section"] && !els["scorecard-section"].hidden)
+        );
+      default:
+        return false;
+    }
+  }
+
+  function getActiveSlideIndex() {
+    const slides = state.visibleSlides;
+    if (!slides.length) return 0;
+    const idx = slides.findIndex((s) => s.dataset.slideKey === state.activeSlideKey);
+    return idx >= 0 ? idx : 0;
+  }
+
+  function updateDeckChrome(index, scrollTab) {
+    const slides = state.visibleSlides;
+    if (!slides.length) return;
+    const clamped = Math.max(0, Math.min(slides.length - 1, index));
+    const currentSlide = slides[clamped];
+    state.activeSlideKey = currentSlide.dataset.slideKey || "overview";
+
+    const tabsEl = els["deck-category-tabs"];
+    if (tabsEl) {
+      let activeTab = null;
+      tabsEl.querySelectorAll(".deck-cat-tab").forEach((tab, idx) => {
+        const isActive = idx === clamped;
+        tab.classList.toggle("is-active", isActive);
+        tab.setAttribute("aria-selected", String(isActive));
+        if (isActive) activeTab = tab;
+      });
+      if (scrollTab && activeTab && typeof activeTab.scrollIntoView === "function") {
+        activeTab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    }
+
+    const dotsEl = els["deck-dots"];
+    if (dotsEl) {
+      dotsEl.querySelectorAll(".deck-dot").forEach((dot, idx) => {
+        const isActive = idx === clamped;
+        dot.classList.toggle("is-active", isActive);
+        dot.setAttribute("aria-selected", String(isActive));
+      });
+    }
+
+    if (els["deck-counter"]) {
+      els["deck-counter"].textContent = `${clamped + 1} / ${slides.length}`;
+    }
+
+    const atStart = clamped <= 0;
+    const atEnd = clamped >= slides.length - 1;
+    if (els["deck-prev-btn"]) els["deck-prev-btn"].disabled = atStart;
+    if (els["deck-next-btn"]) els["deck-next-btn"].disabled = atEnd;
+    if (els["deck-prev-mobile"]) els["deck-prev-mobile"].disabled = atStart;
+    if (els["deck-next-mobile"]) els["deck-next-mobile"].disabled = atEnd;
+  }
+
+  function goToSlide(index, smooth) {
+    const track = els["card-deck-track"];
+    const slides = state.visibleSlides;
+    if (!track || !slides.length) return;
+    const clamped = Math.max(0, Math.min(slides.length - 1, index));
+    const target = slides[clamped];
+    if (target) {
+      track.scrollTo({
+        left: target.offsetLeft,
+        behavior: smooth ? "smooth" : "auto",
+      });
+    }
+    updateDeckChrome(clamped, true);
+  }
+
+  function syncCardDeck(preferredKey) {
+    const track = els["card-deck-track"];
+    if (!track) return;
+
+    const allSlides = Array.from(track.querySelectorAll(".card-slide"));
+    const visible = [];
+    for (const slide of allSlides) {
+      const show = isSlideVisible(slide.dataset.slideKey);
+      slide.hidden = !show;
+      if (show) visible.push(slide);
+    }
+    state.visibleSlides = visible;
+
+    const total = visible.length;
+    visible.forEach((slide, idx) => {
+      const badge = slide.querySelector("[data-slide-counter]");
+      if (badge) badge.textContent = `${idx + 1} / ${total}`;
+    });
+
+    const tabsEl = els["deck-category-tabs"];
+    if (tabsEl) {
+      tabsEl.replaceChildren();
+      visible.forEach((slide, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.role = "tab";
+        btn.className = "deck-cat-tab";
+        btn.dataset.slideKey = slide.dataset.slideKey || "";
+        const icon = slide.dataset.slideIcon ? slide.dataset.slideIcon + " " : "";
+        btn.textContent = `${icon}${slide.dataset.slideLabel || ""}`;
+        btn.addEventListener("click", () => goToSlide(idx, true));
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    const dotsEl = els["deck-dots"];
+    if (dotsEl) {
+      dotsEl.replaceChildren();
+      visible.forEach((slide, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.role = "tab";
+        dot.className = "deck-dot";
+        dot.setAttribute("aria-label", `${idx + 1}번 카드: ${slide.dataset.slideLabel || ""}`);
+        dot.addEventListener("click", () => goToSlide(idx, true));
+        dotsEl.appendChild(dot);
+      });
+    }
+
+    if (els["deck-category-nav"]) {
+      els["deck-category-nav"].hidden = els["detail-body"].hidden || total <= 1;
+    }
+
+    const wantKey = preferredKey || state.activeSlideKey;
+    const targetIdx = visible.findIndex((s) => s.dataset.slideKey === wantKey);
+    goToSlide(targetIdx >= 0 ? targetIdx : 0, false);
   }
 
   const DIRS = ["상승", "횡보", "하락"];
@@ -1990,8 +2176,63 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !els["image-modal"].hidden) {
         closeImageModal();
+        return;
+      }
+      if (!els["image-modal"].hidden || els["detail-body"].hidden) return;
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "ArrowLeft") {
+        goToSlide(getActiveSlideIndex() - 1, true);
+      } else if (e.key === "ArrowRight") {
+        goToSlide(getActiveSlideIndex() + 1, true);
       }
     });
+
+    const goPrev = () => goToSlide(getActiveSlideIndex() - 1, true);
+    const goNext = () => goToSlide(getActiveSlideIndex() + 1, true);
+    if (els["deck-prev-btn"]) els["deck-prev-btn"].addEventListener("click", goPrev);
+    if (els["deck-next-btn"]) els["deck-next-btn"].addEventListener("click", goNext);
+    if (els["deck-prev-mobile"]) els["deck-prev-mobile"].addEventListener("click", goPrev);
+    if (els["deck-next-mobile"]) els["deck-next-mobile"].addEventListener("click", goNext);
+
+    const track = els["card-deck-track"];
+    if (track) {
+      track.addEventListener("scroll", () => {
+        if (state.deckScrollRaf) return;
+        state.deckScrollRaf = window.requestAnimationFrame(() => {
+          state.deckScrollRaf = 0;
+          const width = track.clientWidth;
+          if (!width || !state.visibleSlides.length) return;
+          const idx = Math.round(track.scrollLeft / width);
+          if (idx !== getActiveSlideIndex()) {
+            updateDeckChrome(idx, true);
+          }
+        });
+      }, { passive: true });
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchStartIdx = 0;
+      track.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchStartIdx = getActiveSlideIndex();
+      }, { passive: true });
+
+      track.addEventListener("touchend", (e) => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          const width = track.clientWidth;
+          const currentIdx = width ? Math.round(track.scrollLeft / width) : touchStartIdx;
+          if (currentIdx === touchStartIdx) {
+            goToSlide(touchStartIdx + (dx < 0 ? 1 : -1), true);
+          }
+        }
+      }, { passive: true });
+    }
   }
 
   document.addEventListener("DOMContentLoaded", () => {

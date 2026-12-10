@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-09T22:17:22.541726+00:00",
+  "updated_at": "2026-12-10T07:19:57.476179+00:00",
   "accuracy": {
-    "hits": 2,
-    "total": 6,
+    "hits": 3,
+    "total": 7,
     "last_n": 20
   },
   "scorecard": {
     "since": "2026-12-02",
     "briefing": {
-      "hits": 2,
-      "total": 6
+      "hits": 3,
+      "total": 7
     },
     "always_up": {
-      "hits": 3,
-      "total": 6
+      "hits": 4,
+      "total": 7
     },
     "brier": {
-      "avg": 0.6699,
-      "n": 6,
+      "avg": 0.6155,
+      "n": 7,
       "uniform": 0.6667
     },
     "by_confidence": [
@@ -28,8 +28,8 @@
       },
       {
         "label": "보통",
-        "hits": 2,
-        "total": 5
+        "hits": 3,
+        "total": 6
       },
       {
         "label": "낮음",
@@ -40,8 +40,8 @@
     "engines": [
       {
         "key": "claude",
-        "hits": 1,
-        "total": 2
+        "hits": 2,
+        "total": 3
       },
       {
         "key": "codex",
@@ -50,22 +50,22 @@
       },
       {
         "key": "antigravity",
-        "hits": 1,
-        "total": 4
+        "hits": 2,
+        "total": 5
       },
       {
         "key": "consensus",
-        "hits": 1,
-        "total": 4
+        "hits": 2,
+        "total": 5
       }
     ],
     "model": {
-      "hits": 1,
-      "total": 3
+      "hits": 2,
+      "total": 4
     },
     "outlook": {
       "hits": 2,
-      "total": 6
+      "total": 7
     }
   },
   "days": [
@@ -73,14 +73,14 @@
       "date": "2026-12-10",
       "direction": "상승",
       "confidence": "보통",
-      "actual": null,
-      "hit": null,
-      "kospi_close": null,
-      "kospi_change_pct": null,
-      "kosdaq_change_pct": null,
+      "actual": "상승",
+      "hit": true,
+      "kospi_close": 5351.08984375,
+      "kospi_change_pct": 1.7147314317557312,
+      "kosdaq_change_pct": 1.262716745429586,
       "cards": {
         "morning": "cards/2026-12-10-morning.png",
-        "evening": null
+        "evening": "cards/2026-12-10-evening.png"
       }
     },
     {
