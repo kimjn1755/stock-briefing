@@ -1991,6 +1991,13 @@
       if (!h || typeof h !== "object") return;
       const card = document.createElement("article"); card.className = "horizon-card";
       const period = document.createElement("div"); period.className = "horizon-period"; period.textContent = `${h.term || "기간"} · ${h.period || ""}`; card.appendChild(period);
+      const directionBand = Number(h.baseline && h.baseline.direction_band_pct);
+      const dailyVol = Number(h.baseline && h.baseline.volatility_20d_pct);
+      const basis = document.createElement("div"); basis.className = "horizon-basis";
+      const bandText = Number.isFinite(directionBand) ? directionBand.toFixed(1) : (({단기: 1, 중기: 2.5, 장기: 5}[h.term] || 0).toFixed(1));
+      const volText = Number.isFinite(dailyVol) ? `${dailyVol.toFixed(2)}%` : "자료 없음";
+      basis.textContent = `직전 종가 기준 · 횡보 ±${bandText}% · 20일 변동성 ${volText}, 범위 2σ`;
+      card.appendChild(basis);
       const heading = document.createElement("div"); heading.className = "horizon-heading";
       const direction = document.createElement("strong"); direction.className = `horizon-direction ${getDirectionClass(h.direction)}`; direction.textContent = h.direction || "미정"; heading.appendChild(direction);
       if (h.confidence) { const confidence = document.createElement("span"); confidence.className = "conf-badge horizon-confidence"; confidence.textContent = h.confidence; heading.appendChild(confidence); }

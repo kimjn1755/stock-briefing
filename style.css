@@ -1334,6 +1334,7 @@ textarea {
 .horizon-confidence { padding: 3px 7px; font-size: .68rem; }
 .horizon-change { margin-top: 9px; font-size: clamp(1.3rem, 4.5vw, 1.8rem); font-weight: 850; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
 .horizon-target, .horizon-bounds { color: var(--text-muted); font-size: .73rem; font-variant-numeric: tabular-nums; }
+.horizon-basis { color: var(--text-muted); font-size: .68rem; margin-top: 3px; }
 .horizon-range { position: relative; height: 10px; margin: 17px 3px 8px; border-radius: 99px; background: var(--border); }
 .horizon-zero { position: absolute; z-index: 2; top: -4px; height: 18px; border-left: 1px dashed var(--text-muted); }
 .horizon-band { position: absolute; top: 2px; height: 6px; border-radius: 99px; background: var(--horizon-color); opacity: .6; }

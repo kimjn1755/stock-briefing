@@ -1,0 +1,447 @@
+{
+  "date": "2026-12-11",
+  "forecast": {
+    "direction": "하락",
+    "confidence": "높음",
+    "kosdaq_direction": "하락",
+    "key_reasons": [
+      "美 반도체지수 -4.69%·EWY -5.26% 동반 급락",
+      "엔스케일 공사 중단발 AI 자금난에 엔비디아 5%대 급락",
+      "외인 5거래일 연속 순매도·원화 약세·주말 앞 경계"
+    ],
+    "card_points": [
+      "▼ 美 반도체지수 -4.69% 급락",
+      "▼ EWY -5.26% 갭하락 신호",
+      "▼ 외인 5일 연속 순매도"
+    ],
+    "factors": [
+      {
+        "label": "美 반도체·AI주 급락",
+        "impact": -3
+      },
+      {
+        "label": "EWY 갭하락·VIX 급등",
+        "impact": -3
+      },
+      {
+        "label": "외인 5일 연속 순매도",
+        "impact": -2
+      },
+      {
+        "label": "강달러·美 추가 인상 우려",
+        "impact": -2
+      },
+      {
+        "label": "주말 앞 현금화 매물",
+        "impact": -1
+      },
+      {
+        "label": "법인·기관 매수 유입",
+        "impact": 2
+      }
+    ],
+    "issues": {
+      "domestic": [
+        "▼ 외인 5거래일 연속 순매도",
+        "▲ 법인·기관 1.15조 순매수",
+        "▲ 한전KPS 체코 원전 수주",
+        "▼ 주말 앞 현금화 경계"
+      ],
+      "global": [
+        "▼ 엔스케일 공사 중단 쇼크",
+        "▼ 엔비디아 5%대 급락",
+        "▼ 美 CPI 3.73%·인상 우려",
+        "▲ 브로드컴 AI 매출 +245%"
+      ],
+      "special": [
+        "• 코스피200 정기변경 적용",
+        "• 엔키화이트햇 코스닥 상장"
+      ]
+    },
+    "scenarios": [
+      {
+        "direction": "상승",
+        "prob": 16,
+        "change_pct": 0.8,
+        "points": 42.8,
+        "target": 5393.9,
+        "condition": "법인·기관 매수로 갭 메움"
+      },
+      {
+        "direction": "횡보",
+        "prob": 9,
+        "change_pct": -0.1,
+        "points": -5.4,
+        "target": 5345.74,
+        "condition": "저가매수로 낙폭 대부분 만회"
+      },
+      {
+        "direction": "하락",
+        "prob": 75,
+        "change_pct": -2.5,
+        "points": -133.8,
+        "target": 5217.31,
+        "condition": "외인 매도·반도체 약세 지속"
+      }
+    ],
+    "horizons": [
+      {
+        "term": "단기",
+        "period": "5거래일",
+        "days": 5,
+        "direction": "하락",
+        "confidence": "낮음",
+        "change_pct": -2.2,
+        "low_pct": -7.2,
+        "high_pct": 3.5,
+        "base": 5351.09,
+        "target": 5233.37,
+        "low": 4965.81,
+        "high": 5538.38,
+        "drivers": [
+          "▼ 외인 매도·AI 자금난 여진",
+          "• 20일선 5,113 지지 시험"
+        ],
+        "base_date": "2026-12-10",
+        "baseline": {
+          "direction_band_pct": 1.0,
+          "volatility_20d_pct": 3.604,
+          "range_cap_pct": 8.0,
+          "anchoring": "previous_close"
+        }
+      },
+      {
+        "term": "중기",
+        "period": "1개월",
+        "days": 21,
+        "direction": "하락",
+        "confidence": "낮음",
+        "change_pct": -2.8,
+        "low_pct": -12.0,
+        "high_pct": 8.0,
+        "base": 5351.09,
+        "target": 5201.26,
+        "low": 4708.96,
+        "high": 5779.18,
+        "drivers": [
+          "▼ 연준 추가 인상·강달러",
+          "▲ 수출 호조 지속"
+        ],
+        "base_date": "2026-12-10",
+        "baseline": {
+          "direction_band_pct": 2.5,
+          "volatility_20d_pct": 3.604,
+          "range_cap_pct": 15.0,
+          "anchoring": "previous_close"
+        }
+      },
+      {
+        "term": "장기",
+        "period": "1분기",
+        "days": 63,
+        "direction": "횡보",
+        "confidence": "낮음",
+        "change_pct": -0.5,
+        "low_pct": -18.0,
+        "high_pct": 16.0,
+        "base": 5351.09,
+        "target": 5324.33,
+        "low": 4387.89,
+        "high": 6207.26,
+        "drivers": [
+          "▲ 고점 대비 -41% 가격 매력",
+          "▼ 긴축 장기화·AI 투자 둔화"
+        ],
+        "base_date": "2026-12-10",
+        "baseline": {
+          "direction_band_pct": 5.0,
+          "volatility_20d_pct": 3.604,
+          "range_cap_pct": 25.0,
+          "anchoring": "previous_close"
+        }
+      }
+    ]
+  },
+  "actual": null,
+  "hit": null,
+  "kospi_prev_close": 5351.09,
+  "kospi_close": null,
+  "kospi_change_pct": null,
+  "kosdaq_change_pct": null,
+  "morning_text": "[📌 오늘의 예상]\n1. ▼ 하락·확신도 높음: 美 반도체 -4.69%·EWY -5.26%\n2. • 모델 하락 88%→75%: 법인·기관 매수 반등 여지\n3. • 기준 12/10 5,351.09·20일 변동성 3.60%\n기간(횡보폭) | 전망 | 변동성 범위\n5일(±1%) | 하락 -2.2% | -7.2~+3.5%\n21일(±2.5%) | 하락 -2.8% | -12~+8%\n63일(±5%) | 횡보 -0.5% | -18~+16%\n\n[🌍 간밤 해외 시장]\n지표 | 등락 | 영향\nS&P500 | -2.91% | ▼ 위험회피 확산\n美 반도체지수 | -4.69% | ▼ 반도체주 부담\nEWY | -5.26% | ▼ 갭하락 신호\nVIX | +26.53% | ▼ 공포 확대\n\n[💵 환율·금리·원자재]\n지표 | 수치 | 영향\n원/달러 | 1,328.79원 | ▼ 원화약세 +0.88%\n美 10년물 | 4.93% | ▼ 고금리 부담\n\n[🇰🇷 국내 이슈]\n1. ▼ 외인 5일 연속 순매도, 전일 4,568억\n2. ▲ 기타법인 9,439억·기관 2,079억 순매수\n3. ▲ 한전KPS 체코 원전 2,400억 수주\n4. ▼ 주말 앞 현금화 매물 경계\n\n[🌐 해외 이슈]\n1. ▼ 엔스케일 공사 중단, AI 자금난 우려\n2. ▼ 엔비디아 5%대 급락, 연중 저점 근접\n3. ▼ 美 CPI 3.73%, 1월 추가 인상 우려\n4. ▲ 브로드컴 AI 매출 +245% 호실적\n\n[🚨 특별 이슈]\n1. • 코스피200 정기변경 오늘 적용\n2. • 엔키화이트햇 코스닥 상장, 공모가 16,500원\n\n[🗓️ 오늘의 일정]\n시간 | 일정 | 영향\n09:00 | 12월 1~10일 수출 | • 반도체 수출 확인\n심야 | 美 굴즈비 총재 발언 | • 추가 인상 신호\n\n[✅ 장중 체크포인트]\n1. ▲ 법인·기관 1조대 매수 재개면 상승 쪽\n2. ▼ 20일선 5,113 이탈이면 하락 쪽\n3. ▼ 원/달러 1,330원 돌파면 하락 쪽\n\n※ 투자 판단의 참고용이며 투자 권유가 아닙니다.",
+  "evening_text": null,
+  "morning_at": "2026-12-11T07:19:27+09:00",
+  "evening_at": null,
+  "snapshots": {
+    "morning": {
+      "taken_at": "2026-12-11T07:00:38+09:00",
+      "indicators": [
+        {
+          "group": "국내 증시",
+          "name": "코스피",
+          "value": 5351.09,
+          "change_pct": 1.7147321360684913,
+          "unit": "pt",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "국내 증시",
+          "name": "코스닥",
+          "value": 733.78,
+          "change_pct": 1.2627133847618754,
+          "unit": "pt",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "해외 증시",
+          "name": "S&P 500",
+          "value": 7046.56982421875,
+          "change_pct": -2.9139978688861072,
+          "unit": "pt",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "해외 증시",
+          "name": "나스닥",
+          "value": 23334.33984375,
+          "change_pct": -3.029669936595665,
+          "unit": "pt",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "해외 증시",
+          "name": "다우존스",
+          "value": 49148.58984375,
+          "change_pct": -3.127183712236118,
+          "unit": "pt",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "해외 증시",
+          "name": "닛케이",
+          "value": 59354.98828125,
+          "change_pct": -1.0953413478324374,
+          "unit": "pt",
+          "as_of": "2026-12-09"
+        },
+        {
+          "group": "해외 증시",
+          "name": "상해종합",
+          "value": 3635.071044921875,
+          "change_pct": -0.1242975061144244,
+          "unit": "pt",
+          "as_of": "2026-12-09"
+        },
+        {
+          "group": "해외 증시",
+          "name": "항셍",
+          "value": 22443.2890625,
+          "change_pct": -0.4854844404484169,
+          "unit": "pt",
+          "as_of": "2026-12-09"
+        },
+        {
+          "group": "변동성",
+          "name": "VIX",
+          "value": 26.229999542236328,
+          "change_pct": 26.53159730560547,
+          "unit": "pt",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "환율",
+          "name": "원/달러",
+          "value": 1328.7900390625,
+          "change_pct": 0.8753039803376779,
+          "unit": "원",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "환율",
+          "name": "달러인덱스",
+          "value": 105.68800354003906,
+          "change_pct": 0.9918795977307928,
+          "unit": "",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "환율",
+          "name": "엔/달러",
+          "value": 161.59300231933594,
+          "change_pct": 0.5344288225506635,
+          "unit": "",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "금리",
+          "name": "미 10년물",
+          "value": 4.928999900817871,
+          "change_pct": -0.1620396461572593,
+          "unit": "%",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "금리",
+          "name": "미 13주",
+          "value": 4.240000247955322,
+          "change_pct": -0.07069956494650163,
+          "unit": "%",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "원자재",
+          "name": "WTI",
+          "value": 81.38999938964844,
+          "change_pct": -0.7560086945883955,
+          "unit": "$",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "원자재",
+          "name": "금",
+          "value": 3703.800048828125,
+          "change_pct": -2.577726307047835,
+          "unit": "$",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "원자재",
+          "name": "구리",
+          "value": 5.506499767303467,
+          "change_pct": -1.290670061155853,
+          "unit": "$",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "암호화폐",
+          "name": "비트코인",
+          "value": 47335.3515625,
+          "change_pct": -6.118146483690596,
+          "unit": "$",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "거시지표",
+          "name": "미 CPI 전년비",
+          "value": 3.7325072370586687,
+          "change_pct": null,
+          "unit": "%",
+          "as_of": "2026-11-01"
+        },
+        {
+          "group": "거시지표",
+          "name": "미 실업률",
+          "value": 4.0,
+          "change_pct": null,
+          "unit": "%",
+          "as_of": "2026-11-01"
+        },
+        {
+          "group": "거시지표",
+          "name": "미 기준금리",
+          "value": 3.88,
+          "change_pct": null,
+          "unit": "%",
+          "as_of": "2026-11-01"
+        },
+        {
+          "group": "선행 지표",
+          "name": "S&P500 선물",
+          "value": 7041.25,
+          "change_pct": -3.0698282685755585,
+          "unit": "",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "선행 지표",
+          "name": "나스닥100 선물",
+          "value": 25930.75,
+          "change_pct": -3.546686256823233,
+          "unit": "",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "선행 지표",
+          "name": "MSCI 한국 ETF(EWY)",
+          "value": 142.92999267578125,
+          "change_pct": -5.256534470692677,
+          "unit": "",
+          "as_of": "2026-12-10"
+        },
+        {
+          "group": "선행 지표",
+          "name": "필라델피아 반도체",
+          "value": 8794.9453125,
+          "change_pct": -4.694275904362241,
+          "unit": "",
+          "as_of": "2026-12-10"
+        }
+      ]
+    },
+    "evening": null
+  },
+  "cards": {
+    "morning": "cards/2026-12-11-morning.png",
+    "evening": null
+  },
+  "review": null,
+  "outlook": null,
+  "hot_stocks": {
+    "morning": [
+      {
+        "name": "SK하이닉스",
+        "code": "000660",
+        "market": "KR",
+        "reason": "▼ 美 반도체 급락·AI 자금난",
+        "price": 1268000.0,
+        "change_pct": 3.17
+      },
+      {
+        "name": "삼성전자",
+        "code": "005930",
+        "market": "KR",
+        "reason": "▼ 외인 매도·SOX -4.69%",
+        "price": 186900.0,
+        "change_pct": 2.47
+      },
+      {
+        "name": "한전KPS",
+        "code": "051600",
+        "market": "KR",
+        "reason": "▲ 체코 원전 2,400억 수주",
+        "price": 36150.0,
+        "change_pct": 0.14
+      },
+      {
+        "name": "대덕전자",
+        "code": "353200",
+        "market": "KR",
+        "reason": "• 오늘 코스피200 신규 편입",
+        "price": 90000.0,
+        "change_pct": 2.97
+      },
+      {
+        "name": "엔비디아",
+        "code": "NVDA",
+        "market": "US",
+        "reason": "▼ 엔스케일 쇼크에 5%대 급락",
+        "price": 125.57,
+        "change_pct": -5.46
+      }
+    ],
+    "evening": null
+  },
+  "scoring": {
+    "brier": null,
+    "panel": null,
+    "model": {
+      "direction": "하락",
+      "probs": {
+        "상승": 10,
+        "하락": 88,
+        "횡보": 2
+      }
+    },
+    "outlook_hit": null
+  }
+}
