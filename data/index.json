@@ -1,30 +1,30 @@
 {
-  "updated_at": "2026-12-10T22:19:28.022105+00:00",
+  "updated_at": "2026-12-11T07:21:12.938993+00:00",
   "accuracy": {
-    "hits": 3,
-    "total": 7,
+    "hits": 4,
+    "total": 8,
     "last_n": 20
   },
   "scorecard": {
     "since": "2026-12-02",
     "briefing": {
-      "hits": 3,
-      "total": 7
+      "hits": 4,
+      "total": 8
     },
     "always_up": {
       "hits": 4,
-      "total": 7
+      "total": 8
     },
     "brier": {
-      "avg": 0.6155,
-      "n": 7,
+      "avg": 0.5506,
+      "n": 8,
       "uniform": 0.6667
     },
     "by_confidence": [
       {
         "label": "높음",
-        "hits": 0,
-        "total": 0
+        "hits": 1,
+        "total": 1
       },
       {
         "label": "보통",
@@ -40,32 +40,32 @@
     "engines": [
       {
         "key": "claude",
-        "hits": 2,
-        "total": 3
+        "hits": 3,
+        "total": 4
       },
       {
         "key": "codex",
-        "hits": 1,
-        "total": 3
+        "hits": 2,
+        "total": 4
       },
       {
         "key": "antigravity",
-        "hits": 2,
-        "total": 5
+        "hits": 3,
+        "total": 6
       },
       {
         "key": "consensus",
-        "hits": 2,
-        "total": 5
+        "hits": 3,
+        "total": 6
       }
     ],
     "model": {
-      "hits": 2,
-      "total": 4
+      "hits": 3,
+      "total": 5
     },
     "outlook": {
-      "hits": 2,
-      "total": 7
+      "hits": 3,
+      "total": 8
     }
   },
   "days": [
@@ -73,14 +73,14 @@
       "date": "2026-12-11",
       "direction": "하락",
       "confidence": "높음",
-      "actual": null,
-      "hit": null,
-      "kospi_close": null,
-      "kospi_change_pct": null,
-      "kosdaq_change_pct": null,
+      "actual": "하락",
+      "hit": true,
+      "kospi_close": 5064.31982421875,
+      "kospi_change_pct": -5.359095584354531,
+      "kosdaq_change_pct": -3.5296714791870945,
       "cards": {
         "morning": "cards/2026-12-11-morning.png",
-        "evening": null
+        "evening": "cards/2026-12-11-evening.png"
       }
     },
     {
