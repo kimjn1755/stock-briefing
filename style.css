@@ -1416,11 +1416,15 @@ textarea {
 .scenario-row, .indicator-bar-row, .factor-row { min-width: 0; }
 .scenario-move { overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 639px) {
+  .briefing-table-wrap { overflow-x: hidden; }
   .briefing-table th, .briefing-table td { padding: 6px 8px; font-size: 14px; }
-  .briefing-table .cell-num { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+  .briefing-table th, .briefing-table td { min-width: 0; white-space: normal; overflow-wrap: anywhere; word-break: normal; }
+  .briefing-table .cell-num { white-space: normal; text-align: right; font-variant-numeric: tabular-nums; }
   .briefing-table { width: 100%; min-width: 0; table-layout: fixed; }
-  .briefing-table th:first-child, .briefing-table td:first-child { width: 24%; }
+  .briefing-table th:first-child, .briefing-table td:first-child { width: 38%; white-space: normal; }
   .briefing-table th:last-child, .briefing-table td:last-child { width: auto; white-space: normal; overflow-wrap: anywhere; word-break: keep-all; }
+  .briefing-table.review-table th:first-child, .briefing-table.review-table td:first-child { width: 46%; }
+  .briefing-table.review-table th:last-child, .briefing-table.review-table td:last-child { width: 54%; word-break: normal; }
   .scenario-best { font-size: 1.2rem; }
   .outlook-card { padding: 16px; }
   .outlook-subblock { padding: 14px; }

@@ -768,51 +768,7 @@
       topRow.appendChild(dateSpan);
       topRow.appendChild(hitSpan);
 
-      const bottomRow = document.createElement("div");
-      bottomRow.className = "day-row-bottom";
-
-      const flow = document.createElement("div");
-      flow.className = "day-flow";
-      const fBadge = document.createElement("span");
-      applyDirectionBadge(fBadge, day.direction, "미정");
-      const arrow = document.createElement("span");
-      arrow.className = "arrow-sep";
-      arrow.textContent = "→";
-      const aBadge = document.createElement("span");
-      applyDirectionBadge(aBadge, day.actual, "대기");
-      flow.appendChild(fBadge);
-      flow.appendChild(arrow);
-      flow.appendChild(aBadge);
-
-      const indices = document.createElement("div");
-      indices.className = "day-indices";
-
-      const kospiSpan = document.createElement("span");
-      kospiSpan.className = getSignClass(day.kospi_change_pct);
-      kospiSpan.textContent = `코스피 ${formatPct(day.kospi_change_pct)}`;
-
-      const kosdaqSpan = document.createElement("span");
-      kosdaqSpan.className = getSignClass(day.kosdaq_change_pct);
-      kosdaqSpan.textContent = `코스닥 ${formatPct(day.kosdaq_change_pct)}`;
-
-      indices.appendChild(kospiSpan);
-      indices.appendChild(kosdaqSpan);
-
-      const mix = normalizeScenarios(day.scenarios);
-      if (mix) {
-        const mini = document.createElement("div"); mini.className = "day-prob-stack"; mini.setAttribute("aria-label", "상승 횡보 하락 확률");
-        mix.forEach((s) => { const seg = document.createElement("span"); seg.className = `prob-${directionKey(s.direction)}`; seg.style.width = `${s.prob}%`; mini.appendChild(seg); });
-        btn.dataset.hasScenarios = "true";
-        btn.appendChild(mini);
-      }
-
-      bottomRow.appendChild(flow);
-      bottomRow.appendChild(indices);
-
       btn.appendChild(topRow);
-      btn.appendChild(bottomRow);
-      const mini = btn.querySelector(".day-prob-stack");
-      if (mini) btn.appendChild(mini);
       btn.addEventListener("click", () => selectDate(day.date, true));
 
       li.appendChild(btn);
@@ -1510,6 +1466,9 @@
 
       const table = document.createElement("table");
       table.className = "briefing-table";
+      if (block.headers.length === 2 && block.headers[0].trim() === "아침 근거" && block.headers[1].trim() === "결과") {
+        table.classList.add("review-table");
+      }
 
       const colIsNum = block.headers.map((_, colIdx) => {
         if (block.rows.length === 0) return false;
