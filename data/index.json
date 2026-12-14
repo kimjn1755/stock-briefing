@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-13T22:20:38.262043+00:00",
+  "updated_at": "2026-12-14T07:19:34.328940+00:00",
   "accuracy": {
-    "hits": 4,
-    "total": 8,
+    "hits": 5,
+    "total": 9,
     "last_n": 20
   },
   "scorecard": {
     "since": "2026-12-02",
     "briefing": {
-      "hits": 4,
-      "total": 8
+      "hits": 5,
+      "total": 9
     },
     "always_up": {
-      "hits": 4,
-      "total": 8
+      "hits": 5,
+      "total": 9
     },
     "brier": {
-      "avg": 0.5506,
-      "n": 8,
+      "avg": 0.5073,
+      "n": 9,
       "uniform": 0.6667
     },
     "by_confidence": [
@@ -28,8 +28,8 @@
       },
       {
         "label": "보통",
-        "hits": 3,
-        "total": 6
+        "hits": 4,
+        "total": 7
       },
       {
         "label": "낮음",
@@ -40,32 +40,32 @@
     "engines": [
       {
         "key": "claude",
-        "hits": 3,
-        "total": 4
+        "hits": 4,
+        "total": 5
       },
       {
         "key": "codex",
-        "hits": 2,
-        "total": 4
+        "hits": 3,
+        "total": 5
       },
       {
         "key": "antigravity",
-        "hits": 3,
-        "total": 6
+        "hits": 4,
+        "total": 7
       },
       {
         "key": "consensus",
-        "hits": 3,
-        "total": 6
+        "hits": 4,
+        "total": 7
       }
     ],
     "model": {
-      "hits": 3,
-      "total": 5
+      "hits": 4,
+      "total": 6
     },
     "outlook": {
       "hits": 3,
-      "total": 8
+      "total": 9
     }
   },
   "days": [
@@ -73,14 +73,14 @@
       "date": "2026-12-14",
       "direction": "상승",
       "confidence": "보통",
-      "actual": null,
-      "hit": null,
-      "kospi_close": null,
-      "kospi_change_pct": null,
-      "kosdaq_change_pct": null,
+      "actual": "상승",
+      "hit": true,
+      "kospi_close": 5131.240234375,
+      "kospi_change_pct": 1.3214096360230074,
+      "kosdaq_change_pct": 3.7139031821778863,
       "cards": {
         "morning": "cards/2026-12-14-morning.png",
-        "evening": null
+        "evening": "cards/2026-12-14-evening.png"
       }
     },
     {
