@@ -636,14 +636,6 @@
         "reason": "▲ 코스피200 편입·반도체 훈풍",
         "price": 87400.0,
         "change_pct": 2.1
-      },
-      {
-        "name": "마이크론",
-        "code": "MU",
-        "market": "US",
-        "reason": "▲ 자사주 매입 제한 해제",
-        "price": 739.08,
-        "change_pct": 11.13
       }
     ],
     "evening": [
@@ -678,14 +670,6 @@
         "reason": "▲ 삼성 AI 안경 공동개발 부각",
         "price": 7840.0,
         "change_pct": 1.95
-      },
-      {
-        "name": "브로드컴",
-        "code": "AVGO",
-        "market": "US",
-        "reason": "▲ AI 매출 전망 상향·호실적",
-        "price": 316.37,
-        "change_pct": 1.39
       }
     ]
   },

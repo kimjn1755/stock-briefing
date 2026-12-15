@@ -642,14 +642,6 @@
         "reason": "▲ 유가 급락·美 항공주 급등",
         "price": 31300.0,
         "change_pct": -1.57
-      },
-      {
-        "name": "오라클",
-        "code": "ORCL",
-        "market": "US",
-        "reason": "• 실적 발표, AI 투자 시험대",
-        "price": 97.18,
-        "change_pct": 0.43
       }
     ],
     "evening": [

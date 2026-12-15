@@ -618,14 +618,6 @@
         "reason": "▼ SOX -2.59% 차익실현 부담",
         "price": 1291000.0,
         "change_pct": 2.46
-      },
-      {
-        "name": "엔비디아",
-        "code": "NVDA",
-        "market": "US",
-        "reason": "• 청문회 경계감",
-        "price": 151.72,
-        "change_pct": -3.0
       }
     ],
     "evening": [

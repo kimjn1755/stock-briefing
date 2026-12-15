@@ -641,14 +641,6 @@
         "reason": "▼ 美 임상3상 실패 하한가",
         "price": 8730.0,
         "change_pct": -29.94
-      },
-      {
-        "name": "브로드컴",
-        "code": "AVGO",
-        "market": "US",
-        "reason": "• 장 마감 후 AI 실적 대기",
-        "price": 312.04,
-        "change_pct": 0.59
       }
     ],
     "evening": [

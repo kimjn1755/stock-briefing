@@ -665,14 +665,6 @@
         "reason": "▲ 반도체 저가 매수 유입 반등",
         "price": 1270000.0,
         "change_pct": 2.92
-      },
-      {
-        "name": "엔비디아",
-        "code": "NVDA",
-        "market": "US",
-        "reason": "▼ 분기보고서 제출 지연에 약세",
-        "price": 130.87,
-        "change_pct": -5.72
       }
     ]
   },

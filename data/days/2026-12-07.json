@@ -632,14 +632,6 @@
         "reason": "▲ 광안A구역 9,884억 수주",
         "price": 46350.0,
         "change_pct": -3.84
-      },
-      {
-        "name": "엔비디아",
-        "code": "NVDA",
-        "market": "US",
-        "reason": "▼ 10-Q 지연·내부통제 취약",
-        "price": 138.81,
-        "change_pct": -7.81
       }
     ],
     "evening": [

@@ -654,14 +654,6 @@
         "reason": "▲ 美 반도체 급등 수혜",
         "price": 1291000.0,
         "change_pct": 2.46
-      },
-      {
-        "name": "엔비디아",
-        "code": "NVDA",
-        "market": "US",
-        "reason": "▼ CEO 상원 청문회 경계",
-        "price": 156.67,
-        "change_pct": 2.7
       }
     ]
   },

@@ -643,14 +643,6 @@
         "reason": "• 오늘 코스피200 신규 편입",
         "price": 90000.0,
         "change_pct": 2.97
-      },
-      {
-        "name": "엔비디아",
-        "code": "NVDA",
-        "market": "US",
-        "reason": "▼ 엔스케일 쇼크에 5%대 급락",
-        "price": 125.57,
-        "change_pct": -5.46
       }
     ],
     "evening": [
@@ -685,14 +677,6 @@
         "reason": "▲ 급락장 속 로봇주 역행 강세",
         "price": 22400.0,
         "change_pct": 0.9
-      },
-      {
-        "name": "엔비디아",
-        "code": "NVDA",
-        "market": "US",
-        "reason": "▼ 엔스케일발 AI 자금난 우려",
-        "price": 125.57,
-        "change_pct": -5.46
       }
     ]
   },

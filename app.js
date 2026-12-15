@@ -1030,17 +1030,22 @@
     return value.toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "원";
   }
 
+  function isDomesticHotStock(stock) {
+    if (!stock || typeof stock !== "object") return false;
+    const code = String(stock.code || "").trim();
+    return stock.market === "KR" && /^\d{6}$/.test(code);
+  }
+
   function renderHotStocks(record) {
     const wrap = els["detail-hot-stocks-wrap"];
     const tabs = els["hot-stocks-tabs"];
     const rows = els["hot-stocks-rows"];
     const data = record && record.hot_stocks;
-    const hasData = data && typeof data === "object" &&
-      (Array.isArray(data.morning) || Array.isArray(data.evening));
+    const hasSession = (s) => data && typeof data === "object" && Array.isArray(data[s]) && data[s].some(isDomesticHotStock);
     const preferred = record && record.evening_text ? "evening" : "morning";
     const sessions = [];
-    if (hasData && Array.isArray(data[preferred])) sessions.push(preferred);
-    if (preferred === "evening" && hasData && Array.isArray(data.morning) && !sessions.includes("morning")) sessions.push("morning");
+    if (hasSession(preferred)) sessions.push(preferred);
+    if (preferred === "evening" && hasSession("morning") && !sessions.includes("morning")) sessions.push("morning");
     tabs.replaceChildren();
     rows.replaceChildren();
     if (!sessions.length) {
@@ -1076,9 +1081,10 @@
     const rows = els["hot-stocks-rows"];
     rows.replaceChildren();
     els["hot-stocks-label"].textContent = session === "morning" ? "오늘 주목" : "오늘의 이슈";
-    const stocks = record.hot_stocks && Array.isArray(record.hot_stocks[session]) ? record.hot_stocks[session] : [];
+    const stocks = record.hot_stocks && Array.isArray(record.hot_stocks[session])
+      ? record.hot_stocks[session].filter(isDomesticHotStock)
+      : [];
     for (const stock of stocks) {
-      if (!stock || typeof stock !== "object") continue;
       const tr = document.createElement("tr");
       const nameCell = document.createElement("td");
       nameCell.className = "hot-stock-name-cell";

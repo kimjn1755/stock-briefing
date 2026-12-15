@@ -631,14 +631,6 @@
         "reason": "• 전일 상한가, 美 양자주 급등",
         "price": 8280.0,
         "change_pct": -2.24
-      },
-      {
-        "name": "마이크론",
-        "code": "MU",
-        "market": "US",
-        "reason": "▲ 골드만 투자의견 상향",
-        "price": 761.1,
-        "change_pct": 5.78
       }
     ],
     "evening": [

@@ -634,22 +634,6 @@
         "reason": "▲ 단일판매·공급계약 체결 공시",
         "price": 49350.0,
         "change_pct": -1.1
-      },
-      {
-        "name": "오라클",
-        "code": "ORCL",
-        "market": "US",
-        "reason": "▲ IaaS 매출 +146% 급증",
-        "price": 98.6,
-        "change_pct": 1.46
-      },
-      {
-        "name": "마이크론",
-        "code": "MU",
-        "market": "US",
-        "reason": "• 17일 실적 발표 앞둬",
-        "price": 739.65,
-        "change_pct": -2.26
       }
     ],
     "evening": [
@@ -684,14 +668,6 @@
         "reason": "▲ 로봇주 강세에 코스닥 반등 견인",
         "price": 156000.0,
         "change_pct": -0.32
-      },
-      {
-        "name": "엔비디아",
-        "code": "NVDA",
-        "market": "US",
-        "reason": "▼ 수출규제 압박에 19개월 최저",
-        "price": 123.62,
-        "change_pct": -3.07
       }
     ]
   },
