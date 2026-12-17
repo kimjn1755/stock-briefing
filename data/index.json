@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-16T22:23:51.494008+00:00",
+  "updated_at": "2026-12-17T07:25:18.693750+00:00",
   "accuracy": {
     "hits": 7,
-    "total": 11,
+    "total": 12,
     "last_n": 20
   },
   "scorecard": {
     "since": "2026-12-02",
     "briefing": {
       "hits": 7,
-      "total": 11
+      "total": 12
     },
     "always_up": {
-      "hits": 5,
-      "total": 11
+      "hits": 7,
+      "total": 12
     },
     "brier": {
-      "avg": 0.4663,
-      "n": 11,
+      "avg": 0.4869,
+      "n": 12,
       "uniform": 0.6667
     },
     "by_confidence": [
@@ -29,7 +29,7 @@
       {
         "label": "보통",
         "hits": 6,
-        "total": 9
+        "total": 10
       },
       {
         "label": "낮음",
@@ -41,31 +41,31 @@
       {
         "key": "claude",
         "hits": 6,
-        "total": 7
+        "total": 8
       },
       {
         "key": "codex",
         "hits": 5,
-        "total": 7
+        "total": 8
       },
       {
         "key": "antigravity",
         "hits": 6,
-        "total": 9
+        "total": 10
       },
       {
         "key": "consensus",
         "hits": 6,
-        "total": 9
+        "total": 10
       }
     ],
     "model": {
       "hits": 5,
-      "total": 8
+      "total": 9
     },
     "outlook": {
       "hits": 3,
-      "total": 11
+      "total": 12
     }
   },
   "days": [
@@ -73,25 +73,25 @@
       "date": "2026-12-17",
       "direction": "상승",
       "confidence": "보통",
-      "actual": null,
-      "hit": null,
-      "kospi_close": null,
-      "kospi_change_pct": null,
-      "kosdaq_change_pct": null,
+      "actual": "상승",
+      "hit": true,
+      "kospi_close": 5153.66015625,
+      "kospi_change_pct": 2.26145172123683,
+      "kosdaq_change_pct": 1.4934775804969513,
       "cards": {
         "morning": "cards/2026-12-17-morning.png",
-        "evening": null
+        "evening": "cards/2026-12-17-evening.png"
       }
     },
     {
       "date": "2026-12-16",
       "direction": "하락",
       "confidence": "보통",
-      "actual": "하락",
-      "hit": true,
+      "actual": "상승",
+      "hit": false,
       "kospi_close": 5039.68994140625,
-      "kospi_change_pct": -1.7841747567272317,
-      "kosdaq_change_pct": -0.22473860513419594,
+      "kospi_change_pct": 0.5918104726958306,
+      "kosdaq_change_pct": -1.0803192984321752,
       "cards": {
         "morning": "cards/2026-12-16-morning.png",
         "evening": "cards/2026-12-16-evening.png"
