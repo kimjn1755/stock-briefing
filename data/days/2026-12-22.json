@@ -1,0 +1,439 @@
+{
+  "date": "2026-12-22",
+  "forecast": {
+    "direction": "횡보",
+    "confidence": "낮음",
+    "kosdaq_direction": "횡보",
+    "key_reasons": [
+      "EWY +1.67%로 전일 코스피 +2.72%에 못 미쳐 갭 중립",
+      "기관 1조2,962억 순매수 vs 외인 12거래일 연속 순매도",
+      "美 상원 반도체 수출통제 통과·SOX -0.67%, 하원 표결 변수"
+    ],
+    "card_points": [
+      "▲ 기관 1.3조 순매수 유입",
+      "▼ 외인 12거래일 연속 매도",
+      "▼ 美 반도체 통제법 상원 통과"
+    ],
+    "factors": [
+      {
+        "label": "기관 순매수·연말 배당 수요",
+        "impact": 2
+      },
+      {
+        "label": "美 증시 상승·빅테크 강세",
+        "impact": 1
+      },
+      {
+        "label": "원화 강세 1,333원",
+        "impact": 1
+      },
+      {
+        "label": "전일 급등 뒤 차익 매물",
+        "impact": -2
+      },
+      {
+        "label": "외인 매도·하이닉스 자사주 공백",
+        "impact": -2
+      },
+      {
+        "label": "美 반도체 수출통제 법안",
+        "impact": -1
+      }
+    ],
+    "issues": {
+      "domestic": [
+        "▲ 반도체 수출 +237.3% 급증",
+        "▲ 기관 1.3조 순매수",
+        "▼ 외인 12거래일 연속 매도",
+        "▼ 하이닉스 자사주 매입 종료"
+      ],
+      "global": [
+        "▲ 美 빅테크 랠리 지속",
+        "▼ 연준 1월 추가 인상 경계",
+        "• 23일 美 GDP·PCE 발표"
+      ],
+      "special": [
+        "▼ 美 상원 반도체 통제법 통과",
+        "▼ MATCH법 동맹국 장비 통제",
+        "• 中 내 삼성·SK 공장 예외 가능"
+      ]
+    },
+    "scenarios": [
+      {
+        "direction": "상승",
+        "prob": 32,
+        "change_pct": 1.6,
+        "points": 84.6,
+        "target": 5374.99,
+        "condition": "외인 매수 전환·반도체 반등"
+      },
+      {
+        "direction": "횡보",
+        "prob": 40,
+        "change_pct": 0.1,
+        "points": 5.3,
+        "target": 5295.63,
+        "condition": "기관 매수로 차익 매물 소화"
+      },
+      {
+        "direction": "하락",
+        "prob": 28,
+        "change_pct": -1.7,
+        "points": -89.9,
+        "target": 5200.4,
+        "condition": "차익 매물·통제법 악재 확대"
+      }
+    ],
+    "horizons": [
+      {
+        "term": "단기",
+        "period": "5거래일",
+        "days": 5,
+        "direction": "횡보",
+        "confidence": "낮음",
+        "change_pct": 0.8,
+        "low_pct": -6.0,
+        "high_pct": 7.0,
+        "base": 5290.34,
+        "target": 5332.66,
+        "low": 4972.92,
+        "high": 5660.66,
+        "drivers": [
+          "▲ 연말 배당·기관 매수세",
+          "▼ 외인 12거래일 연속 매도"
+        ],
+        "base_date": "2026-12-21",
+        "baseline": {
+          "direction_band_pct": 1.0,
+          "volatility_20d_pct": 3.425,
+          "range_cap_pct": 8.0,
+          "anchoring": "previous_close"
+        }
+      },
+      {
+        "term": "중기",
+        "period": "1개월",
+        "days": 21,
+        "direction": "횡보",
+        "confidence": "낮음",
+        "change_pct": 1.8,
+        "low_pct": -12.0,
+        "high_pct": 14.0,
+        "base": 5290.34,
+        "target": 5385.57,
+        "low": 4655.5,
+        "high": 6030.99,
+        "drivers": [
+          "▲ 반도체 수출·4Q 실적 기대",
+          "▼ 美 10년물 5%·1월 인상"
+        ],
+        "base_date": "2026-12-21",
+        "baseline": {
+          "direction_band_pct": 2.5,
+          "volatility_20d_pct": 3.425,
+          "range_cap_pct": 15.0,
+          "anchoring": "previous_close"
+        }
+      },
+      {
+        "term": "장기",
+        "period": "1분기",
+        "days": 63,
+        "direction": "횡보",
+        "confidence": "낮음",
+        "change_pct": 3.5,
+        "low_pct": -18.0,
+        "high_pct": 22.0,
+        "base": 5290.34,
+        "target": 5475.5,
+        "low": 4338.08,
+        "high": 6454.21,
+        "drivers": [
+          "▲ 고점 대비 -42% 회복 여지",
+          "▼ 고금리·수출통제 변수"
+        ],
+        "base_date": "2026-12-21",
+        "baseline": {
+          "direction_band_pct": 5.0,
+          "volatility_20d_pct": 3.425,
+          "range_cap_pct": 25.0,
+          "anchoring": "previous_close"
+        }
+      }
+    ]
+  },
+  "actual": null,
+  "hit": null,
+  "kospi_prev_close": 5290.34,
+  "kospi_close": null,
+  "kospi_change_pct": null,
+  "kosdaq_change_pct": null,
+  "morning_text": "[📌 오늘의 예상]\n1. • 코스피 횡보·확신도 낮음, 호재·악재 팽팽\n2. • EWY +1.67%, 코스피 전일 +2.72% 하회·갭 중립\n3. • 모델 상승 43%는 전일 급등 미반영, 하향\n4. • 기준 12/21 5,290.34pt·20일 변동성 3.43%\n기간 | 횡보 밴드 | 1σ 범위\n5일 | ±1% | ±7.7%\n21일 | ±2.5% | ±15.7%\n63일 | ±5% | ±27.2%\n[🌍 간밤 해외 시장]\n지표 | 등락 | 영향\nS&P500 | +0.65% | ▲ 위험선호 유지\n나스닥 | +0.52% | ▲ 대형 기술주 강세\nSOX | -0.67% | ▼ 통제법 표결 경계\nEWY | +1.67% | ▼ 전일 상승분 하회\n[💵 환율·금리·원자재]\n지표 | 수치 | 영향\n원/달러 | 1,333.23원 | ▲ 원화 0.42% 강세\n美 10년물 | 5.01% | ▼ 5%대 고금리 부담\nWTI | $81.66 | ▼ 원가 부담\n[🇰🇷 국내 이슈]\n1. ▲ 1~20일 반도체 수출 +237.3% 급증\n2. ▲ 기관 1조2,962억 순매수, 반등 주도\n3. ▼ 외인 12거래일 연속 순매도\n4. ▼ 하이닉스 20조 자사주 종료, 수급 공백\n[🌐 해외 이슈]\n1. ▲ 美 빅테크 랠리, 반도체 약세 상쇄\n2. ▼ 연준 1월 추가 인상 경계\n3. • 23일 밤 美 GDP·PCE 발표 대기\n[🚨 특별 이슈]\n1. ▼ 美 상원, 반도체 수출통제 패키지 만장일치 통과\n2. ▼ MATCH법, 동맹국 장비 中수출 통제 요구\n3. • 中 내 기존 삼성·SK 공장은 예외 가능\n[🗓️ 오늘의 일정]\n시간 | 일정 | 영향\n개장 전 | 美 하원 표결 결과 | ▼ 장비주 변수\n당일 | SKIET 임시주총 | • 합병 승인 여부\n[✅ 장중 체크포인트]\n1. ▲ 외인 순매수 전환·5,343pt 위면 상승 쪽\n2. ▼ 현대차 등 급등주 차익 매물이면 하락 쪽\n3. ▼ 하원 통과로 장비주 급락이면 하락 쪽\n※ 투자 판단의 참고용이며 투자 권유가 아닙니다.",
+  "evening_text": null,
+  "morning_at": "2026-12-22T06:26:24+09:00",
+  "evening_at": null,
+  "snapshots": {
+    "morning": {
+      "taken_at": "2026-12-22T06:00:29+09:00",
+      "indicators": [
+        {
+          "group": "국내 증시",
+          "name": "코스피",
+          "value": 5290.34,
+          "change_pct": 2.715475062518438,
+          "unit": "pt",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "국내 증시",
+          "name": "코스닥",
+          "value": 759.19,
+          "change_pct": 1.642746211106943,
+          "unit": "pt",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "해외 증시",
+          "name": "S&P 500",
+          "value": 7349.080078125,
+          "change_pct": 0.6539904303609065,
+          "unit": "pt",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "해외 증시",
+          "name": "나스닥",
+          "value": 25017.283203125,
+          "change_pct": 0.5187342635984012,
+          "unit": "pt",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "해외 증시",
+          "name": "다우존스",
+          "value": 49799.23828125,
+          "change_pct": 0.4530732351517066,
+          "unit": "pt",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "해외 증시",
+          "name": "닛케이",
+          "value": 60482.3515625,
+          "change_pct": 1.1986599291010522,
+          "unit": "pt",
+          "as_of": "2026-12-18"
+        },
+        {
+          "group": "해외 증시",
+          "name": "상해종합",
+          "value": 3619.739990234375,
+          "change_pct": 0.1022664574931532,
+          "unit": "pt",
+          "as_of": "2026-12-18"
+        },
+        {
+          "group": "해외 증시",
+          "name": "항셍",
+          "value": 22006.640625,
+          "change_pct": 0.612502742479623,
+          "unit": "pt",
+          "as_of": "2026-12-18"
+        },
+        {
+          "group": "변동성",
+          "name": "VIX",
+          "value": 17.010000228881836,
+          "change_pct": -2.1851591380319406,
+          "unit": "pt",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "환율",
+          "name": "원/달러",
+          "value": 1333.22998046875,
+          "change_pct": -0.4160493095477983,
+          "unit": "원",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "환율",
+          "name": "달러인덱스",
+          "value": 106.18900299072266,
+          "change_pct": -0.09502109693738205,
+          "unit": "",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "환율",
+          "name": "엔/달러",
+          "value": 161.7209930419922,
+          "change_pct": 0.1393166652210614,
+          "unit": "",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "금리",
+          "name": "미 10년물",
+          "value": 5.009999752044678,
+          "change_pct": 0.6226081526798267,
+          "unit": "%",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "금리",
+          "name": "미 13주",
+          "value": 4.302999973297119,
+          "change_pct": 0.30303057248691806,
+          "unit": "%",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "원자재",
+          "name": "WTI",
+          "value": 81.66000366210938,
+          "change_pct": 0.504619891826923,
+          "unit": "$",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "원자재",
+          "name": "금",
+          "value": 3634.300048828125,
+          "change_pct": -1.1854551421543826,
+          "unit": "$",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "원자재",
+          "name": "구리",
+          "value": 5.488500118255615,
+          "change_pct": 1.9598778240953625,
+          "unit": "$",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "암호화폐",
+          "name": "비트코인",
+          "value": 44617.609375,
+          "change_pct": -3.8544716254686437,
+          "unit": "$",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "거시지표",
+          "name": "미 CPI 전년비",
+          "value": 3.7325072370586687,
+          "change_pct": null,
+          "unit": "%",
+          "as_of": "2026-11-01"
+        },
+        {
+          "group": "거시지표",
+          "name": "미 실업률",
+          "value": 4.0,
+          "change_pct": null,
+          "unit": "%",
+          "as_of": "2026-11-01"
+        },
+        {
+          "group": "거시지표",
+          "name": "미 기준금리",
+          "value": 3.88,
+          "change_pct": null,
+          "unit": "%",
+          "as_of": "2026-11-01"
+        },
+        {
+          "group": "선행 지표",
+          "name": "S&P500 선물",
+          "value": 7410.75,
+          "change_pct": 2.712242723096485,
+          "unit": "",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "선행 지표",
+          "name": "나스닥100 선물",
+          "value": 28095.25,
+          "change_pct": 2.647249979805603,
+          "unit": "",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "선행 지표",
+          "name": "MSCI 한국 ETF(EWY)",
+          "value": 127.47000122070312,
+          "change_pct": 1.666935725848551,
+          "unit": "",
+          "as_of": "2026-12-21"
+        },
+        {
+          "group": "선행 지표",
+          "name": "필라델피아 반도체",
+          "value": 10125.6162109375,
+          "change_pct": -0.6748202618699203,
+          "unit": "",
+          "as_of": "2026-12-21"
+        }
+      ]
+    },
+    "evening": null
+  },
+  "cards": {
+    "morning": "cards/2026-12-22-morning.png",
+    "evening": null
+  },
+  "review": null,
+  "outlook": null,
+  "hot_stocks": {
+    "morning": [
+      {
+        "name": "삼성전자",
+        "code": "005930",
+        "market": "KR",
+        "reason": "▲ 반도체 수출 +237% 수혜",
+        "price": 185600.0,
+        "change_pct": 4.21
+      },
+      {
+        "name": "SK하이닉스",
+        "code": "000660",
+        "market": "KR",
+        "reason": "▼ 20조 자사주 매입 종료",
+        "price": 1247000.0,
+        "change_pct": 1.8
+      },
+      {
+        "name": "현대차",
+        "code": "005380",
+        "market": "KR",
+        "reason": "• 로봇 기대 급등 뒤 차익 공방",
+        "price": 314000.0,
+        "change_pct": 15.23
+      },
+      {
+        "name": "주성엔지니어링",
+        "code": "036930",
+        "market": "KR",
+        "reason": "▼ MATCH법 장비 통제 부담",
+        "price": 156800.0,
+        "change_pct": 3.36
+      }
+    ],
+    "evening": null
+  },
+  "scoring": {
+    "brier": null,
+    "panel": null,
+    "model": {
+      "direction": "상승",
+      "probs": {
+        "상승": 43,
+        "하락": 24,
+        "횡보": 33
+      }
+    },
+    "outlook_hit": null
+  }
+}
