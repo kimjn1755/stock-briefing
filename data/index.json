@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-23T22:07:30.490118+00:00",
+  "updated_at": "2026-12-24T07:25:46.570231+00:00",
   "accuracy": {
-    "hits": 7,
-    "total": 16,
+    "hits": 8,
+    "total": 17,
     "last_n": 20
   },
   "scorecard": {
     "since": "2026-12-02",
     "briefing": {
-      "hits": 7,
-      "total": 16
+      "hits": 8,
+      "total": 17
     },
     "always_up": {
       "hits": 8,
-      "total": 16
+      "total": 17
     },
     "brier": {
-      "avg": 0.5678,
-      "n": 16,
+      "avg": 0.5658,
+      "n": 17,
       "uniform": 0.6667
     },
     "by_confidence": [
@@ -33,15 +33,15 @@
       },
       {
         "label": "낮음",
-        "hits": 0,
-        "total": 3
+        "hits": 1,
+        "total": 4
       }
     ],
     "engines": [
       {
         "key": "claude",
         "hits": 6,
-        "total": 12
+        "total": 13
       },
       {
         "key": "codex",
@@ -50,22 +50,22 @@
       },
       {
         "key": "antigravity",
-        "hits": 6,
-        "total": 14
+        "hits": 7,
+        "total": 15
       },
       {
         "key": "consensus",
-        "hits": 6,
-        "total": 14
+        "hits": 7,
+        "total": 15
       }
     ],
     "model": {
       "hits": 6,
-      "total": 13
+      "total": 14
     },
     "outlook": {
-      "hits": 4,
-      "total": 16
+      "hits": 5,
+      "total": 17
     }
   },
   "days": [
@@ -73,14 +73,14 @@
       "date": "2026-12-24",
       "direction": "횡보",
       "confidence": "낮음",
-      "actual": null,
-      "hit": null,
-      "kospi_close": null,
-      "kospi_change_pct": null,
-      "kosdaq_change_pct": null,
+      "actual": "횡보",
+      "hit": true,
+      "kospi_close": 5246.43017578125,
+      "kospi_change_pct": 0.44013477289392433,
+      "kosdaq_change_pct": -0.4456294182882493,
       "cards": {
         "morning": "cards/2026-12-24-morning.png",
-        "evening": null
+        "evening": "cards/2026-12-24-evening.png"
       }
     },
     {
