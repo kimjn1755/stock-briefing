@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T07:25:46.570231+00:00",
+  "updated_at": "2026-12-27T21:23:37.275856+00:00",
   "accuracy": {
     "hits": 8,
     "total": 17,
@@ -69,6 +69,20 @@
     }
   },
   "days": [
+    {
+      "date": "2026-12-28",
+      "direction": "횡보",
+      "confidence": "보통",
+      "actual": null,
+      "hit": null,
+      "kospi_close": null,
+      "kospi_change_pct": null,
+      "kosdaq_change_pct": null,
+      "cards": {
+        "morning": "cards/2026-12-28-morning.png",
+        "evening": null
+      }
+    },
     {
       "date": "2026-12-24",
       "direction": "횡보",
