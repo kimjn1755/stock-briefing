@@ -1,0 +1,520 @@
+{
+  "date": "2026-12-29",
+  "forecast": {
+    "direction": "횡보",
+    "confidence": "낮음",
+    "kosdaq_direction": "횡보",
+    "key_reasons": [
+      "배당락 이론 낙폭 45~60pt를 야간선물 +1.10%(787.25 고점 마감)가 대부분 상쇄",
+      "개인 2.17조 양도세 매도 일단락·외인 5,503억 순매수 전환이 하방 완충",
+      "금투 배당차익 청산·칩통제법 1/1 발효 경계가 반등 폭 제한"
+    ],
+    "card_points": [
+      "▲ 야간선물 +1.10% 고점 마감",
+      "▼ 배당락 이론 낙폭 45~60pt",
+      "▲ 양도세 매물 종료·외인 매수"
+    ],
+    "factors": [
+      {
+        "label": "배당락 이론 낙폭 45~60pt",
+        "impact": -3
+      },
+      {
+        "label": "야간선물 +1.10% 고점 마감",
+        "impact": 2
+      },
+      {
+        "label": "양도세 매물 종료·외인 순매수 전환",
+        "impact": 2
+      },
+      {
+        "label": "금투 배당차익 청산 매물",
+        "impact": -2
+      },
+      {
+        "label": "대중 AI칩 통제법 1/1 발효",
+        "impact": -1
+      },
+      {
+        "label": "필라 반도체 +0.84% 반등",
+        "impact": 1
+      }
+    ],
+    "issues": {
+      "domestic": [
+        "▲ 개인 양도세 매도 일단락",
+        "▲ 외인 5,503억 순매수 전환",
+        "▼ 금투 배당차익 청산 경계"
+      ],
+      "global": [
+        "▼ 대중 AI칩 통제법 1/1 발효",
+        "▼ 美 쿠바 공습·쿠바 단교",
+        "• 31일 새벽 FOMC 의사록"
+      ],
+      "special": [
+        "▼ 4년 만에 최대 배당락",
+        "• 배당락 91% 삼성전자 집중",
+        "• 안랩 투자경고 재지정"
+      ]
+    },
+    "scenarios": [
+      {
+        "direction": "상승",
+        "prob": 23,
+        "change_pct": 1.4,
+        "points": 71.9,
+        "target": 5211.04,
+        "condition": "개인·외인 매수로 갭 메움"
+      },
+      {
+        "direction": "횡보",
+        "prob": 45,
+        "change_pct": -0.2,
+        "points": -10.3,
+        "target": 5128.81,
+        "condition": "배당락·야간선물 상쇄"
+      },
+      {
+        "direction": "하락",
+        "prob": 32,
+        "change_pct": -1.6,
+        "points": -82.2,
+        "target": 5056.86,
+        "condition": "금투 차익 매물·외인 매도"
+      }
+    ],
+    "horizons": [
+      {
+        "term": "단기",
+        "period": "5거래일",
+        "days": 5,
+        "direction": "횡보",
+        "confidence": "낮음",
+        "change_pct": -0.4,
+        "low_pct": -5.8,
+        "high_pct": 5.0,
+        "base": 5139.09,
+        "target": 5118.53,
+        "low": 4841.02,
+        "high": 5396.04,
+        "drivers": [
+          "▼ 배당락·배당차익 청산 매물",
+          "▲ 양도세 매물 종료·연초 수급"
+        ],
+        "base_date": "2026-12-28",
+        "baseline": {
+          "direction_band_pct": 1.0,
+          "volatility_20d_pct": 2.745,
+          "range_cap_pct": 8.0,
+          "anchoring": "previous_close"
+        }
+      },
+      {
+        "term": "중기",
+        "period": "1개월",
+        "days": 21,
+        "direction": "횡보",
+        "confidence": "낮음",
+        "change_pct": 1.0,
+        "low_pct": -11.0,
+        "high_pct": 12.0,
+        "base": 5139.09,
+        "target": 5190.48,
+        "low": 4573.79,
+        "high": 5755.78,
+        "drivers": [
+          "▲ 4분기 실적·HBM4E 양산",
+          "▼ 美 10년물 5%대·추가 인상"
+        ],
+        "base_date": "2026-12-28",
+        "baseline": {
+          "direction_band_pct": 2.5,
+          "volatility_20d_pct": 2.745,
+          "range_cap_pct": 15.0,
+          "anchoring": "previous_close"
+        }
+      },
+      {
+        "term": "장기",
+        "period": "1분기",
+        "days": 63,
+        "direction": "횡보",
+        "confidence": "낮음",
+        "change_pct": 3.0,
+        "low_pct": -18.0,
+        "high_pct": 22.0,
+        "base": 5139.09,
+        "target": 5293.26,
+        "low": 4214.05,
+        "high": 6269.69,
+        "drivers": [
+          "▲ 52주 고점 대비 -43.6%",
+          "▼ 칩통제·동맹국 동참 압박"
+        ],
+        "base_date": "2026-12-28",
+        "baseline": {
+          "direction_band_pct": 5.0,
+          "volatility_20d_pct": 2.745,
+          "range_cap_pct": 25.0,
+          "anchoring": "previous_close"
+        }
+      }
+    ]
+  },
+  "actual": null,
+  "hit": null,
+  "kospi_prev_close": 5139.09,
+  "kospi_close": null,
+  "kospi_change_pct": null,
+  "kosdaq_change_pct": null,
+  "morning_text": "[📌 오늘의 예상]\n1. • 코스피 횡보(확신도 낮음)·코스닥 횡보\n2. • 배당락 -1% 안팎, 야간선물 +1.10%가 상쇄\n3. • 기준 12/28 종가 5,139.09·20일 변동성 2.74%\n기간 | 횡보 밴드 | 변동성 1σ\n5일 | ±1% | ±6.1%\n21일 | ±2.5% | ±12.6%\n63일 | ±5% | ±21.8%\n\n[🌍 간밤 해외 시장]\n지표 | 등락 | 영향\nS&P500 | -0.16% | ▼ 쿠바 공습 여파\n나스닥 | -0.38% | ▼ 칩규제 우려\n필라 반도체 | +0.84% | ▲ 장중 낙폭 만회\n코스피200 야간선물 | +1.10% | ▲ 787.25 고점 마감\n\n[💵 환율·금리·원자재]\n지표 | 수치 | 영향\n원/달러 | 1,337.81원 | ▼ 원화 약세\n美 10년물 | 5.04% | ▼ 5%대 고금리\nWTI | $80.10 | ▲ 1.03% 하락\n\n[🇰🇷 국내 이슈]\n1. ▲ 개인 2.17조 양도세 매도 일단락\n2. ▲ 28일 외인 5,503억 순매수 전환\n3. ▼ 금투 배당차익 청산 매물 경계\n\n[🌐 해외 이슈]\n1. ▼ 대중 AI칩 통제법 1/1 발효, 中 대응 경고\n2. ▼ 美 쿠바 공습·단교, 추가 공습 계획 없음\n3. • 31일 새벽 FOMC 의사록, 추가 인상 경계\n\n[🚨 특별 이슈]\n1. ▼ 4년 만에 최대 배당락, 이론 45~60pt\n2. • 코스피200 배당락의 91%가 삼성전자\n3. • 안랩 투자경고 재지정, 12월 +130%\n\n[🗓️ 오늘의 일정]\n시간 | 일정 | 영향\n09:00 | 배당락 반영 개장 | ▼ 이론 -1% 안팎\n오늘 | 하이닉스 배당 지급 | ▲ 14.1조 현금 유입\n\n[✅ 장중 체크포인트]\n1. ▲ 개인 재매수에 배당락 갭 메우면 상승 쪽\n2. ▼ 금투 차익 매물·외인 매도 전환 시 하락 쪽\n3. ▼ 원/달러 1,340원 돌파 시 하락 쪽\n\n※ 투자 판단의 참고용이며 투자 권유가 아닙니다.",
+  "evening_text": null,
+  "morning_at": "2026-12-29T06:29:17+09:00",
+  "evening_at": null,
+  "snapshots": {
+    "morning": {
+      "taken_at": "2026-12-29T06:00:16+09:00",
+      "indicators": [
+        {
+          "group": "국내 증시",
+          "name": "코스피",
+          "value": 5139.09,
+          "change_pct": -2.0459626831960045,
+          "unit": "pt",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "국내 증시",
+          "name": "코스닥",
+          "value": 737.7,
+          "change_pct": 0.0637521533307146,
+          "unit": "pt",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "해외 증시",
+          "name": "S&P 500",
+          "value": 7418.97998046875,
+          "change_pct": -0.16081695063489973,
+          "unit": "pt",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "해외 증시",
+          "name": "나스닥",
+          "value": 25090.630859375,
+          "change_pct": -0.38320941334405934,
+          "unit": "pt",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "해외 증시",
+          "name": "다우존스",
+          "value": 50482.12890625,
+          "change_pct": -0.11282250099744769,
+          "unit": "pt",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "해외 증시",
+          "name": "닛케이",
+          "value": 60245.0390625,
+          "change_pct": -0.6109860196912655,
+          "unit": "pt",
+          "as_of": "2026-12-25"
+        },
+        {
+          "group": "해외 증시",
+          "name": "상해종합",
+          "value": 3557.737060546875,
+          "change_pct": -0.7251412125703406,
+          "unit": "pt",
+          "as_of": "2026-12-25"
+        },
+        {
+          "group": "해외 증시",
+          "name": "항셍",
+          "value": 22697.41015625,
+          "change_pct": 0.4599551498992857,
+          "unit": "pt",
+          "as_of": "2026-12-24"
+        },
+        {
+          "group": "변동성",
+          "name": "VIX",
+          "value": 15.619999885559082,
+          "change_pct": 5.398112059437206,
+          "unit": "pt",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "환율",
+          "name": "원/달러",
+          "value": 1337.81005859375,
+          "change_pct": 0.11674900608044901,
+          "unit": "원",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "환율",
+          "name": "달러인덱스",
+          "value": 106.43499755859375,
+          "change_pct": 0.35357345713008154,
+          "unit": "",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "환율",
+          "name": "엔/달러",
+          "value": 162.71800231933594,
+          "change_pct": 0.5617713166762776,
+          "unit": "",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "금리",
+          "name": "미 10년물",
+          "value": 5.0360002517700195,
+          "change_pct": 0.1591164286906514,
+          "unit": "%",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "금리",
+          "name": "미 13주",
+          "value": 4.309999942779541,
+          "change_pct": -0.4618933320764507,
+          "unit": "%",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "원자재",
+          "name": "WTI",
+          "value": 80.0999984741211,
+          "change_pct": -1.0255799183552032,
+          "unit": "$",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "원자재",
+          "name": "금",
+          "value": 3605.89990234375,
+          "change_pct": -1.1188211087949205,
+          "unit": "$",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "원자재",
+          "name": "구리",
+          "value": 5.481500148773193,
+          "change_pct": 0.4857969832772201,
+          "unit": "$",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "암호화폐",
+          "name": "비트코인",
+          "value": 48624.390625,
+          "change_pct": -1.2441818186578322,
+          "unit": "$",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "거시지표",
+          "name": "미 CPI 전년비",
+          "value": 3.7325072370586687,
+          "change_pct": null,
+          "unit": "%",
+          "as_of": "2026-11-01"
+        },
+        {
+          "group": "거시지표",
+          "name": "미 실업률",
+          "value": 4.0,
+          "change_pct": null,
+          "unit": "%",
+          "as_of": "2026-11-01"
+        },
+        {
+          "group": "거시지표",
+          "name": "미 기준금리",
+          "value": 3.88,
+          "change_pct": null,
+          "unit": "%",
+          "as_of": "2026-11-01"
+        },
+        {
+          "group": "선행 지표",
+          "name": "S&P500 선물",
+          "value": 7475.25,
+          "change_pct": -0.2535277045735064,
+          "unit": "",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "선행 지표",
+          "name": "나스닥100 선물",
+          "value": 28151.25,
+          "change_pct": -0.428861968343797,
+          "unit": "",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "선행 지표",
+          "name": "MSCI 한국 ETF(EWY)",
+          "value": 124.81500244140625,
+          "change_pct": -1.4799904995401527,
+          "unit": "",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "선행 지표",
+          "name": "필라델피아 반도체",
+          "value": 9825.0322265625,
+          "change_pct": 0.8393731718112539,
+          "unit": "",
+          "as_of": "2026-12-28"
+        }
+      ]
+    },
+    "evening": null
+  },
+  "cards": {
+    "morning": "cards/2026-12-29-morning.png",
+    "evening": null
+  },
+  "review": null,
+  "outlook": null,
+  "hot_stocks": {
+    "morning": [
+      {
+        "name": "삼성전자",
+        "code": "005930",
+        "market": "KR",
+        "reason": "▼ 결산 배당락, 지수 낙폭 주도",
+        "price": 178700.0,
+        "change_pct": -2.72
+      },
+      {
+        "name": "SK하이닉스",
+        "code": "000660",
+        "market": "KR",
+        "reason": "▲ 개인 매물 해소·SOX 반등",
+        "price": 1134000.0,
+        "change_pct": -3.74
+      },
+      {
+        "name": "안랩",
+        "code": "053800",
+        "market": "KR",
+        "reason": "• 투자경고 재지정·과열 경계",
+        "price": 410000.0,
+        "change_pct": 14.53
+      },
+      {
+        "name": "셀트리온",
+        "code": "068270",
+        "market": "KR",
+        "reason": "▲ 트룩시마 日 품목허가",
+        "price": 222000.0,
+        "change_pct": 4.72
+      }
+    ],
+    "evening": null
+  },
+  "scoring": {
+    "brier": null,
+    "panel": null,
+    "model": {
+      "direction": "횡보",
+      "probs": {
+        "상승": 28,
+        "하락": 26,
+        "횡보": 46
+      }
+    },
+    "outlook_hit": null
+  },
+  "morning_news": {
+    "date": "2026-12-29",
+    "items": [
+      {
+        "category": "world",
+        "title": "미국, 쿠바 군사시설 공습…쿠바는 단교 선언",
+        "summary": "미군이 아바나항 군사시설을 폭격했고 쿠바는 미국과의 외교관계를 끊겠다고 밝혔습니다.",
+        "url": "https://news.nate.com/view/20261229n00527",
+        "why": "국제 정세 불안이 커져 금융시장과 유가에 영향을 줄 수 있습니다.",
+        "publisher": "뉴스1",
+        "points": [
+          "F-35로 정밀유도폭탄 32발 투하",
+          "트럼프 \"끝까지 갈 수도\" 추가 행동 경고",
+          "쿠바 보복 시 압도적 공격 예고"
+        ]
+      },
+      {
+        "category": "domestic",
+        "title": "코스피 2% 하락, 5139로 마감",
+        "summary": "연말 양도세를 피하려는 개인 매도가 몰리며 코스피가 크게 내렸습니다.",
+        "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612280172",
+        "why": "반도체주 약세와 미국 수출통제 법안도 시장 부담입니다.",
+        "publisher": "한국경제TV",
+        "points": [
+          "코스피 107.34포인트 내린 5139.09",
+          "개인 2조 원 넘게 순매도",
+          "삼성전자·SK하이닉스 동반 하락"
+        ]
+      },
+      {
+        "category": "domestic",
+        "title": "새 검찰총장 후보 4명 추천",
+        "summary": "추천위원회가 이정현·박철우·여운국·성창익 4명을 법무장관에게 추천했습니다.",
+        "url": "https://news.nate.com/view/20261228n25889",
+        "why": "1년 5개월 넘게 비어 있던 검찰총장 자리를 채우는 절차입니다.",
+        "publisher": "경향신문",
+        "points": [
+          "장관이 1명을 골라 대통령에게 제청",
+          "국회 인사청문 절차를 거쳐 임명"
+        ]
+      },
+      {
+        "category": "domestic",
+        "title": "대통령 지지율 31.6%로 반등",
+        "summary": "리얼미터 조사에서 이재명 대통령 지지율이 5주 만에 올랐습니다.",
+        "url": "https://news.nate.com/view/20261228n03761",
+        "why": "공공기관 지방 이전 등 정국 흐름을 가늠하는 지표입니다.",
+        "publisher": "한국일보",
+        "points": [
+          "지난주보다 2.3%p 상승",
+          "부정 평가는 66.5%",
+          "국민의힘 지지도 45.7%"
+        ]
+      },
+      {
+        "category": "domestic",
+        "title": "공공기관 수입 참깨서 독성물질 검출",
+        "summary": "aT가 수입한 인도산 참깨에서 메틸 아크릴레이트가 검출됐다고 JTBC가 보도했습니다.",
+        "url": "https://news.nate.com/view/20261228n28944",
+        "why": "먹거리 안전과 직결되며 재판은 아직 진행 중입니다.",
+        "publisher": "JTBC",
+        "points": [
+          "참기름 업체가 시험기관에 분석 의뢰",
+          "1심은 업체 손을 들어줌",
+          "aT는 시험 결과를 못 믿는다며 항소"
+        ]
+      },
+      {
+        "category": "world",
+        "title": "세르비아 새 대통령에 학생운동 지지 후보",
+        "summary": "정치 경험이 없는 대학교수 라도미르 사이치치가 큰 표 차로 당선됐습니다.",
+        "url": "https://www.democracynow.org/2026/12/28/headlines/serbian_student_movements_preferred_candidate_radomir_saicic_is_elected_president",
+        "why": "학생 시위가 선거를 통한 정권 변화로 이어졌습니다.",
+        "publisher": "Democracy Now!",
+        "points": [
+          "반부패를 공약",
+          "학생 시위 세력이 지지",
+          "장기 집권한 부치치의 후임"
+        ]
+      }
+    ]
+  }
+}
