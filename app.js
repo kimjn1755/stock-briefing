@@ -964,6 +964,7 @@
 
       const tableWrap = document.createElement("div");
       tableWrap.className = "table-wrap";
+      tableWrap.setAttribute("data-deck-scroll-x", "");
 
       const table = document.createElement("table");
       table.className = "indicator-table";
@@ -1469,6 +1470,7 @@
     if (block.type === "table") {
       const wrap = document.createElement("div");
       wrap.className = "briefing-table-wrap";
+      wrap.setAttribute("data-deck-scroll-x", "");
 
       const table = document.createElement("table");
       table.className = "briefing-table";
@@ -2182,25 +2184,28 @@
         });
       }, { passive: true });
 
-      let touchStartX = 0;
-      let touchStartY = 0;
-      let touchStartIdx = 0;
+      let deckTouch = null;
       track.addEventListener("touchstart", (e) => {
-        if (e.touches.length !== 1) return;
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-        touchStartIdx = getActiveSlideIndex();
+        deckTouch = null;
+        if (e.touches.length !== 1 || e.target.closest("[data-deck-scroll-x]")) return;
+        const touch = e.touches[0];
+        deckTouch = { id: touch.identifier, x: touch.clientX, y: touch.clientY, index: getActiveSlideIndex() };
       }, { passive: true });
 
+      track.addEventListener("touchcancel", () => { deckTouch = null; }, { passive: true });
       track.addEventListener("touchend", (e) => {
-        if (!e.changedTouches.length) return;
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
+        const start = deckTouch;
+        deckTouch = null;
+        if (!start) return;
+        const touch = Array.from(e.changedTouches).find((item) => item.identifier === start.id);
+        if (!touch) return;
+        const dx = touch.clientX - start.x;
+        const dy = touch.clientY - start.y;
         if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
           const width = track.clientWidth;
-          const currentIdx = width ? Math.round(track.scrollLeft / width) : touchStartIdx;
-          if (currentIdx === touchStartIdx) {
-            goToSlide(touchStartIdx + (dx < 0 ? 1 : -1), true);
+          const currentIdx = width ? Math.round(track.scrollLeft / width) : start.index;
+          if (currentIdx === start.index) {
+            goToSlide(start.index + (dx < 0 ? 1 : -1), true);
           }
         }
       }, { passive: true });

@@ -489,6 +489,11 @@ textarea {
   padding-bottom: 4px;
 }
 
+[data-deck-scroll-x] {
+  /* Keep horizontal overscroll inside the chart or table. */
+  overscroll-behavior-x: contain;
+}
+
 .chart-container {
   width: 100%;
 }
