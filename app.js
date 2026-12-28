@@ -12,6 +12,7 @@
     index: null,
     selectedDate: null,
     selectedRecord: null,
+    detailEntry: null,
     activeBriefingSession: "evening",
     activeSnapshotSession: "evening",
     detailCache: new Map(),
@@ -23,6 +24,7 @@
   };
 
   const els = {};
+  let offline = null;
 
   function cacheElements() {
     const ids = [
@@ -121,9 +123,9 @@
     return { base: "./" + trimmed, custom: trimmed !== "data" };
   }
 
-  function getHashDate() {
-    const hash = window.location.hash.replace(/^#/, "").trim();
-    return DATE_RE.test(hash) ? hash : null;
+  function getHashSelection() {
+    const match = /^#(\d{4}-\d{2}-\d{2})(?:\/(news|morning|evening))?$/.exec(window.location.hash);
+    return match ? { date: match[1], entry: match[2] || null } : null;
   }
 
   function setHashDate(date) {
@@ -135,6 +137,11 @@
   }
 
   async function fetchJson(url) {
+    if (offline) {
+      const key = url.replace(/^\.\/data\//, "");
+      if (Object.hasOwn(offline.data, key)) return offline.data[key];
+      throw Object.assign(new Error("Offline data unavailable"), { status: 404 });
+    }
     const response = await fetch(url, { cache: "no-cache" });
     if (!response.ok) {
       const err = new Error("HTTP " + response.status);
@@ -809,7 +816,7 @@
     if (!rawPath || typeof rawPath !== "string") return null;
     const clean = rawPath.trim().replace(/^\.\//, "");
     if (!SAFE_CARD_PATH_RE.test(clean) || clean.includes("..")) return null;
-    return "./" + clean;
+    return offline ? offline.images?.[clean] || null : "./" + clean;
   }
 
   function openImageModal(src, alt) {
@@ -1673,8 +1680,96 @@
     panel.hidden = false;
   }
 
+  function newsItems(record) {
+    const today = offline?.today || new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    const data = record.morning_news;
+    if (state.detailEntry === "evening" || record.date !== today || data?.date !== today) return [];
+    const items = data.items;
+    const text = (value) => typeof value === "string" && value.trim().length > 0;
+    if (!Array.isArray(items) || items.length < 1 || items.length > 10) return [];
+    return items.every((item) => {
+      if (!item || !["domestic", "world"].includes(item.category) ||
+          ![item.title, item.summary, item.why, item.publisher, item.url].every(text) ||
+          !Array.isArray(item.points) || ![2, 3].includes(item.points.length) || !item.points.every(text)) return false;
+      try {
+        if (/[\s\\]/u.test(item.url)) return false;
+        const url = new URL(item.url);
+        return url.protocol === "https:" && !url.username && !url.password;
+      } catch {
+        return false;
+      }
+    }) ? items : [];
+  }
+
+  function newsElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text) element.textContent = text;
+    return element;
+  }
+
+  function newsSlide(key, label, category) {
+    const slide = newsElement("article", "card-slide news-slide");
+    slide.dataset.slideKey = key;
+    slide.dataset.slideLabel = label;
+    const chrome = newsElement("div", "card-slide-chrome");
+    const counter = newsElement("span", "slide-page-badge");
+    counter.dataset.slideCounter = "";
+    chrome.append(newsElement("span", "slide-cat-pill", category), counter);
+    const body = newsElement("div", "card-slide-body news-slide-body");
+    slide.append(chrome, body);
+    return { slide, body };
+  }
+
+  function renderNews(record) {
+    const track = els["card-deck-track"];
+    track.querySelectorAll(".news-slide").forEach((slide) => slide.remove());
+    const items = newsItems(record);
+    els["detail-body"].classList.toggle("has-news", items.length > 0);
+    if (!items.length) return false;
+    const cover = newsSlide("news-cover", "아침 뉴스", "MORNING · 아침 뉴스");
+    cover.body.append(newsElement("p", "news-date", record.date.replaceAll("-", ".")),
+      newsElement("h2", "news-title", "아침 뉴스"));
+    const list = newsElement("ol", "news-list");
+    cover.body.append(list);
+    const pages = document.createDocumentFragment();
+    pages.append(cover.slide);
+    items.forEach((item, index) => {
+      const key = `news-${index + 1}`;
+      const category = item.category === "domestic" ? "국내" : "세계";
+      const label = newsElement("span", `news-category news-category-${item.category}`, category);
+      const row = newsElement("li");
+      const button = newsElement("button", "news-headline");
+      button.type = "button";
+      button.append(label, newsElement("span", null, item.title));
+      button.addEventListener("click", () => {
+        const target = state.visibleSlides.findIndex((slide) => slide.dataset.slideKey === key);
+        if (target >= 0) goToSlide(target, true);
+      });
+      row.append(button);
+      list.append(row);
+
+      const detail = newsSlide(key, `뉴스 ${index + 1}`, `아침 뉴스 · ${category}`);
+      detail.body.append(newsElement("h2", "news-title", item.title),
+        newsElement("p", "news-lead", item.summary), newsElement("h3", "news-subtitle", "핵심"));
+      const points = newsElement("ul", "news-points");
+      item.points.forEach((point) => points.append(newsElement("li", null, point)));
+      const reason = newsElement("div", "news-reason");
+      reason.append(newsElement("h3", "news-subtitle", "알아둘 이유"), newsElement("p", null, item.why));
+      const link = newsElement("a", "news-source", `${item.publisher} 원문 ↗`);
+      link.href = new URL(item.url).href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      detail.body.append(points, reason, link);
+      pages.append(detail.slide);
+    });
+    track.prepend(pages);
+    return true;
+  }
+
   function renderDetail(record) {
     state.selectedRecord = record;
+    const hasNews = renderNews(record);
 
     els["detail-date"].textContent = record.date || "-";
     applyHitBadge(els["detail-hit"], record.hit);
@@ -1709,7 +1804,8 @@
     renderOutlook(record);
 
     // Briefing texts (v2 parser + tabs + collapsible sections, strictly textContent/createElement)
-    state.activeBriefingSession = record.evening_text ? "evening" : "morning";
+    state.activeBriefingSession = state.detailEntry === "evening" || (!state.detailEntry && !hasNews && record.evening_text)
+      ? "evening" : "morning";
     renderBriefingTabs(record);
     renderHorizons(record);
 
@@ -1725,12 +1821,14 @@
     renderSnapshots(snaps);
 
     showDetailState("ready");
-    const preferred = state.resetSlideOnNextDetail ? "overview" : undefined;
+    const preferred = state.resetSlideOnNextDetail || state.detailEntry === "morning" || state.detailEntry === "evening"
+      ? "overview" : hasNews ? "news-cover" : "overview";
     state.resetSlideOnNextDetail = false;
     syncCardDeck(preferred);
   }
 
   function isSlideVisible(key) {
+    if (key.startsWith("news-")) return true;
     switch (key) {
       case "overview":
         return true;
@@ -2025,13 +2123,15 @@
     wrap.hidden = !o.direction && !o.confidence && !o.summary && !o.scenarios && !factorOk && !o.watch;
   }
 
-  async function loadDayDetail(date, scrollIntoView) {
+  async function loadDayDetail(date, scrollIntoView, entry = null) {
     if (!DATE_RE.test(date || "")) {
       showDetailState("empty");
       return;
     }
 
     state.selectedDate = date;
+    state.detailEntry = entry;
+    const reqId = ++state.detailRequestId;
     updateActiveSelections();
 
     if (scrollIntoView && window.innerWidth < 920) {
@@ -2043,7 +2143,6 @@
       return;
     }
 
-    const reqId = ++state.detailRequestId;
     showDetailState("loading");
 
     try {
@@ -2101,10 +2200,10 @@
       hydrateChartScenarios(days);
       els["content-grid"].hidden = false;
 
-      const hashDate = getHashDate();
-      const initialDate = hashDate || days[0].date;
+      const selection = getHashSelection();
+      const initialDate = selection?.date || days[0].date;
       if (initialDate) {
-        await loadDayDetail(initialDate, Boolean(hashDate));
+        await loadDayDetail(initialDate, Boolean(selection), selection?.entry);
       } else {
         showDetailState("empty");
       }
@@ -2124,9 +2223,9 @@
 
   function bindEvents() {
     window.addEventListener("hashchange", () => {
-      const hashDate = getHashDate();
-      if (hashDate && hashDate !== state.selectedDate) {
-        loadDayDetail(hashDate, true);
+      const selection = getHashSelection();
+      if (selection && (selection.date !== state.selectedDate || selection.entry !== state.detailEntry)) {
+        loadDayDetail(selection.date, true, selection.entry);
       }
     });
 
@@ -2213,6 +2312,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    const embedded = document.getElementById("offline-briefing");
+    if (embedded) offline = JSON.parse(embedded.textContent);
     cacheElements();
     bindEvents();
     initDashboard();
