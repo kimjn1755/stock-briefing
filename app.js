@@ -192,6 +192,23 @@
     return "dir-neutral";
   }
 
+  const dailyDirection = (value) => value === "횡보" ? "보합" : value;
+
+  function dailyText(value) {
+    const periodWord = /단기|중기|장기|중[·/]장기|기간별|(?:5|21|63)\s*(?:거래)?일/;
+    let sectionPeriod = false;
+    return String(value || "").split("\n").map((line) => {
+      const heading = line.match(/^\s*(?:\[[^\]]+\]|#{1,6}\s+.*|(?:단기|중기|장기|기간별)\s*전망\s*[:：])/);
+      if (heading) sectionPeriod = periodWord.test(heading[0]);
+      let period = sectionPeriod;
+      return line.replace(/횡보|중[·/]장기|단기|중기|장기|기간별|(?<!\d)(?:5|21|63)\s*(?:거래)?일|오늘|당일|내일|하루/g, (word) => {
+        if (word === "횡보") return period ? word : dailyDirection(word);
+        period = periodWord.test(word);
+        return word;
+      });
+    }).join("\n");
+  }
+
   function getSignClass(value) {
     if (value === null || value === undefined) return "val-flat";
     const num = Number(value);
@@ -201,7 +218,7 @@
 
   function applyDirectionBadge(el, dir, fallbackText) {
     el.className = "dir-badge " + getDirectionClass(dir);
-    el.textContent = dir || fallbackText || "-";
+    el.textContent = dailyDirection(dir) || fallbackText || "-";
   }
 
   function applyHitBadge(el, hit) {
@@ -585,7 +602,7 @@
       });
 
       const titleEl = svgEl("title");
-      titleEl.textContent = `${day.date} | 코스피 ${formatPct(pct)} | 예상 ${day.direction || "-"} → 결과 ${day.actual || "대기"}`;
+      titleEl.textContent = `${day.date} | 코스피 ${formatPct(pct)} | 예상 ${dailyDirection(day.direction) || "-"} → 결과 ${dailyDirection(day.actual) || "대기"}`;
       group.appendChild(titleEl);
 
       const probs = normalizeScenarios(day.scenarios);
@@ -1164,7 +1181,7 @@
       for (const pt of morningPoints) {
         const li = document.createElement("li");
         li.className = "highlight-chip";
-        setMarkedText(li, pt);
+        setMarkedText(li, dailyText(pt));
         morningList.appendChild(li);
       }
       if (cardPoints.length === 0) {
@@ -1208,7 +1225,7 @@
         for (const pt of reviewPoints) {
           const li = document.createElement("li");
           li.className = "highlight-chip";
-          setMarkedText(li, pt);
+          setMarkedText(li, dailyText(pt));
           eveningList.appendChild(li);
         }
         eveningList.hidden = false;
@@ -1535,7 +1552,7 @@
 
   function renderBriefingBody(container, rawText, record, session) {
     container.replaceChildren();
-    const parsed = parseBriefingText(rawText);
+    const parsed = parseBriefingText(dailyText(rawText));
     const hasOutlook = record && record.outlook && typeof record.outlook === "object";
     const hasHotStocks = record && record.hot_stocks && typeof record.hot_stocks === "object" &&
       (Array.isArray(record.hot_stocks.morning) || Array.isArray(record.hot_stocks.evening));
@@ -2014,7 +2031,7 @@
     });
     const best = rows.reduce((a, b) => b.prob > a.prob ? b : a, rows[0]);
     const headline = document.createElement("div"); headline.className = "scenario-best";
-    headline.append(document.createTextNode(`최고 확률: ${best.direction} `));
+    headline.append(document.createTextNode(`최고 확률: ${dailyDirection(best.direction)} `));
     const bestProb = document.createElement("strong"); bestProb.textContent = `${best.prob}%`;
     headline.append(bestProb, document.createTextNode(` ${formatPoints(best.points)} (${formatPct(best.change_pct)})`));
     container.appendChild(headline);
@@ -2022,13 +2039,13 @@
     rows.forEach((s) => {
       const group = document.createElement("div"); group.className = "scenario-item";
       const row = document.createElement("div"); row.className = `scenario-row prob-${directionKey(s.direction)}${s === best ? " is-best" : ""}`;
-      const name = document.createElement("span"); name.className = "scenario-name"; name.textContent = s.direction;
+      const name = document.createElement("span"); name.className = "scenario-name"; name.textContent = dailyDirection(s.direction);
       const move = document.createElement("span"); move.className = "scenario-move"; move.textContent = `${formatPoints(s.points)} (${formatPct(s.change_pct)})`;
       const track = document.createElement("span"); track.className = "scenario-track";
       const fill = document.createElement("span"); fill.className = "scenario-fill"; fill.style.width = `${s.prob}%`; track.appendChild(fill);
       const pct = document.createElement("span"); pct.className = "scenario-prob"; pct.textContent = `${s.prob}%`;
       row.append(name, move, track, pct); group.appendChild(row);
-      if (s.condition) { const condition = document.createElement("div"); condition.className = "scenario-condition"; condition.textContent = s.condition; group.appendChild(condition); }
+      if (s.condition) { const condition = document.createElement("div"); condition.className = "scenario-condition"; condition.textContent = dailyText(s.condition); group.appendChild(condition); }
       bars.appendChild(group);
     });
     container.appendChild(bars);
@@ -2109,7 +2126,7 @@
     const o = record.outlook, wrap = els["detail-outlook-wrap"]; if (!o || typeof o !== "object") { wrap.hidden = true; return; }
     applyDirectionBadge(els["outlook-direction"], o.direction, "미정"); const conf = els["outlook-confidence"]; conf.hidden = !o.confidence; conf.textContent = o.confidence ? `확신도 ${o.confidence}` : "";
     const base = record.kospi_close; els["outlook-base-label"].hidden = base == null; els["outlook-base-label"].textContent = base == null ? "" : `기준 종가 ${formatPrice(base, "pt")}`;
-    const summary = els["outlook-summary"]; summary.textContent = o.summary || ""; summary.hidden = !o.summary;
+    const summary = els["outlook-summary"]; summary.textContent = dailyText(o.summary); summary.hidden = !o.summary;
     const scenarios = els["outlook-scenarios-box"]; scenarios.replaceChildren(); scenarios.classList.remove("outlook-subblock"); scenarios.hidden = !createScenarioMarkup(scenarios, o.scenarios, base, "내일 예상 시나리오");
     const factorOk = renderTug(els["outlook-factors-body"], o.factors, els["outlook-factors-badge"]); els["outlook-factors-box"].hidden = !factorOk;
     const watchBox = els["outlook-watch-box"], watch = els["outlook-watch-list"]; watch.replaceChildren();
