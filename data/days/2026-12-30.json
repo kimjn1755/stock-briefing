@@ -1,0 +1,556 @@
+{
+  "date": "2026-12-30",
+  "forecast": {
+    "direction": "하락",
+    "confidence": "낮음",
+    "kosdaq_direction": "횡보",
+    "key_reasons": [
+      "美 반도체지수 -1.94%, 엔비디아·마이크론 약세",
+      "EWY -0.10%로 전일 코스피 +1.93% 미반영, 갭하락 신호",
+      "4일 연휴 앞 마지막 장, 칩통제법·쿠바 리스크에 현금화"
+    ],
+    "card_points": [
+      "▼ 美 반도체지수 -1.94%",
+      "▼ 4일 연휴 앞 현금화 매물",
+      "▲ 개인 5,248억 재매수"
+    ],
+    "factors": [
+      {
+        "label": "美 반도체지수 -1.94%",
+        "impact": -2
+      },
+      {
+        "label": "EWY 부진·갭하락 신호",
+        "impact": -2
+      },
+      {
+        "label": "4일 연휴 앞 현금화",
+        "impact": -1
+      },
+      {
+        "label": "칩통제법·쿠바 리스크",
+        "impact": -1
+      },
+      {
+        "label": "개인 재매수 유입",
+        "impact": 2
+      },
+      {
+        "label": "中 증설 억제·2차전지 강세",
+        "impact": 1
+      }
+    ],
+    "issues": {
+      "domestic": [
+        "▲ 개인 5,248억 순매수 전환",
+        "▼ 외인 4천억대 순매도",
+        "▲ 2차전지·태양광 급등"
+      ],
+      "global": [
+        "▼ 美 칩통제법 1월 발효 수순",
+        "▼ 엔비디아·마이크론 약세",
+        "▲ 中 배터리 수출환급 폐지"
+      ],
+      "special": [
+        "▼ 올해 마지막 장·4일 휴장",
+        "▼ 美 쿠바 공습, 추가 공격 시사"
+      ]
+    },
+    "scenarios": [
+      {
+        "direction": "상승",
+        "prob": 21,
+        "change_pct": 1.4,
+        "points": 73.3,
+        "target": 5311.78,
+        "condition": "개인 매수로 갭 메우고 반등"
+      },
+      {
+        "direction": "횡보",
+        "prob": 37,
+        "change_pct": -0.5,
+        "points": -26.2,
+        "target": 5212.25,
+        "condition": "갭하락 뒤 개인 매수로 낙폭 축소"
+      },
+      {
+        "direction": "하락",
+        "prob": 42,
+        "change_pct": -1.7,
+        "points": -89.1,
+        "target": 5149.39,
+        "condition": "외인 반도체 매도·연휴 현금화"
+      }
+    ],
+    "horizons": [
+      {
+        "term": "단기",
+        "period": "5거래일",
+        "days": 5,
+        "direction": "횡보",
+        "confidence": "낮음",
+        "change_pct": -0.3,
+        "low_pct": -5.5,
+        "high_pct": 4.5,
+        "base": 5238.44,
+        "target": 5222.72,
+        "low": 4950.33,
+        "high": 5474.17,
+        "drivers": [
+          "▼ 칩통제법 1월 발효 수순",
+          "▲ 개인 재매수·신년 수급"
+        ],
+        "base_date": "2026-12-29",
+        "baseline": {
+          "direction_band_pct": 1.0,
+          "volatility_20d_pct": 2.401,
+          "range_cap_pct": 8.0,
+          "anchoring": "previous_close"
+        }
+      },
+      {
+        "term": "중기",
+        "period": "1개월",
+        "days": 21,
+        "direction": "횡보",
+        "confidence": "낮음",
+        "change_pct": 1.2,
+        "low_pct": -10.0,
+        "high_pct": 11.0,
+        "base": 5238.44,
+        "target": 5301.3,
+        "low": 4714.6,
+        "high": 5814.67,
+        "drivers": [
+          "▲ 반도체 수출 호조 지속",
+          "▼ 美 10년물 5%대 고금리"
+        ],
+        "base_date": "2026-12-29",
+        "baseline": {
+          "direction_band_pct": 2.5,
+          "volatility_20d_pct": 2.401,
+          "range_cap_pct": 15.0,
+          "anchoring": "previous_close"
+        }
+      },
+      {
+        "term": "장기",
+        "period": "1분기",
+        "days": 63,
+        "direction": "횡보",
+        "confidence": "낮음",
+        "change_pct": 4.0,
+        "low_pct": -16.0,
+        "high_pct": 20.0,
+        "base": 5238.44,
+        "target": 5447.98,
+        "low": 4400.29,
+        "high": 6286.13,
+        "drivers": [
+          "▲ 52주 고점 대비 -42.5%",
+          "▼ 120일선 -14% 하락 추세"
+        ],
+        "base_date": "2026-12-29",
+        "baseline": {
+          "direction_band_pct": 5.0,
+          "volatility_20d_pct": 2.401,
+          "range_cap_pct": 25.0,
+          "anchoring": "previous_close"
+        }
+      }
+    ]
+  },
+  "actual": null,
+  "hit": null,
+  "kospi_prev_close": 5238.44,
+  "kospi_close": null,
+  "kospi_change_pct": null,
+  "kosdaq_change_pct": null,
+  "morning_text": "[📌 오늘의 예상]\n1. ▼ 코스피 하락 우위(확신도 낮음), 코스닥 횡보\n2. ▼ 美 반도체 -1.94%·EWY 부진·연휴 매물\n3. • 통계모델은 전일 +1.93% 미반영, 하락 보정\n4. • 기준 12/29 5,238.44pt·20일 변동성 2.40%\n기간 | 전망(밴드) | 1σ 범위\n5일 | 횡보(±1%) | ±5.4%\n21일 | 횡보(±2.5%) | ±11.0%\n63일 | 횡보(±5%) | ±19.1%\n\n[🌍 간밤 해외 시장]\n지표 | 등락 | 영향\nS&P500 | -0.34% | ▼ 고금리 부담\n나스닥 | -0.61% | ▼ 기술주 약세\n美 반도체(SOX) | -1.94% | ▼ 반도체주 부담\nEWY | -0.10% | ▼ 전일 급등 미반영\n\n[💵 환율·금리·원자재]\n지표 | 수치 | 영향\n원/달러 | 1,332.32원 | ▲ 강달러에도 안정\n美 10년물 | 5.06% | ▼ 12월 초 이후 최고\nWTI | $78.76(-1.4%) | ▲ 물가 부담 완화\n\n[🇰🇷 국내 이슈]\n1. ▲ 개인 5,248억 순매수 전환\n2. ▼ 외인 4천억대 순매도\n3. ▲ 2차전지·태양광 급등, 한화솔루션 +20.5%\n\n[🌐 해외 이슈]\n1. ▼ 美 칩통제법, 서명 없이 1월 발효 수순\n2. ▼ 규제 우려에 엔비디아·마이크론 약세\n3. ▲ 中 배터리 수출환급 1/1 폐지·증설 억제\n\n[🚨 특별 이슈]\n1. ▼ 올해 마지막 장, 4일 휴장 앞 현금화\n2. ▼ 美 쿠바 공습, 트럼프 추가 공격 시사\n\n[🗓️ 오늘의 일정]\n시간 | 일정 | 영향\n15:30 | 올해 폐장 | • 4일 휴장 돌입\n31일 04:00 | FOMC 의사록 | ▼ 긴축 신호 경계\n1/4 10:00 | 새해 첫 개장 | • 1시간 늦게 개장\n\n[✅ 장중 체크포인트]\n1. ▲ 개인 매수로 갭 메우면 상승 쪽\n2. ▼ 외인 반도체 매도 확대 시 하락 쪽\n3. ▼ 오후 현금화 매물 늘면 하락 쪽\n\n※ 투자 판단의 참고용이며 투자 권유가 아닙니다.",
+  "evening_text": null,
+  "morning_at": "2026-12-30T06:22:37+09:00",
+  "evening_at": null,
+  "snapshots": {
+    "morning": {
+      "taken_at": "2026-12-30T06:00:13+09:00",
+      "indicators": [
+        {
+          "group": "국내 증시",
+          "name": "코스피",
+          "value": 5238.44,
+          "change_pct": 1.9332216404071612,
+          "unit": "pt",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "국내 증시",
+          "name": "코스닥",
+          "value": 761.8,
+          "change_pct": 3.2669106682933475,
+          "unit": "pt",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "해외 증시",
+          "name": "S&P 500",
+          "value": 7393.4599609375,
+          "change_pct": -0.3438516824775697,
+          "unit": "pt",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "해외 증시",
+          "name": "나스닥",
+          "value": 24936.33203125,
+          "change_pct": -0.6149659169185335,
+          "unit": "pt",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "해외 증시",
+          "name": "다우존스",
+          "value": 50456.1796875,
+          "change_pct": -0.050992883281546025,
+          "unit": "pt",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "해외 증시",
+          "name": "닛케이",
+          "value": 59947.26953125,
+          "change_pct": -0.4942639856886556,
+          "unit": "pt",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "해외 증시",
+          "name": "상해종합",
+          "value": 3553.669921875,
+          "change_pct": -0.11431813545124167,
+          "unit": "pt",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "해외 증시",
+          "name": "항셍",
+          "value": 22383.55078125,
+          "change_pct": -1.3827981819924733,
+          "unit": "pt",
+          "as_of": "2026-12-28"
+        },
+        {
+          "group": "변동성",
+          "name": "VIX",
+          "value": 15.5600004196167,
+          "change_pct": 0.842515306997831,
+          "unit": "pt",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "환율",
+          "name": "원/달러",
+          "value": 1332.3199462890625,
+          "change_pct": -0.06975838821957622,
+          "unit": "원",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "환율",
+          "name": "달러인덱스",
+          "value": 106.79499816894531,
+          "change_pct": 0.37123744116707935,
+          "unit": "",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "환율",
+          "name": "엔/달러",
+          "value": 162.71499633789062,
+          "change_pct": 0.49905110267081354,
+          "unit": "",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "금리",
+          "name": "미 10년물",
+          "value": 5.064000129699707,
+          "change_pct": 0.5560038923397093,
+          "unit": "%",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "금리",
+          "name": "미 13주",
+          "value": 4.324999809265137,
+          "change_pct": 0.3480247490658251,
+          "unit": "%",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "원자재",
+          "name": "WTI",
+          "value": 78.76000213623047,
+          "change_pct": -1.41444143453628,
+          "unit": "$",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "원자재",
+          "name": "금",
+          "value": 3556.199951171875,
+          "change_pct": -1.3016609367828187,
+          "unit": "$",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "원자재",
+          "name": "구리",
+          "value": 5.4375,
+          "change_pct": 0.7877668067421857,
+          "unit": "$",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "암호화폐",
+          "name": "비트코인",
+          "value": 47899.87109375,
+          "change_pct": -2.1753486703840306,
+          "unit": "$",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "거시지표",
+          "name": "미 CPI 전년비",
+          "value": 3.7325072370586687,
+          "change_pct": null,
+          "unit": "%",
+          "as_of": "2026-11-01"
+        },
+        {
+          "group": "거시지표",
+          "name": "미 실업률",
+          "value": 4.0,
+          "change_pct": null,
+          "unit": "%",
+          "as_of": "2026-11-01"
+        },
+        {
+          "group": "거시지표",
+          "name": "미 기준금리",
+          "value": 3.88,
+          "change_pct": null,
+          "unit": "%",
+          "as_of": "2026-11-01"
+        },
+        {
+          "group": "선행 지표",
+          "name": "S&P500 선물",
+          "value": 7455.25,
+          "change_pct": -0.334213428695565,
+          "unit": "",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "선행 지표",
+          "name": "나스닥100 선물",
+          "value": 28004.25,
+          "change_pct": -0.6404172469154419,
+          "unit": "",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "선행 지표",
+          "name": "MSCI 한국 ETF(EWY)",
+          "value": 124.83999633789062,
+          "change_pct": -0.09603292850611313,
+          "unit": "",
+          "as_of": "2026-12-29"
+        },
+        {
+          "group": "선행 지표",
+          "name": "필라델피아 반도체",
+          "value": 9634.744140625,
+          "change_pct": -1.9371481915285274,
+          "unit": "",
+          "as_of": "2026-12-29"
+        }
+      ]
+    },
+    "evening": null
+  },
+  "cards": {
+    "morning": "cards/2026-12-30-morning.png",
+    "evening": null
+  },
+  "review": null,
+  "outlook": null,
+  "hot_stocks": {
+    "morning": [
+      {
+        "name": "삼성전자",
+        "code": "005930",
+        "market": "KR",
+        "reason": "▼ 美 SOX -1.94% 부담",
+        "price": 181100.0,
+        "change_pct": 1.67
+      },
+      {
+        "name": "SK하이닉스",
+        "code": "000660",
+        "market": "KR",
+        "reason": "▼ 美 반도체 약세·칩통제법",
+        "price": 1157000.0,
+        "change_pct": 2.03
+      },
+      {
+        "name": "삼성SDI",
+        "code": "006400",
+        "market": "KR",
+        "reason": "▲ 中 배터리 증설 억제 수혜",
+        "price": 470500.0,
+        "change_pct": 11.89
+      },
+      {
+        "name": "한화솔루션",
+        "code": "009830",
+        "market": "KR",
+        "reason": "▲ 中 태양광 공급 조절 수혜",
+        "price": 27200.0,
+        "change_pct": 19.82
+      }
+    ],
+    "evening": null
+  },
+  "scoring": {
+    "brier": null,
+    "panel": null,
+    "model": {
+      "direction": "횡보",
+      "probs": {
+        "상승": 29,
+        "하락": 33,
+        "횡보": 38
+      }
+    },
+    "outlook_hit": null
+  },
+  "morning_news": {
+    "date": "2026-12-30",
+    "items": [
+      {
+        "category": "world",
+        "title": "쿠바, 미국 공습에 단교 선언",
+        "summary": "미군 공습 뒤 쿠바가 외교 관계 단절",
+        "url": "https://www.aa.com.tr/en/world/morning-briefing-dec-29-2026/4174163",
+        "why": "국제 정세와 금융시장의 큰 변수입니다.",
+        "publisher": "아나돌루통신",
+        "points": [
+          "미군이 28일(현지) 아바나항 군사시설과 해군 조선소를 공습",
+          "쿠바 외교장관이 단교와 이민자 송환 중단 발표",
+          "트럼프는 보복하면 압도적 공격을 하겠다고 경고"
+        ]
+      },
+      {
+        "category": "world",
+        "title": "호르무즈 긴장, 유가 91달러 넘어",
+        "summary": "미·이란 충돌 속 선박 피해 이어져",
+        "url": "https://www.democracynow.org/2026/12/29/headlines/us_says_it_sank_iranian_mine_laying_drone_as_more_ships_are_struck_near_strait_of_hormuz",
+        "why": "원유 수입국인 한국의 물가와 증시에 영향을 줄 수 있습니다.",
+        "publisher": "Democracy Now!",
+        "points": [
+          "미군은 이란 혁명수비대의 기뢰 부설 드론을 격침했다고 발표",
+          "이란 측은 유조선들이 기뢰에 부딪혀 불이 났다고 주장",
+          "브렌트유가 배럴당 91달러를 넘어섬"
+        ]
+      },
+      {
+        "category": "domestic",
+        "title": "직장인 소득세 과표 상향 추진",
+        "summary": "청와대, 낮은 과표 구간 올리기로",
+        "url": "https://news.nate.com/view/20261229n18299",
+        "why": "추진이 확정되면 직장인 세금 부담이 줄어듭니다.",
+        "publisher": "파이낸셜뉴스",
+        "points": [
+          "6% 구간 상단 1400만→1500만원, 15% 구간 5000만→5300만원",
+          "식대 비과세 한도는 월 20만→25만원",
+          "2년마다 물가를 반영해 과표를 조정하는 방안"
+        ]
+      },
+      {
+        "category": "domestic",
+        "title": "내년 고용보험료 인상 의결",
+        "summary": "실업급여 보험료율 1.8%에서 2.0%로",
+        "url": "https://news.nate.com/view/20261229n16268",
+        "why": "내년부터 급여 실수령액과 회사 부담이 달라집니다.",
+        "publisher": "매일경제",
+        "points": [
+          "근로자 부담은 0.9%에서 1.0%로 상승",
+          "월급 300만원이면 연 3만6000원 더 냄",
+          "가입 기준은 월 60시간에서 월 보수 80만원 이상으로 변경"
+        ]
+      },
+      {
+        "category": "domestic",
+        "title": "헌재, 대법원장 탄핵심판 착수",
+        "summary": "첫 준비기일서 국회에 사유 보완 요구",
+        "url": "https://news.nate.com/view/20261229n25305",
+        "why": "사법부와 국회가 맞선 중대한 헌정 사안입니다.",
+        "publisher": "뉴스1",
+        "points": [
+          "29일 조희대 대법원장 탄핵심판 첫 변론준비기일",
+          "6개 소추 사유별로 어떤 행위가 위법인지 밝히라고 요구"
+        ]
+      },
+      {
+        "category": "world",
+        "title": "러 공습에 우크라 최소 8명 사망",
+        "summary": "핀란드 넘어온 미사일은 러시아 것",
+        "url": "https://www.democracynow.org/2026/12/29/headlines/russia_launches_more_deadly_strikes_on_ukraine_as_putin_acknowledges_missile_strayed_over_finland",
+        "why": "전쟁이 주변국 안보까지 번질 수 있음을 보여줍니다.",
+        "publisher": "Democracy Now!",
+        "points": [
+          "24시간 동안 드론·미사일 공격, 수십 명 부상",
+          "최소 9개 지역에서 일부 정전",
+          "푸틴은 핀란드에 들어간 미사일이 기술 오류였다고 설명"
+        ]
+      },
+      {
+        "category": "domestic",
+        "title": "서소문고가 붕괴 원인 발표",
+        "summary": "부식된 강선에 해체 순서 임의 변경",
+        "url": "https://news.nate.com/view/20261229n17680",
+        "why": "노후 시설 해체 공사의 안전 관리 문제가 드러났습니다.",
+        "publisher": "연합뉴스",
+        "points": [
+          "강선 단면이 84~96.9% 줄어든 상태였음",
+          "상판과 가로보를 동시에 잘라 설계와 다르게 공사",
+          "5월 사고로 3명 사망, 3명 부상"
+        ]
+      },
+      {
+        "category": "domestic",
+        "title": "새해부터 큰 보조배터리 반입 금지",
+        "summary": "1월 1일부터 100Wh 초과는 못 가져가",
+        "url": "https://news.nate.com/view/20261229n26300",
+        "why": "연초 해외여행 전에 배터리 용량을 확인해야 합니다.",
+        "publisher": "서울경제",
+        "points": [
+          "대한항공, 제주항공 등 주요 항공사에 적용",
+          "지금은 160Wh까지 승인받으면 반입 가능"
+        ]
+      },
+      {
+        "category": "domestic",
+        "title": "오늘 아침 영하 11도 강추위",
+        "summary": "밤부터 제주에는 비나 눈",
+        "url": "https://news.nate.com/view/20261229n31820",
+        "why": "출근길 보온과 내일 교통 안전에 주의해야 합니다.",
+        "publisher": "연합뉴스",
+        "points": [
+          "아침 최저 영하 11도~영상 1도, 낮 최고 3~9도",
+          "31일은 전국 대부분에 비 또는 눈"
+        ]
+      }
+    ]
+  }
+}
