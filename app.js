@@ -1787,6 +1787,15 @@
   function renderDetail(record) {
     state.selectedRecord = record;
     const hasNews = renderNews(record);
+    const stockAvailable = record.news_only !== true;
+
+    if (!hasNews && !stockAvailable) {
+      state.visibleSlides = [];
+      els["detail-empty"].textContent = `${record.date || "선택한 날짜"}은 휴장일로 주식 브리핑이 없습니다.`;
+      showDetailState("empty");
+      return;
+    }
+    els["detail-empty"].textContent = "날짜를 선택하면 상세 브리핑이 표시됩니다.";
 
     els["detail-date"].textContent = record.date || "-";
     applyHitBadge(els["detail-hit"], record.hit);
@@ -1838,14 +1847,17 @@
     renderSnapshots(snaps);
 
     showDetailState("ready");
-    const preferred = state.resetSlideOnNextDetail || state.detailEntry === "morning" || state.detailEntry === "evening"
-      ? "overview" : hasNews ? "news-cover" : "overview";
+    const preferred = !stockAvailable && hasNews
+      ? "news-cover"
+      : state.resetSlideOnNextDetail || state.detailEntry === "morning" || state.detailEntry === "evening"
+        ? "overview" : hasNews ? "news-cover" : "overview";
     state.resetSlideOnNextDetail = false;
     syncCardDeck(preferred);
   }
 
   function isSlideVisible(key) {
     if (key.startsWith("news-")) return true;
+    if (state.selectedRecord?.news_only === true) return false;
     switch (key) {
       case "overview":
         return true;
@@ -2205,7 +2217,8 @@
       renderSummary(indexData);
       renderScorecard(indexData);
 
-      if (days.length === 0) {
+      const selection = getHashSelection();
+      if (days.length === 0 && !selection?.date) {
         els["chart-section"].hidden = true;
         els["content-grid"].hidden = true;
         showStatusBanner("아직 등록된 일일 브리핑 데이터가 없습니다.", false);
@@ -2217,8 +2230,7 @@
       hydrateChartScenarios(days);
       els["content-grid"].hidden = false;
 
-      const selection = getHashSelection();
-      const initialDate = selection?.date || days[0].date;
+      const initialDate = selection?.date || days[0]?.date;
       if (initialDate) {
         await loadDayDetail(initialDate, Boolean(selection), selection?.entry);
       } else {

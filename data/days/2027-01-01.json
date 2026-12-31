@@ -1,0 +1,86 @@
+{
+  "date": "2027-01-01",
+  "forecast": null,
+  "actual": null,
+  "hit": null,
+  "kospi_prev_close": null,
+  "kospi_close": null,
+  "kospi_change_pct": null,
+  "kosdaq_change_pct": null,
+  "morning_text": null,
+  "evening_text": null,
+  "morning_at": null,
+  "evening_at": null,
+  "snapshots": {
+    "morning": null,
+    "evening": null
+  },
+  "cards": {
+    "morning": null,
+    "evening": null
+  },
+  "review": null,
+  "outlook": null,
+  "hot_stocks": null,
+  "scoring": {
+    "brier": null,
+    "panel": null,
+    "model": null,
+    "outlook_hit": null
+  },
+  "morning_news": {
+    "date": "2027-01-01",
+    "items": [
+      {
+        "category": "domestic",
+        "title": "이 대통령 \"민생 역전의 시간\"",
+        "summary": "새해 과제로 양극화 완화를 내세움",
+        "url": "https://www.newspim.com/news/view/20261231000791",
+        "why": "올해 집값·일자리 정책 방향을 보여 줍니다",
+        "publisher": "뉴스핌",
+        "points": [
+          "주거·일자리·서민금융 3대 민생 과제",
+          "부동산감독원 설치 방침"
+        ]
+      },
+      {
+        "category": "domestic",
+        "title": "최저임금 1만700원 시행",
+        "summary": "국민연금 보험료율도 10%로 인상",
+        "url": "https://www.dtoday.co.kr/news/articleView.html?idxno=813988",
+        "why": "오늘부터 월급과 공제액이 달라집니다",
+        "publisher": "일간투데이",
+        "points": [
+          "최저임금 380원(3.7%) 올라 월 223만6300원",
+          "월세 세액공제 한도 1400만원으로 확대"
+        ]
+      },
+      {
+        "category": "world",
+        "title": "국제유가 급등, 이란 공습 검토설",
+        "summary": "브렌트유 7% 올라 90달러대 마감",
+        "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+        "why": "국내 기름값과 물가, 증시에 영향을 줍니다",
+        "publisher": "CNBC",
+        "points": [
+          "트럼프가 새 대규모 공습을 검토 중이라는 보도",
+          "최종 결정은 아직 내리지 않음",
+          "2026년 브렌트유 상승률 48%"
+        ]
+      },
+      {
+        "category": "world",
+        "title": "러·우크라 새해 48시간 휴전",
+        "summary": "전쟁포로 700명도 맞교환",
+        "url": "https://abcnews.com/International/wireStory/russia-ukraine-enter-2-day-new-year-ceasefire-139277131",
+        "why": "종전 협상 흐름을 가늠할 수 있습니다",
+        "publisher": "ABC News(AP)",
+        "points": [
+          "1월 6~8일 정교회 성탄 휴전도 예정",
+          "휴전 직전까지 러시아의 공습 이어짐"
+        ]
+      }
+    ]
+  },
+  "news_only": true
+}
