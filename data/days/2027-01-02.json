@@ -1,0 +1,110 @@
+{
+  "date": "2027-01-02",
+  "forecast": null,
+  "actual": null,
+  "hit": null,
+  "kospi_prev_close": null,
+  "kospi_close": null,
+  "kospi_change_pct": null,
+  "kosdaq_change_pct": null,
+  "morning_text": null,
+  "evening_text": null,
+  "morning_at": null,
+  "evening_at": null,
+  "snapshots": {
+    "morning": null,
+    "evening": null
+  },
+  "cards": {
+    "morning": null,
+    "evening": null
+  },
+  "review": null,
+  "outlook": null,
+  "hot_stocks": null,
+  "scoring": {
+    "brier": null,
+    "panel": null,
+    "model": null,
+    "outlook_hit": null
+  },
+  "morning_news": {
+    "date": "2027-01-02",
+    "items": [
+      {
+        "category": "domestic",
+        "title": "작년 수출 1조1931억달러",
+        "summary": "사상 처음 1조달러를 넘음",
+        "url": "https://www.news1.kr/economy/idustry-trade/6405238",
+        "why": "증시와 경기 흐름의 핵심 지표입니다",
+        "publisher": "뉴스1",
+        "points": [
+          "전년보다 68.2% 늘어난 역대 최대",
+          "반도체 수출 208% 증가",
+          "무역흑자도 4048억달러로 최대"
+        ]
+      },
+      {
+        "category": "domestic",
+        "title": "비거주 1주택 전세대출 제한",
+        "summary": "새해부터 신규·연장이 원칙적 차단",
+        "url": "https://news.jkn.co.kr/post/1218968",
+        "why": "전세 자금 계획과 집 처분 판단에 영향",
+        "publisher": "재경일보",
+        "points": [
+          "대상은 수도권·규제지역 비거주 1주택자",
+          "1주택자 보증비율도 10%p 축소"
+        ]
+      },
+      {
+        "category": "world",
+        "title": "미국, 쿠바 공습 뒤 긴장",
+        "summary": "쿠바는 대화 가능성을 내비침",
+        "url": "https://www.pbs.org/newshour/nation/cuba-signals-potential-for-dialogue-after-u-s-strikes-as-havana-sees-increased-military-presence",
+        "why": "국제 정세와 금융시장의 변수입니다",
+        "publisher": "PBS(AP)",
+        "points": [
+          "지난달 아바나 해군 조선소를 공습",
+          "쿠바는 남은 외교관계도 단절"
+        ]
+      },
+      {
+        "category": "domestic",
+        "title": "대법원장 탄핵 반대 59%",
+        "summary": "KBS 여론조사, 찬성은 33%",
+        "url": "https://www.khan.co.kr/article/202701011447001",
+        "why": "헌재 심판과 정국 흐름에 영향을 줍니다",
+        "publisher": "경향신문",
+        "points": [
+          "대통령 국정 지지율은 35%",
+          "전국 대학 총학생회도 철회 요구"
+        ]
+      },
+      {
+        "category": "world",
+        "title": "트럼프, 캐나다차 관세 35%",
+        "summary": "기존 25%에서 10%p 올리기로",
+        "url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+        "why": "자동차 업종과 무역 환경에 영향을 줍니다",
+        "publisher": "CNBC",
+        "points": [
+          "시행일은 관보 게재 뒤로 아직 불확실",
+          "캐나다 총리는 부당하다며 대응 예고"
+        ]
+      },
+      {
+        "category": "world",
+        "title": "인도 카슈미르 눈사태 참사",
+        "summary": "사망자가 최소 72명으로 늘어",
+        "url": "https://www.cbsnews.com/news/india-avalanche-himalayas-kashmir-gurez-deaths-rescue-operation/",
+        "why": "추가 피해가 우려되는 대형 재난입니다",
+        "publisher": "CBS News",
+        "points": [
+          "두 번째 눈사태로 13명 추가 사망",
+          "1월 2~4일 눈이 더 올 것으로 예보"
+        ]
+      }
+    ]
+  },
+  "news_only": true
+}
